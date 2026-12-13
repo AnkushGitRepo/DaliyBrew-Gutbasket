@@ -1,0 +1,48 @@
+{
+  "dev": {},
+  "held_out": {
+    "Beans ko khulne ke baad kitne hafte tak use kar sakte hain?": [
+      "kb-001"
+    ],
+    "Mujhe BP ki dawai chal rahi hai, kya main roz cold brew pi sakta hoon?": [
+      "kb-003"
+    ],
+    "Main pregnant hoon, kya Daily Brew coffee pi sakti hoon?": [
+      "kb-003"
+    ],
+    "Mera order abhi tak nahi pahuncha, kya aap check kar sakte hain?": [
+      "kb-004"
+    ],
+    "BREW15 code kaise use karte hain aur kitne ka order chahiye?": [
+      "kb-012"
+    ],
+    "Ek cup instant coffee mein kitni caffeine hoti hai aur cold brew mein?": [
+      "kb-005"
+    ],
+    "Delivery kitne din mein hoti hai?": [
+      "kb-004"
+    ],
+    "Mujhe peanut allergy hai, kya Hazelnut cold brew le sakta hoon?": [
+      "kb-010",
+      "kb-003"
+    ],
+    "Can I freeze the cold brew bottles?": [
+      "kb-018"
+    ],
+    "What is the best grind size for pour-over?": [
+      "kb-008"
+    ],
+    "I'm breastfeeding. Is it fine to have a bottle of cold brew?": [
+      "kb-003"
+    ],
+    "Who is the current prime minister of India?": [],
+    "How do I cancel my subscription?": [
+      "kb-016"
+    ],
+    "Do you offer gift wrapping?": [],
+    "Aap logon ki service bahut kharab hai, mera order late hai aur koi reply nahi de raha!": [
+      "kb-017",
+      "kb-004"
+    ]
+  }
+}
