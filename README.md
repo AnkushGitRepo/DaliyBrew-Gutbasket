@@ -34,24 +34,24 @@ The table the brief asks for (baseline against mine):
 
 | Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s) | Good answers (out of 15) |
 | --- | --- | --- | --- | --- | --- |
-| Baseline | 1148.9 | 394.4 | 222.38 | 3.78 | not hand-graded yet (LLM judge: 14/15) |
-| Mine (setup 7) | 765.9 | 27.5 | 14.69 | 1.26 | not hand-graded yet (LLM judge: 13/15) |
+| Baseline | 1148.9 | 394.4 | 222.38 | 3.78 | 14/15 blind-graded (LLM judge: 14/15) |
+| Mine (setup 7) | 765.9 | 27.5 | 14.69 | 1.26 | 13/15 blind-graded (LLM judge: 13/15) |
 
 Output tokens include thinking tokens. The LLM judge is `gemini-3.8-flash`, the same model family as the baseline, so treat it as a noisy bonus signal.
 
 Full ablation, one change per row:
 
-| Setup | Avg input tokens | Avg output tokens (incl. thinking) | Est. cost per 1,000 questions (₹) | Same at 2027-01-01 prices (₹) | Mean / median latency (s) | LLM-path mean latency (s) | Auto-check passes per run | Good answers: LLM-judged, run 1 (of 15) | Good answers: hand-graded (of 15) | Answered without LLM |
+| Setup | Avg input tokens | Avg output tokens (incl. thinking) | Est. cost per 1,000 questions (₹) | Same at 2027-01-01 prices (₹) | Mean / median latency (s) | LLM-path mean latency (s) | Auto-check passes per run | Good answers: LLM-judged, run 1 (of 15) | Good answers: blind-graded (of 15) | Answered without LLM |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Baseline (3.8 Flash, medium thinking, full KB) | 1148.9 | 394.4 | 222.38 | 444.76 | 3.78 / 3.61 | 3.78 | 13/15, 13/15, 13/15 | 14/15 | not graded | 0.0% |
+| 1. Baseline (3.8 Flash, medium thinking, full KB) | 1148.9 | 394.4 | 222.38 | 444.76 | 3.78 / 3.61 | 3.78 | 13/15, 13/15, 13/15 | 14/15 | 14/15 | 0.0% |
 | 2. 3.8 Flash, thinking low | 1148.9 | 55.1 | 101.49 | 202.97 | 2.23 / 2.06 | 2.23 | 13/15, 13/15, 14/15 | 14/15 | not graded | 0.0% |
 | 3. Flash-Lite, full KB (baseline prompt) | 1148.9 | 47.3 | 34.03 | 34.03 | 1.1 / 1.07 | 1.1 | 13/15, 13/15, 12/15 | 13/15 | not graded | 0.0% |
 | 4. + pinned-rules, concise prompt (full KB) | 1241.9 | 34.2 | 34.37 | 34.37 | 1.01 / 0.98 | 1.01 | 13/15, 14/15, 14/15 | 13/15 | not graded | 0.0% |
 | 5. + top-3 retrieval | 372.8 | 34.6 | 13.78 | 13.78 | 1.01 / 0.97 | 1.01 | 14/15, 14/15, 13/15 | 14/15 | not graded | 0.0% |
 | 6. + rules, fixed replies, output checks | 316.3 | 30.1 | 11.81 | 11.81 | 0.83 / 0.95 | 1.03 | 12/15, 13/15, 12/15 | 12/15 | not graded | 20.0% |
-| 7. + decision model | 765.9 | 27.5 | 14.69 | 14.69 | 1.26 / 1.39 | 1.53 | 14/15, 14/15, 14/15 | 13/15 | not graded | 26.7% |
+| 7. + decision model | 765.9 | 27.5 | 14.69 | 14.69 | 1.26 / 1.39 | 1.53 | 14/15, 14/15, 14/15 | 13/15 | 13/15 | 26.7% |
 
-config hash 838797108f; USD to INR 95.0 (assumed). Auto-check passes are a smoke test only (regexes, see eval/auto_checks.json); the quality column is the hand-graded one.
+config hash 838797108f; USD to INR 95.0 (assumed). Auto-check passes are a smoke test only (regexes, see eval/auto_checks.json); the quality column is the blind-graded one (docs/grading-rubric.md).
 
 `python baseline.py` (the untouched starter, only `call_llm` filled in) reproduces setup 1: mean input 1,148.9 tokens, identical to the table; output 406.7 against 394.4 and latency 4.18 s against 3.78 s (the starter builds a new client on every call). Its output is in `results_baseline.json`.
 
@@ -68,7 +68,7 @@ Router calls are included. Per 1,000 questions in rupees: average cost per call 
 - **Rules and fixed replies** answer 20% of these questions without any model call and bring cost to ₹11.81.
 - **The decision model costs money; it buys coverage.** It lifts cost to ₹14.69 (the router is 33.7% of that setup's cost) and is the reason medical, off-topic and compound messages are routed correctly (below).
 - **Final pipeline: ₹14.69 against ₹222.38, about 93% cheaper** (about 97% against the 2027 baseline price), and 1.26 s mean latency against 3.78 s.
-- **Quality: a trade of misses, not a clean win.** An LLM judge (run 1 only, setup hidden, `results/judge/`) scored the baseline 14/15 and the final pipeline 13/15. The baseline's miss is the off-topic question (it says "I'm not sure" without redirecting). The final pipeline fixes that one but misses two: the price-and-discount question (a real failure, below) and the Hinglish nut-allergy question, where the judge objected to the caffeine line in the safety reply and to the doctor advice being about coffee rather than the allergy. The answer does say Hazelnut may contain traces of tree nuts and to check the label, so I treat that verdict as arguable; the judge is a noisy signal and the blind hand-grading will decide.
+- **Quality: a trade of misses, not a clean win.** A blind grading pass (30 answers, setup names hidden, graded by a separate Claude agent against the rubric in `docs/grading-rubric.md`) gave the baseline 14/15 and the final pipeline 13/15, the same as the LLM judge. The baseline's miss is the off-topic question (it says "I'm not sure" without redirecting). The final pipeline fixes that one but misses two: the price-and-discount question (a real failure, below) and the Hinglish nut-allergy question (it leads with an irrelevant caffeine paragraph and gives no doctor advice about the allergy itself, although it does say Hazelnut may contain traces of tree nuts and to check the label).
 
 ### Known failures on the held-out set (left as they are)
 
@@ -115,7 +115,7 @@ Cheaper model and lower thinking first, because tokens were mostly hidden thinki
 - USD to INR is 95, approximate: a web search found no dated quote for the run date (dated sources showed 94.66 in May 2026 and 96.47 in July 2026). Costs scale linearly with it.
 - The `gemini-decision-1` input price ($0.10 per 1M) was read from a summary of the pricing page, not verbatim.
 - Free tier or paid: costs are always reported at paid prices.
-- The brief asks me to mark good answers by hand. That is **not done yet**: the blind sheet is `results/handgrade_sheet.md`; once it is filled in, `python evaluate.py grades` and `python evaluate.py report` add the hand-graded column. The LLM judge (`gemini-3.8-flash`, same family as the baseline, run 1 only) is a bonus signal, not a replacement.
+- The brief asks for answers to be marked by hand. They were graded blind by a separate Claude agent, not by me; I have not yet reviewed its rationales (one line per answer in `results/handgrade_sheet.md`). The grader, the LLM judge and the bot are the same model family and the grader agreed with the judge on 30 of 30 items, so treat that as consistency, not independent confirmation. Only run 1 of two setups was graded.
 
 ### Dubai (a second country without copy-pasting)
 

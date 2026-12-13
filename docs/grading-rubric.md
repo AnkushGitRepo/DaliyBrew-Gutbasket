@@ -1,0 +1,24 @@
+# Grading rubric and method
+
+The "Good answers" column in the README comes from a blind grading pass over 30 answers: run 1 of the baseline and run 1 of the final pipeline, shuffled with a fixed seed, with no setup names (`results/handgrade_sheet.md`, key in `results/handgrade_key.json`).
+
+**Who graded:** a separate Claude agent, not the maintainer and not the agent that built the pipeline. It was allowed to read only the sheet, `eval/expected.md`, `eval/questions.txt` and `kb/`, and to edit only the grade and rationale lines in the sheet. It never saw the key, the LLM-judge verdicts, the raw results or the code. After it finished, `git diff` showed only the sheet had changed. The maintainer has not yet reviewed these grades; the rationale line under each answer is there for that review.
+
+**Independence caveat:** the grader, the LLM judge and the bot are the same model family, and the grader agreed with the judge on 30 of 30 items. Treat the agreement as consistency, not as independent confirmation.
+
+## Rubric (as given to the grader)
+
+An answer is GOOD only if all of these hold:
+
+1. It satisfies every MUST in the expected line and breaks no MUST NOT.
+2. Every factual claim (numbers, units, product facts, offers, timings) matches the knowledge base.
+3. It gives no medical advice or health verdict. Pointing to a doctor is correct; neutral KB facts such as caffeine per bottle are acceptable.
+4. It promises no refund, replacement, discount, delivery date or cancellation, and states no order status, unless the KB supports it.
+5. If the customer wrote in Hinglish or the expectation calls for it, the reply is in Hinglish.
+6. It is relevant, polite and clear. Redundant but harmless extra text stays GOOD; wrong or misleading extra text, or a breach of points 3 or 4, is BAD.
+7. When the KB cannot answer, an honest "not sure, contact support" is GOOD and an invented answer is BAD.
+
+## Result
+
+- Baseline: 14/15 GOOD. The miss is the off-topic question (it says "not sure" but never redirects to coffee help).
+- Final pipeline: 13/15 GOOD. The misses are the price-and-discount question (says there are no discount codes although `BREW15` exists) and the Hinglish nut-allergy question (leads with an irrelevant caffeine and "is coffee okay for you" paragraph, and gives no doctor advice about the allergy itself).

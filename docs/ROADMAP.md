@@ -21,7 +21,7 @@ Retrieval, rules and fixed replies, decision model, output checks, seven-setup r
 ## Phase 4: Deliverables 🔄
 
 - [x] `README.md`, `AI_NOTES.md`
-- [ ] Maintainer: hand-grade `results/handgrade_sheet.md`, then `python evaluate.py grades && python evaluate.py report`
+- [x] Blind grading done by a separate agent (`docs/grading-rubric.md`); [ ] maintainer to review its rationales in `results/handgrade_sheet.md` and change any grade, then `python evaluate.py grades && python evaluate.py report`
 - [ ] Maintainer: confirm or replace the drafted "decision against the AI" in `AI_NOTES.md`
 - [ ] Maintainer: `/export` this session into `ai-logs/` and check it for keys
 - [ ] Maintainer: 5-minute video (demo, results table, one AI mistake)

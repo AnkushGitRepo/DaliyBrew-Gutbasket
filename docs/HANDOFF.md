@@ -15,7 +15,7 @@
 ## Where we are (2026-12-13)
 
 - Shipped: Part B pipeline, evaluation runner and results (`results/`), README, AI_NOTES; Part A site with generated assets; 85 Python tests and 11 site tests.
-- In progress: nothing. **Blocking for submission, maintainer only:** hand-grade `results/handgrade_sheet.md` (do not open `results/handgrade_key.json` first, and do not `git add -A` before grading or the key gets committed), then `python evaluate.py grades && python evaluate.py report`. Also confirm the AI_NOTES decision, export `ai-logs/`, record the video. See `docs/ROADMAP.md` Phase 4.
+- In progress: nothing. **Maintainer, before submission:** skim the rationale under each answer in `results/handgrade_sheet.md` (graded blind by a separate agent) and change any grade you disagree with, then `python evaluate.py grades && python evaluate.py report`. Also confirm the AI_NOTES decision, export `ai-logs/`, record the video. See `docs/ROADMAP.md` Phase 4.
 - Known issues (deliberately not tuned, see README): topic boost can crowd out a second topic; rules-only mode drops product facts on allergy questions; Hinglish replies are not language-checked.
 
 ## Environment and how to run

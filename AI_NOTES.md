@@ -65,6 +65,10 @@ DRAFT written by the AI from the session record. The maintainer must pick one, a
 - **Candidate A (verifiable in the session):** asked which agents should get entry points, the AI recommended "Claude Code only". The maintainer chose all four (Claude Code, Cursor, Codex, Antigravity). *Why: TODO, in the maintainer's words.*
 - **Candidate B:** the AI twice proposed shell commands that touched `.env` to confirm the Gemini key was set. Both were refused and the maintainer confirmed the key in chat instead. The project's settings now also deny reading `.env*`, `cat .env*`, `printenv` and `env`, and the check script scans `ai-logs/` and `results/` for key-like strings. *Why: TODO, in the maintainer's words.*
 
+## Grading by a separate agent
+
+At the maintainer's request the blind sheet was graded by a dedicated grading agent with a strict brief: read only the sheet, expectations and KB; edit only the grade lines. I verified afterwards with `git diff` that nothing else changed, and compared its verdicts with the LLM judge (30/30 agreement, same model family, so not independent). Method and rubric: `docs/grading-rubric.md`. The maintainer's own review of its rationales is still pending.
+
 ## Independent reviews
 
 Two independent critic agents reviewed the code before the held-out benchmark (a Python reviewer and an evaluation-integrity auditor). Their reports were treated as findings to verify, and I reproduced the top ones before fixing them.

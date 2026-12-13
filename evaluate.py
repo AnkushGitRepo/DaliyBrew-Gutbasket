@@ -271,7 +271,7 @@ def cmd_report(_: argparse.Namespace) -> None:
     judged = json.loads(judge_path_.read_text(encoding="utf-8")) if judge_path_.exists() else {}
     judged = judged["setups"] if judged.get("config_hash") == digest else {}
     header = ("| Setup | Avg input tokens | Avg output tokens (incl. thinking) | Est. cost per 1,000 questions (₹) | Same at 2027-01-01 prices (₹) | "
-              "Mean / median latency (s) | LLM-path mean latency (s) | Auto-check passes per run | Good answers: LLM-judged, run 1 (of 15) | Good answers: hand-graded (of 15) | Answered without LLM |")
+              "Mean / median latency (s) | LLM-path mean latency (s) | Auto-check passes per run | Good answers: LLM-judged, run 1 (of 15) | Good answers: blind-graded (of 15) | Answered without LLM |")
     lines = [header, "|" + " --- |" * 11]
     for s, v in summary.items():
         g = grades.get(s)
@@ -288,14 +288,14 @@ def cmd_report(_: argparse.Namespace) -> None:
     if base and mine:
         def good_cell(setup: str) -> str:
             g, j = grades.get(setup), judged.get(setup)
-            hand = f"{g['good']}/{g['graded']} hand-graded" if g else "not hand-graded yet"
+            hand = f"{g['good']}/{g['graded']} blind-graded" if g else "not graded yet"
             return f"{hand} (LLM judge: {j['good']}/{j['graded']})" if j else hand
         brief = ("| Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s) | Good answers (out of 15) |\n| --- | --- | --- | --- | --- | --- |\n"
                  + "\n".join(f"| {name} | {v['avg_input_tokens']} | {v['avg_output_tokens']} | {v['inr_per_1000']} | {v['mean_latency_s']} | {good_cell(key)} |"
                             for name, key, v in (("Baseline", "baseline", base), ("Mine (setup 7)", "decision", mine)))
                  + "\n\nOutput tokens include thinking tokens. The LLM judge is `" + cfg["models"]["baseline_low"]["id"] + "`, the same model family as the baseline, so treat it as a noisy bonus signal.\n\n")
     note = (f"\n\nconfig hash {digest}; USD to INR {cfg['usd_to_inr']} (assumed). Auto-check passes are a smoke test only (regexes, see eval/auto_checks.json); "
-            "the quality column is the hand-graded one.\n")
+            "the quality column is the blind-graded one (docs/grading-rubric.md).\n")
     write_atomic(RESULTS / "summary.json", json.dumps({"config_hash": digest, "usd_to_inr": cfg["usd_to_inr"], "setups": summary}, indent=2))
     write_atomic(RESULTS / "summary.md", brief + "Full ablation (one change per row):\n\n" + table + note)
     print(brief + table)
