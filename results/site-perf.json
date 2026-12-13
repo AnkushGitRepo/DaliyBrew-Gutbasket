@@ -1,0 +1,13 @@
+{
+  "measured": "2026-12-13, production build served on localhost, Playwright Chromium, no throttling, one load of /p/classic-cold-brew-6-pack",
+  "page": "classic-cold-brew-6-pack",
+  "html_kb": 5,
+  "js_kb": 181,
+  "css_kb": 2,
+  "images_kb": 372,
+  "other_kb": 9,
+  "requests": 18,
+  "first_contentful_paint_ms": 148,
+  "largest_contentful_paint_ms": 148,
+  "note": "Transfer sizes as reported by the browser (encodedBodySize). A real network will be slower; this is a weight check, not a Lighthouse score."
+}

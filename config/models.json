@@ -1,6 +1,6 @@
 {
   "pricing_as_of": "2026-12-13",
-  "pricing_source": "https://aistudio.google.com/docs/pricing (paid tier, USD per 1M tokens). gemini-decision-1 input price read from a page summary, not verbatim: re-check.",
+  "pricing_source": "https://aistudio.google.com/docs/pricing, paid tier, Standard, USD per 1M tokens. Text, thinking and decision-model prices for gemini-3.8-flash, gemini-3.1-flash-lite and gemini-decision-1 were re-read verbatim from the page on 2026-12-13 (decision model: $0.10 input, no output charge, no dates, no Batch). The page shows no last-updated date. Image prices below come from a page summary.",
   "usd_to_inr": 95.0,
   "usd_to_inr_note": "Approximate. A web search found no dated quote for 2026-12-13; dated sources showed 94.66 (21 May 2026) and 96.47 (Jul 2026). Replace with a dated mid-market rate if one is required. Cost figures scale linearly with this number.",
   "models": {
