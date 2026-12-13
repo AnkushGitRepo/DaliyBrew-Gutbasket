@@ -1,0 +1,4 @@
+# Python 3.11+ required: google-genai 3.x does not support 3.9/3.10
+google-genai>=3.2
+rank-bm25
+pytest

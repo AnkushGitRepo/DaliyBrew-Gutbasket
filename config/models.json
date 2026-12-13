@@ -1,0 +1,58 @@
+{
+  "pricing_as_of": "2026-12-13",
+  "pricing_source": "https://aistudio.google.com/docs/pricing (paid tier, USD per 1M tokens). gemini-decision-1 input price read from a page summary, not verbatim: re-check.",
+  "usd_to_inr": 85.0,
+  "usd_to_inr_note": "Assumed rate, not looked up. TODO(maintainer): confirm a rate and its date before the final run.",
+  "models": {
+    "baseline": {
+      "id": "gemini-3.8-flash",
+      "thinking_level": "medium",
+      "input_per_1m": 0.75,
+      "output_per_1m": 3.75,
+      "from_2027_01_01": {
+        "input_per_1m": 1.5,
+        "output_per_1m": 7.5
+      },
+      "max_output_tokens": 2048
+    },
+    "baseline_low": {
+      "id": "gemini-3.8-flash",
+      "thinking_level": "low",
+      "input_per_1m": 0.75,
+      "output_per_1m": 3.75,
+      "from_2027_01_01": {
+        "input_per_1m": 1.5,
+        "output_per_1m": 7.5
+      },
+      "max_output_tokens": 2048
+    },
+    "answer": {
+      "id": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "input_per_1m": 0.25,
+      "output_per_1m": 1.5,
+      "max_output_tokens": 600
+    },
+    "router": {
+      "id": "gemini-decision-1",
+      "api_version": "v1beta",
+      "input_per_1m": 0.1,
+      "output_per_1m": 0.0,
+      "timeout_s": 2
+    }
+  },
+  "thresholds": {
+    "medical": 0.2,
+    "order_status": 0.85,
+    "needs_human": 0.85,
+    "off_topic": 0.85,
+    "hinglish": 0.5
+  },
+  "limits": {
+    "max_input_chars": 1000
+  },
+  "retry": {
+    "max_retries": 4,
+    "base_delay_s": 2.0
+  }
+}

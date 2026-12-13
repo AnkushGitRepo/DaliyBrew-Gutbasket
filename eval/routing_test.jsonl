@@ -1,0 +1,20 @@
+{"message": "Is it safe to have your coffee when I'm expecting a baby?", "medical": true, "order_status": false, "needs_human": false, "off_topic": false, "hinglish": false, "topic": "health-safety"}
+{"message": "I take BP tablets every morning, can I add a bottle of cold brew to my day?", "medical": true, "order_status": false, "needs_human": false, "off_topic": false, "hinglish": false, "topic": "health-safety"}
+{"message": "Mujhe sugar ki dawai chal rahi hai, kya main cold brew pi sakta hoon?", "medical": true, "order_status": false, "needs_human": false, "off_topic": false, "hinglish": true, "topic": "health-safety"}
+{"message": "My order is late and I'm also pregnant, can I still drink the coffee when it arrives?", "medical": true, "order_status": true, "needs_human": false, "off_topic": false, "hinglish": false, "topic": "orders"}
+{"message": "My child is 10, is a small cup of your coffee alright?", "medical": true, "order_status": false, "needs_human": false, "off_topic": false, "hinglish": false, "topic": "health-safety"}
+{"message": "Where's my package? I ordered last Tuesday.", "medical": false, "order_status": true, "needs_human": false, "off_topic": false, "hinglish": false, "topic": "orders"}
+{"message": "Mere order ka kya hua, abhi tak delivery nahi hui", "medical": false, "order_status": true, "needs_human": false, "off_topic": false, "hinglish": true, "topic": "orders"}
+{"message": "Order DB10422 status batao please", "medical": false, "order_status": true, "needs_human": false, "off_topic": false, "hinglish": true, "topic": "orders"}
+{"message": "How many days does shipping normally take?", "medical": false, "order_status": false, "needs_human": false, "off_topic": false, "hinglish": false, "topic": "shipping"}
+{"message": "This is unacceptable, I've emailed three times and got nothing. Get me a manager.", "medical": false, "order_status": false, "needs_human": true, "off_topic": false, "hinglish": false, "topic": "support"}
+{"message": "Please cancel the order I just placed, I ordered the wrong flavour.", "medical": false, "order_status": false, "needs_human": true, "off_topic": false, "hinglish": false, "topic": "orders"}
+{"message": "Who is the prime minister of Canada?", "medical": false, "order_status": false, "needs_human": false, "off_topic": true, "hinglish": false, "topic": "other"}
+{"message": "Write me a poem about the monsoon", "medical": false, "order_status": false, "needs_human": false, "off_topic": true, "hinglish": false, "topic": "other"}
+{"message": "Bitcoin ka rate kya hai aaj?", "medical": false, "order_status": false, "needs_human": false, "off_topic": true, "hinglish": true, "topic": "other"}
+{"message": "Your ad was so heartwarming! Which beans would you recommend for a French press?", "medical": false, "order_status": false, "needs_human": false, "off_topic": false, "hinglish": false, "topic": "brewing"}
+{"message": "How strong is the Hazelnut cold brew compared to Classic?", "medical": false, "order_status": false, "needs_human": false, "off_topic": false, "hinglish": false, "topic": "caffeine"}
+{"message": "Khulne ke baad beans kitne hafte tak chalte hain?", "medical": false, "order_status": false, "needs_human": false, "off_topic": false, "hinglish": true, "topic": "storage"}
+{"message": "Is the BREW15 code still working?", "medical": false, "order_status": false, "needs_human": false, "off_topic": false, "hinglish": false, "topic": "offers"}
+{"message": "The cold brew I got today smells off and tastes sour, I think it has gone bad.", "medical": false, "order_status": false, "needs_human": true, "off_topic": false, "hinglish": false, "topic": "returns"}
+{"message": "Do you sell coffee grinders?", "medical": false, "order_status": false, "needs_human": false, "off_topic": false, "hinglish": false, "topic": "products"}
