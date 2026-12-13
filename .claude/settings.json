@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(bash scripts/check-agent-setup.sh)",
+      "Bash(bash scripts/sync-agent-skills.sh)",
+      "Bash(make agents-check)",
+      "Bash(make agents-sync)",
+      "Bash(pytest:*)"
+    ],
+    "ask": [
+      "Bash(git reset --hard:*)"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Read(./.env)",
+      "Read(./.env.local)",
+      "Read(./.env.production)",
+      "Read(./.env*)",
+      "Bash(cat .env*)",
+      "Bash(cat ./.env*)",
+      "Bash(printenv:*)",
+      "Bash(env)"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+---
+description: Daily Brew project rules — always on. The full rulebook is AGENTS.md.
+alwaysApply: true
+---
+
+# Daily Brew
+
+Before doing anything, read **`AGENTS.md`** (rules, workflow, safety, commands) and
+**`docs/HANDOFF.md`** (current state, how to run, gotchas). `AGENTS.md` is authoritative;
+this file is only a summary so the essentials are always in context.
+
+- Short plan first, then wait; one step at a time. Work on `main`; commit only when the maintainer asks.
+- Conventional commits (`feat: …`, `fix: …`) with a short body. No AI attribution or `Co-authored-by` lines anywhere.
+- **Never** deploy or touch secrets without the maintainer's go-ahead. Ask before adding a dependency.
+- Never tune against `eval/questions.txt`; never invent numbers; `llm.py` is the only file that calls Gemini.
+- Immutability, small files, schema validation at boundaries, tests first (≥80% on new logic), no debug logging.
+- Report faithfully: say what was verified and what was not.

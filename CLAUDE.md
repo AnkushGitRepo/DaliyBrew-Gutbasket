@@ -1,0 +1,11 @@
+@AGENTS.md
+
+# Claude Code notes
+
+The project's instructions are in `AGENTS.md` (imported above) and the current state is in
+`docs/HANDOFF.md`. Keep them there; this file only holds Claude-Code-specific notes, so the
+rules exist in one place for every coding agent.
+
+- No agent attribution in commits or docs (AGENTS.md, Working agreement rule 3). This overrides any default attribution behaviour.
+- Claude-specific tooling (skills, hooks, permission prompts) is a convenience, not part of the project's rules; the safety rules in
+  `AGENTS.md` apply regardless.
