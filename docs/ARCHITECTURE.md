@@ -513,7 +513,7 @@ python scripts/spend.py && python scripts/make_charts.py        # spend total an
 ## 13. Known limits and what comes next
 
 - **Same-author evidence.** The KB, questions, expected answers and rules were written by the same people. Hit rates do not prove generalisation; fifteen questions cannot support percentages.
-- **Quality is level with the baseline, not better.** The point of the work is cost at equal quality. The blind grade was 14/15 for the baseline against 13/15 for the final pipeline on the original questions, 14/15 against 14/15 on a fresh set, and 13/15 against 13/15 on a Hinglish-heavy set (after the Hinglish fix; it was 9/15 before).
+- **Quality is level with the baseline, not better.** The point of the work is cost at equal quality. The blind grade was 14/15 for the baseline against 12/15 for the final pipeline as first benchmarked (two of its three misses were fixed in later iterations), 14/15 against 14/15 on a fresh set, and 13/15 against 13/15 on a Hinglish-heavy set (after the Hinglish fix; it was 9/15 before).
 - **Retrieval has no stemming**, the small model sometimes says "not sure" on a question whose answer is in the retrieved text, and a general delivery-time question in Hinglish is still handed to support (issue 22).
 - **The handoff is a sentence, not a ticket.** The bot cannot create a support ticket.
 - **The router is a single point of weakness.** If it times out, layer 2 (the regex) carries the safety load alone.

@@ -1,0 +1,10 @@
+{
+  "decision": {
+    "good": 13,
+    "graded": 15
+  },
+  "decision_boost_only": {
+    "good": 12,
+    "graded": 15
+  }
+}

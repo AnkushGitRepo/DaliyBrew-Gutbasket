@@ -91,6 +91,12 @@ Real incidents only. Each one says what the AI produced, how it was caught, the 
 - **What happened:** the grading agent could not edit its sheet line by line (the grade lines are not unique), rewrote the whole file in one write, and reported that it had not diffed the result.
 - **How it was caught:** the agent said so in its report. I regenerated the original sheet, which is deterministic because the shuffle seed is fixed, and diffed everything except the grade and rationale lines: identical, and the key unchanged.
 
+### 14. A grader altered one word of the evidence, and my first check did not run
+
+- **What happened:** the full grading pass rewrote its sheet in one write and changed one answer ("strain!" became "strain it!"). Separately, when I tried to verify a second pair of sheets, my shell loop did not split its variables, so `diff` compared empty paths and printed "IDENTICAL" without checking anything.
+- **How it was caught:** the "No such file" warnings in the output, and then a Python check that regenerates the original sheet (the shuffle seed is fixed) and compares every line outside the grade and rationale lines. It found the one changed word.
+- **Fix:** the original line was restored, the sheet re-diffed as identical, the key confirmed unchanged, and the check redone for the other two sheets. The lesson is to treat a verification that says "identical" with no counts as unverified.
+
 ## A decision made against the AI's suggestion
 
 DRAFT written by the AI from the session record. The maintainer must pick one, add the real reason in their own words, or replace it with a different decision before submitting.

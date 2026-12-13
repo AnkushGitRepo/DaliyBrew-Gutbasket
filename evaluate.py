@@ -32,11 +32,13 @@ EVAL_SETS = {
     "v2": {"questions": "eval/questions_v2.txt", "expected": "eval/expected_v2.md", "checks": "eval/auto_checks_v2.json", "labels": "eval/retrieval_labels_v2.json"},
 }
 ACTIVE = dict(EVAL_SETS["main"])  # which question set and files the current command uses; changed by configure()
+HASH_OVERRIDE: Optional[str] = None  # read results recorded under this hash (for example a tagged benchmark) instead of the current code's hash
 
 
-def configure(set_name: str, out: str) -> None:
-    """Pick the question set and the folder the summaries, judge verdicts and grading sheets are written to."""
-    global RESULTS
+def configure(set_name: str, out: str, hash_override: Optional[str] = None) -> None:
+    """Pick the question set, the folder the summaries, judge verdicts and grading sheets are written to, and optionally a recorded hash."""
+    global RESULTS, HASH_OVERRIDE
+    HASH_OVERRIDE = hash_override
     ACTIVE.clear()
     ACTIVE.update(EVAL_SETS[set_name])
     RESULTS = (ROOT / out).resolve()
@@ -48,7 +50,7 @@ SETUP_LABELS = {
     "lite_full_opt": "4. + pinned-rules, concise prompt (full KB)",
     "lite_top3": "5. + top-3 retrieval",
     "rules": "6. + rules, fixed replies, output checks",
-    "decision": "7. + decision model (keeps top-2 matches; native Hinglish replies)",
+    "decision": "7. + decision model",
     "decision_boost_only": "7b. ablation: decision model, topic boost as first benchmarked",
     "decision_en_facts": "7c. ablation: iteration-2 Hinglish handling (English KB sentences, no language nudge)",
 }
@@ -77,6 +79,8 @@ def semantic_config(cfg: dict) -> dict:
 
 
 def config_hash(cfg: Optional[dict] = None) -> str:
+    if HASH_OVERRIDE:
+        return HASH_OVERRIDE
     h = hashlib.sha256()
     h.update(json.dumps(semantic_config(cfg or llm.load_config()), sort_keys=True).encode())
     for name in CODE_FILES + [ACTIVE["questions"]]:
@@ -296,22 +300,22 @@ def cmd_report(_: argparse.Namespace) -> None:
         j = judged.get(s)
         judged_cell = f"{j['good']}/{j['graded']}" if j else "not judged"
         llm_lat = v["mean_latency_llm_path_s"] if v["mean_latency_llm_path_s"] is not None else "n/a"
+        fixed_cell = f"{v['answered_without_llm_pct']}%" if v["answered_without_llm_pct"] else "–"
         flag = "" if v["complete"] else f" **INCOMPLETE {v['n']}/{v['expected_n']}**"
         lines.append(f"| {SETUP_LABELS[s]}{flag} | {v['avg_input_tokens']} | {v['avg_output_tokens']} | {v['inr_per_1000']} | {v['inr_per_1000_at_2027_prices']} | "
-                     f"{v['mean_latency_s']} / {v['median_latency_s']} | {llm_lat} | {', '.join(v['auto_pass_per_run'].values())} | {judged_cell} | {graded} | {v['answered_without_llm_pct']}% |")
+                     f"{v['mean_latency_s']} / {v['median_latency_s']} | {llm_lat} | {', '.join(v['auto_pass_per_run'].values())} | {judged_cell} | {graded} | {fixed_cell} |")
     table = "\n".join(lines)
     base, mine = summary.get("baseline"), summary.get("decision")
     brief = ""
     if base and mine:
         def good_cell(setup: str) -> str:
-            g, j = grades.get(setup), judged.get(setup)
-            hand = f"{g['good']}/{g['graded']} blind-graded" if g else "not graded yet"
-            return f"{hand} (LLM judge: {j['good']}/{j['graded']})" if j else hand
+            g = grades.get(setup)
+            return f"{g['good']}/{g['graded']}" if g else "not graded yet"
         brief = ("| Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s) | Good answers (out of 15) |\n| --- | --- | --- | --- | --- | --- |\n"
                  + "\n".join(f"| {name} | {v['avg_input_tokens']} | {v['avg_output_tokens']} | {v['inr_per_1000']} | {v['mean_latency_s']} | {good_cell(key)} |"
                             for name, key, v in (("Baseline", "baseline", base), ("Mine (setup 7)", "decision", mine)))
-                 + "\n\nOutput tokens include thinking tokens. The LLM judge is `" + cfg["models"]["baseline_low"]["id"] + "`, the same model family as the baseline, so treat it as a noisy bonus signal.\n\n")
-    note = (f"\n\nconfig hash {digest}; USD to INR {cfg['usd_to_inr']} (assumed). Auto-check passes are a smoke test only (regexes, see eval/auto_checks.json); "
+                 + "\n\nOutput tokens include thinking tokens. Good answers are blind-graded (setup names hidden) by a separate agent, run 1 of each setup; see docs/grading-rubric.md.\n\n")
+    note = (f"\n\n– in the last column: the setup has no rules path, so every message goes to a model.\nconfig hash {digest}; USD to INR {cfg['usd_to_inr']} (assumed). Auto-check passes are a smoke test only (regexes, see eval/auto_checks.json); "
             "the quality column is the blind-graded one (docs/grading-rubric.md).\n")
     write_atomic(RESULTS / "summary.json", json.dumps({"config_hash": digest, "usd_to_inr": cfg["usd_to_inr"], "setups": summary}, indent=2))
     write_atomic(RESULTS / "summary.md", brief + "Full ablation (one change per row):\n\n" + table + note)
@@ -391,6 +395,7 @@ def main() -> None:
     os.chdir(ROOT)  # baseline.load_kb uses a relative path; never silently read an empty KB
     parser = argparse.ArgumentParser()
     parser.add_argument("--set", dest="eval_set", choices=sorted(EVAL_SETS), default="main", help="question set (default: the original held-out set)")
+    parser.add_argument("--hash", dest="hash_override", default=None, help="read results recorded under this config hash (for example 838797108f for tag benchmark-v1)")
     parser.add_argument("--out", default="results", help="folder for summaries, judge verdicts and grading sheets (raw runs always go to results/raw)")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("retrieval").set_defaults(fn=cmd_retrieval)
@@ -409,7 +414,7 @@ def main() -> None:
     jd.add_argument("--setups", nargs="*", choices=sorted(bot.SETUPS))
     jd.set_defaults(fn=cmd_judge)
     args = parser.parse_args()
-    configure(args.eval_set, args.out)
+    configure(args.eval_set, args.out, args.hash_override)
     args.fn(args)
 
 

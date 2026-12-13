@@ -1,9 +1,29 @@
 {
-  "decision": {
+  "rules": {
+    "good": 12,
+    "graded": 15
+  },
+  "lite_full": {
     "good": 13,
     "graded": 15
   },
+  "lite_full_opt": {
+    "good": 13,
+    "graded": 15
+  },
+  "baseline_low": {
+    "good": 14,
+    "graded": 15
+  },
   "baseline": {
+    "good": 14,
+    "graded": 15
+  },
+  "decision": {
+    "good": 12,
+    "graded": 15
+  },
+  "lite_top3": {
     "good": 14,
     "graded": 15
   }

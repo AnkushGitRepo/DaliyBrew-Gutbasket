@@ -60,3 +60,12 @@ def test_parse_judge_verdict():
     assert evaluate.parse_judge("GOOD - meets every point") == "GOOD"
     assert evaluate.parse_judge("bad - promises a refund") == "BAD"
     assert evaluate.parse_judge("Maybe") is None
+
+
+def test_hash_override_reads_recorded_results_and_configure_resets_it():
+    evaluate.configure("main", "results", "838797108f")
+    try:
+        assert evaluate.config_hash() == "838797108f"
+    finally:
+        evaluate.configure("main", "results")
+    assert evaluate.config_hash() != "838797108f"

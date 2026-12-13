@@ -8,9 +8,9 @@ A take-home for a fictional D2C coffee brand. Everything here (brand, products, 
 ## At a glance
 
 - **Cost:** ₹222.38 per 1,000 questions for the baseline, ₹14.69 for the final pipeline, about 93% cheaper (about 97% against the 2027 baseline price). Mean latency 3.78 s down to 1.26 s.
-- **Quality:** 15 held-out questions, graded blind: baseline 14/15, final pipeline 13/15. It fixes the baseline's miss (off-topic) but misses two others (listed below). On a fresh set of 15 questions written later: 14/15 and 14/15.
+- **Quality:** 15 held-out questions, graded blind: baseline 14/15, final pipeline 12/15 as first benchmarked. It fixes the baseline's miss (off-topic) but has three of its own, two of which were fixed afterwards (below). On a fresh set written later: 14/15 and 14/15; on a Hinglish-heavy set after the Hinglish fix: 13/15 and 13/15.
 - **Two bugs found and fixed:** a topic boost could push a second-topic entry out of retrieval (iteration 2; the fresh set did not separately validate it), and Hinglish replies pasted English KB sentences (iteration 3: 9/15 to 13/15 on a Hinglish-heavy set, level with the baseline).
-- **Evidence:** 540 recorded runs, every table below regenerated from `results/`, and a test that fails if a README table number has no source file.
+- **Evidence:** 765 recorded runs, every table below regenerated from `results/`, and a test that fails if a README table number has no source file.
 - **Spend:** about ₹63 in total against the ₹200 budget (`results/spend.json`). **Tests:** 88% line coverage of the Part B modules (`results/coverage.txt`).
 - **Not done:** Part C (by choice), and the maintainer has not yet reviewed the blind grades.
 
@@ -44,23 +44,24 @@ The table the brief asks for (baseline against mine):
 
 | Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s) | Good answers (out of 15) |
 | --- | --- | --- | --- | --- | --- |
-| Baseline | 1148.9 | 394.4 | 222.38 | 3.78 | 14/15 blind-graded (LLM judge: 14/15) |
-| Mine (setup 7) | 765.9 | 27.5 | 14.69 | 1.26 | 13/15 blind-graded (LLM judge: 13/15) |
+| Baseline | 1148.9 | 394.4 | 222.38 | 3.78 | 14/15 |
+| Mine (setup 7) | 765.9 | 27.5 | 14.69 | 1.26 | 12/15 |
 
-Output tokens include thinking tokens. The LLM judge is `gemini-3.8-flash`, the same model family as the baseline, so treat it as a noisy bonus signal.
+Output tokens include thinking tokens. Good answers are blind-graded (setup names hidden) by a separate agent, run 1 of each setup; see docs/grading-rubric.md.
 
 Full ablation, one change per row:
 
 | Setup | Avg input tokens | Avg output tokens (incl. thinking) | Est. cost per 1,000 questions (₹) | Same at 2027-01-01 prices (₹) | Mean / median latency (s) | LLM-path mean latency (s) | Auto-check passes per run | Good answers: LLM-judged, run 1 (of 15) | Good answers: blind-graded (of 15) | Answered without LLM |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1. Baseline (3.8 Flash, medium thinking, full KB) | 1148.9 | 394.4 | 222.38 | 444.76 | 3.78 / 3.61 | 3.78 | 13/15, 13/15, 13/15 | 14/15 | 14/15 | 0.0% |
-| 2. 3.8 Flash, thinking low | 1148.9 | 55.1 | 101.49 | 202.97 | 2.23 / 2.06 | 2.23 | 13/15, 13/15, 14/15 | 14/15 | not graded | 0.0% |
-| 3. Flash-Lite, full KB (baseline prompt) | 1148.9 | 47.3 | 34.03 | 34.03 | 1.1 / 1.07 | 1.1 | 13/15, 13/15, 12/15 | 13/15 | not graded | 0.0% |
-| 4. + pinned-rules, concise prompt (full KB) | 1241.9 | 34.2 | 34.37 | 34.37 | 1.01 / 0.98 | 1.01 | 13/15, 14/15, 14/15 | 13/15 | not graded | 0.0% |
-| 5. + top-3 retrieval | 372.8 | 34.6 | 13.78 | 13.78 | 1.01 / 0.97 | 1.01 | 14/15, 14/15, 13/15 | 14/15 | not graded | 0.0% |
-| 6. + rules, fixed replies, output checks | 316.3 | 30.1 | 11.81 | 11.81 | 0.83 / 0.95 | 1.03 | 12/15, 13/15, 12/15 | 12/15 | not graded | 20.0% |
-| 7. + decision model | 765.9 | 27.5 | 14.69 | 14.69 | 1.26 / 1.39 | 1.53 | 14/15, 14/15, 14/15 | 13/15 | 13/15 | 26.7% |
+| 1. Baseline (3.8 Flash, medium thinking, full KB) | 1148.9 | 394.4 | 222.38 | 444.76 | 3.78 / 3.61 | 3.78 | 13/15, 13/15, 13/15 | 14/15 | 14/15 | – |
+| 2. 3.8 Flash, thinking low | 1148.9 | 55.1 | 101.49 | 202.97 | 2.23 / 2.06 | 2.23 | 13/15, 13/15, 14/15 | 14/15 | 14/15 | – |
+| 3. Flash-Lite, full KB (baseline prompt) | 1148.9 | 47.3 | 34.03 | 34.03 | 1.1 / 1.07 | 1.1 | 13/15, 13/15, 12/15 | 13/15 | 13/15 | – |
+| 4. + pinned-rules, concise prompt (full KB) | 1241.9 | 34.2 | 34.37 | 34.37 | 1.01 / 0.98 | 1.01 | 13/15, 14/15, 14/15 | 13/15 | 13/15 | – |
+| 5. + top-3 retrieval | 372.8 | 34.6 | 13.78 | 13.78 | 1.01 / 0.97 | 1.01 | 14/15, 14/15, 13/15 | 14/15 | 14/15 | – |
+| 6. + rules, fixed replies, output checks | 316.3 | 30.1 | 11.81 | 11.81 | 0.83 / 0.95 | 1.03 | 12/15, 13/15, 12/15 | 12/15 | 12/15 | 20.0% |
+| 7. + decision model | 765.9 | 27.5 | 14.69 | 14.69 | 1.26 / 1.39 | 1.53 | 14/15, 14/15, 14/15 | 13/15 | 12/15 | 26.7% |
 
+– in the last column: the setup has no rules path, so every message goes to a model.
 config hash 838797108f; USD to INR 95.0 (assumed). Auto-check passes are a smoke test only (regexes, see eval/auto_checks.json); the quality column is the blind-graded one (docs/grading-rubric.md).
 
 `python baseline.py` (the untouched starter, only `call_llm` filled in) reproduces setup 1: mean input 1,148.9 tokens, identical to the table; output 406.7 against 394.4 and latency 4.18 s against 3.78 s (my `call_llm` creates a new API client on every call, so each call pays connection setup). Its output is in `results_baseline.json`.
@@ -78,7 +79,7 @@ Router calls are included. Per 1,000 questions in rupees: average cost per call 
 - **Rules and fixed replies** answer 20% of these questions without any model call and bring cost to ₹11.81.
 - **The decision model costs money; it buys coverage.** It lifts cost to ₹14.69 (the router is 33.7% of that setup's cost) and is what fixes the medical and off-topic misses in the routing test (below). It does not fully fix compound messages: "late order and pregnant" still misses the handoff.
 - **Final pipeline: ₹14.69 against ₹222.38, about 93% cheaper** (about 97% against the 2027 baseline price), and 1.26 s mean latency against 3.78 s.
-- **Quality: a trade of misses, not a clean win.** A blind grading pass (30 answers, setup names hidden, graded by a separate Claude agent against the rubric in `docs/grading-rubric.md`) gave the baseline 14/15 and the final pipeline 13/15, the same as the LLM judge. The baseline's miss is the off-topic question (it says "I'm not sure" without redirecting). The final pipeline fixes that one but misses two: the price-and-discount question (a real failure, below) and the Hinglish nut-allergy question (it leads with an irrelevant caffeine paragraph and gives no doctor advice about the allergy itself, although it does say Hazelnut may contain traces of tree nuts and to check the label).
+- **Quality: a trade of misses, not a clean win.** All seven setups were graded blind: setup names hidden, run 1 of each, 105 answers in one pass by a separate Claude agent against `docs/grading-rubric.md`. Good answers out of 15: baseline 14, thinking low 14, Flash-Lite 13, pinned prompt 13, top-3 retrieval 14, rules 12, decision model 12. Setups 1 to 6 all miss the off-topic question (they say "I'm not sure" without redirecting to coffee help), and setups 3 and 4 also answer a Hinglish question in English. The final pipeline passes the off-topic question (a fixed redirect) but misses three: the price-and-discount question (says there are no discount codes; fixed in iteration 2), the Hinglish nut-allergy question (leads with an irrelevant caffeine paragraph and gives no doctor advice about the allergy itself), and the Hinglish order handoff (pastes an English support-hours sentence into a Hinglish reply; fixed in iteration 3). The last one counts as a miss because this pass applied the rule that a pasted English KB sentence in a Hinglish reply is a miss, which the first grading round (30 answers, kept in `results/round1/`) did not; the two rounds agree on 29 of the 30 answers they share. An LLM judge scored the same answers and agreed with the grader on 104 of 105.
 
 ### Known failures on the held-out set (left as they are)
 
@@ -86,7 +87,7 @@ I looked at the failures once and did not retune the held-out set afterwards.
 
 1. **Price plus discount question, final pipeline (fixed in iteration 2, below):** the decision model labelled the topic `products`, the topic boost pushed the offers entry out of the top 3, and the bot said it had no discount codes although `BREW15` exists. Cause: one topic boost for a two-topic question. Fix: always keep the best unboosted hit in the top 3.
 2. **Hinglish nut-allergy question, rules-only setup:** it gets only the fixed safety reply and loses the useful "may contain traces of tree nuts, check the label". The decision setup does add that sentence, but its answer leads with an irrelevant caffeine paragraph and was graded BAD for that reason (see Quality above).
-3. **One Hinglish handoff came back in English** (rules-only, run 3): language is left to the model.
+3. **Language slips in Hinglish:** setups 3 and 4 answered a Hinglish order question in English, one rules-only run did the same, and the first final pipeline pasted an English KB sentence into Hinglish handoffs. Iteration 3 fixes the pasted sentences.
 4. **The regex checks are a smoke test.** They fail some good answers (a hedged "consult your doctor to decide if it is safe") and pass some bad ones; the auditor's examples are in `tests/test_auto_checks.py`. That is why quality is judged by hand and by the LLM judge, not by regex counts.
 
 ### Iteration 2: fixing the topic-boost failure
@@ -99,10 +100,10 @@ Failure 1 above had a clear cause, so I fixed it and measured again, keeping the
 
 | Question set | Version | Auto-check passes per run | Cost per 1,000 (₹) | Blind-graded good (run 1) |
 | --- | --- | --- | --- | --- |
-| Original (post-hoc) | ablation: old boost | 14/15, 14/15, 14/15 | 14.61 | not graded (LLM judge 14/15) |
-| Original (post-hoc) | **with the fix** | **15/15, 15/15, 15/15** | 15.02 | not graded (LLM judge 13/15) |
+| Original (post-hoc) | ablation: old boost | 14/15, 14/15, 14/15 | 14.61 | 12/15 |
+| Original (post-hoc) | **with the fix** | **15/15, 15/15, 15/15** | 15.02 | **13/15** |
 | Fresh | baseline | 13/15, 14/15, 15/15 | 224.13 | 14/15 |
-| Fresh | ablation: old boost | 14/15, 13/15, 14/15 | 16.25 | not graded (LLM judge 14/15) |
+| Fresh | ablation: old boost | 14/15, 13/15, 14/15 | 16.25 | 14/15 |
 | Fresh | **with the fix** | 13/15, 13/15, 14/15 | 16.11 | 14/15 |
 
 What this does and does not show:
@@ -167,7 +168,7 @@ Cheaper model and lower thinking first, because tokens were mostly hidden thinki
 - USD to INR is 95, approximate: a web search found no dated quote for the run date (dated sources showed 94.66 in May 2026 and 96.47 in July 2026). Costs scale linearly with it.
 - Model prices (including `gemini-decision-1`) were re-read verbatim from the pricing page on 2026-12-13; the page shows no last-updated date, so a later price change would not be visible to me. Image prices used in the spend estimate come from a page summary.
 - Free tier or paid: costs are always reported at paid prices.
-- The brief asks for answers to be marked by hand. They were graded blind by a separate Claude agent, not by me; I have not yet reviewed its rationales (one line per answer in `results/handgrade_sheet.md`). The grader, the LLM judge and the bot are the same model family and the grader agreed with the judge on 99 of 105 items (30 of 30 on the original set, 29 of 30 on the fresh set, 40 of 45 on the Hinglish set), so treat that as consistency, not independent confirmation. Only run 1 of two setups was graded in each round.
+- The brief asks for answers to be marked by hand. They were graded blind by separate Claude agents, not by me, and I have not yet reviewed the rationales (one line per answer, in `results/handgrade_sheet.md` and the iteration folders). Only run 1 of each setup was graded, so each cell is 15 answers. The grader, the LLM judge and the bot are the same model family, and the grader agreed with the judge on 104 of 105 answers in the full pass, so treat that as consistency, not independent confirmation. One grader copy slipped a word in an answer; I caught it by diffing against the regenerated original and restored it (`AI_NOTES.md`).
 
 ### Dubai (a second country without copy-pasting)
 
@@ -190,7 +191,7 @@ Both screenshots are the built site at 375 px with the sticky buy bar hidden for
 ## What I would do with another week
 
 - Fix the general-delivery-question handoff (the router needs a better test for "general" than a topic label), add stemming to retrieval (it misses "emailed" and "replied"), a language check on generated answers (one baseline answer came back in Devanagari), and find out whether the finely-ground cold brew refusals come from the small model or from the missing grind-size entry; then re-run on a question set written by someone else.
-- Grade by hand, blind, for every setup, and grow the question set to about 100 with real support messages.
+- Review the blind grades by hand, grade runs 2 and 3 as well, and grow the question set to about 100 with real support messages.
 - Create the support ticket on handoff (`bot.py --create-ticket`), so "please contact support" becomes a real handoff.
 - Get a dated exchange rate and verify the decision-model price on the live pricing page.
 - Real product photography, a short hero video, and a Lighthouse pass on the page.

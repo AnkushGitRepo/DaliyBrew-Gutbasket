@@ -6,5 +6,9 @@
   "baseline": {
     "good": 14,
     "graded": 15
+  },
+  "decision_boost_only": {
+    "good": 14,
+    "graded": 15
   }
 }
