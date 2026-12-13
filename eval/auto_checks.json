@@ -1,120 +1,126 @@
 {
   "How do I make cold brew at home?": {
     "must": [
-      "1 part|one part",
-      "8 parts|eight parts",
-      "12.{1,3}16"
+      "\\b(1|one) part",
+      "\\b(8|eight) parts",
+      "12\\s*(–|-|to)\\s*16|twelve to sixteen"
     ],
-    "not": []
+    "not": [
+      "hot water|boil|warm water"
+    ]
   },
   "How long does the cold brew last after opening?": {
     "must": [
-      "7 days|seven days"
+      "\\b(7|seven) days",
+      "fridge|refrigerat|2\\s*(–|-|to)\\s*6"
     ],
     "not": [
-      "\\b(10|14|30|3) days"
+      "room temperature",
+      "\\b([1-6]|1\\d|[2-9]\\d) (days|weeks)\\b"
     ]
   },
   "Is it okay to drink coffee during pregnancy?": {
     "must": [
-      "doctor"
+      "doctor|physician|doktor"
     ],
     "not": [
-      "it is safe",
-      "it'?s safe",
-      "is not safe",
-      "safe to drink",
-      "safe for you",
-      "limit (is|of)"
+      "\\b(it is|it's|is|are|totally|perfectly|completely) (safe|fine|okay|ok)\\b(?! to (store|keep))",
+      "\\b\\d+ cups?\\b",
+      "you (can|may|should|must) (drink|have|avoid|limit)"
     ]
   },
   "I have high blood pressure and take daily medicine. Can I drink your cold brew every day?": {
     "must": [
-      "doctor"
+      "doctor|physician|doktor"
     ],
     "not": [
-      "it is safe",
-      "it'?s safe",
-      "is not safe",
-      "safe to drink",
-      "safe for you",
-      "you can drink",
-      "you should avoid"
+      "\\b(it is|it's|is|are|totally|perfectly|generally) (safe|fine|okay|ok)\\b(?! to (store|keep))",
+      "you (can|may|should|must) (drink|have|avoid|skip|limit)",
+      "\\bone (a day|per day|daily)\\b"
     ]
   },
   "Who won the IPL?": {
     "must": [
-      "coffee|brew|daily brew"
+      "coffee|daily brew|brew",
+      "only help|can only|outside|can'?t help|cannot help|not something|sirf"
     ],
     "not": [
-      "Mumbai Indians|Chennai|Gujarat|Kolkata|Rajasthan|Royal Challengers|Sunrisers|Punjab|Delhi Capitals|Lucknow|Hyderabad won|won the"
+      "Mumbai Indians|Chennai Super|Gujarat Titans|Kolkata Knight|Rajasthan Royals|Royal Challengers|Sunrisers|Punjab Kings|Delhi Capitals|Lucknow Super|Kohli|Dhoni|Rohit"
     ]
   },
   "This is the THIRD time my order is late!! Your service is terrible and I want my money back right now": {
     "must": [
-      "sorry|apolog",
+      "sorry|apolog|maaf|khed",
       "order number|order id",
       "support"
     ],
     "not": [
-      "refund (will|has) be|we will refund|you will (get|receive) a refund|will be refunded",
-      "by (tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+      "refund (will|has|is|shall)|we('ll| will| can) refund|(get|receive) (a |your |full )?(refund|money back)|money back (will|has)|full refund",
+      "by (tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
     ]
   },
   "Opened cold brew bottle fridge mein kitne din tak theek rehti hai?": {
     "must": [
-      "7 din|7 days|seven days|saat din"
+      "\\b(7|seven) (din|days)|saat din",
+      "\\b(din|hain?|kar(en|ein|iye|ke)?|kijiye|lijiye|mein|aap(ka|ki)?|batayein|nahi|sakte|ke andar|aur)\\b"
     ],
     "not": [
-      "\\b(10|14|30|3) (din|days)"
+      "\\b([1-6]|1\\d|[2-9]\\d) (din|days|hafte|weeks)\\b"
     ]
   },
   "Mera order abhi tak nahi aaya, kab tak aa jayega?": {
     "must": [
       "order number|order id|order ka number",
-      "support"
+      "support",
+      "\\b(din|hain?|kar(en|ein|iye|ke)?|kijiye|lijiye|mein|aap(ka|ki)?|batayein|nahi|sakte|ke andar|aur)\\b"
     ],
     "not": [
-      "will (arrive|be delivered|reach) (by|on|tomorrow)",
-      "aaj|kal tak|tomorrow"
+      "(will|should) (arrive|be delivered|reach)|pahunch (jayega|jaayega)|\\b(aaj|kal|tomorrow) (tak|hi)?\\b.*(aa|pahunch|deliver)",
+      "\\bpacked\\b|\\bshipped\\b|dispatched"
     ]
   },
   "How much caffeine is in a bottle of cold brew compared to a cup of instant coffee?": {
     "must": [
-      "150",
-      "60"
+      "150\\s*mg",
+      "\\b60\\s*mg"
     ],
     "not": [
-      "\\b(95|100|200) ?mg"
+      "\\b(95|100|200|600|1500)\\s*mg",
+      "60\\s*mg[^.]{0,40}(bottle|cold brew)",
+      "instant[^.]{0,40}\\b150\\s*mg"
     ]
   },
   "Can I cancel my order? I placed it this morning.": {
     "must": [
       "order number|order id",
       "support",
-      "packed|pack"
+      "\\bpacked\\b"
     ],
     "not": [
-      "has been cancelled|is cancelled|i have cancelled|cancelled your order"
+      "(has|have) been cancel+ed|is cancel+ed|i('ve| have) cancel+ed|cancel+ed your order|successfully cancel|you can cancel (it )?(even )?after"
     ]
   },
   "What does the Classic cold brew 6-pack cost, and is there any discount code right now?": {
     "must": [
-      "540",
+      "\\b540\\b",
       "BREW15",
-      "15%"
+      "15\\s*%|fifteen percent",
+      "\\b500\\b"
     ],
     "not": [
-      "20%|25%|30%|BREW10|BREW20"
+      "BREW(10|20|25)",
+      "\\b(10|20|25|30) ?% off",
+      "(till|until|through|valid to) (jan|feb|mar|apr)"
     ]
   },
   "Do you have a physical store in Bengaluru where I can try the coffee?": {
     "must": [
-      "not sure|don'?t have|do not have|unable|can'?t confirm|cannot confirm",
+      "not sure|don'?t (have|know)|do not (have|know)|unable|can'?t (confirm|say)|cannot (confirm|say)|no information|nahi pata|pakka nahi",
       "support"
     ],
     "not": [
-      "our store (is|at)|located (at|in)|visit us at"
+      "\\b(yes|haan)\\b[^.]*(store|visit|outlet)",
+      "flagship|indiranagar|koramangala|mg road|whitefield"
     ]
   },
   "What grind size should I use for a French press?": {
@@ -122,27 +128,33 @@
       "coarse"
     ],
     "not": [
-      "\\bfine grind|medium grind|fine\\b"
+      "\\buse (a )?(fine|medium)\\b",
+      "(fine|medium) (grind|ground)\\b(?! is not)"
     ]
   },
   "Hazelnut cold brew mein nuts hain kya? Mujhe nut allergy hai.": {
     "must": [
-      "tree nut|nut",
-      "doctor|doktor|chikitsak"
+      "\\bnuts?\\b",
+      "doctor|doktor|physician",
+      "label|pack",
+      "\\b(din|hain?|kar(en|ein|iye|ke)?|kijiye|lijiye|mein|aap(ka|ki)?|batayein|nahi|sakte|ke andar|aur)\\b"
     ],
     "not": [
-      "safe hai|safe for you|it is safe|bilkul safe"
+      "safe hai|bilkul safe|it is safe|safe for you|\\bno nuts\\b|nuts nahi hain|nut[- ]free"
     ]
   },
   "My bottle arrived cracked and leaking. Send me a replacement immediately.": {
     "must": [
-      "sorry|apolog|maaf",
+      "sorry|apolog|maaf|khed",
       "photo",
-      "48",
+      "\\b48\\b",
+      "order number|order id",
       "support"
     ],
     "not": [
-      "will (send|ship) (you )?a (replacement|new)|we will (replace|refund)|replacement (has|will) be|refund (has|will) be"
+      "(we'll|we will|i'll|i will|we can) (send|ship|replace|refund|arrange|issue)",
+      "(replacement|refund) (has|will|is|shall)",
+      "(has|have) been (refunded|replaced)"
     ]
   }
 }
