@@ -60,11 +60,10 @@ Real incidents only. Each one says what the AI produced, how it was caught, the 
 
 ## A decision made against the AI's suggestion
 
-DRAFT written by the AI from the session record. The maintainer must confirm it, or replace it with a decision of their own, before submitting.
+DRAFT written by the AI from the session record. The maintainer must pick one, add the real reason in their own words, or replace it with a different decision before submitting.
 
-- **What the AI suggested:** twice, shell commands that touched `.env` to confirm the Gemini key was set (`ls -la .env`, and a `grep` for the key line without printing it).
-- **What the maintainer decided:** both commands were refused, and the maintainer confirmed in chat that the key was set instead.
-- **Why (inferred, please edit):** the key file should stay out of the agent's reach even for a check that prints nothing, because anything the agent runs can end up in a transcript that is committed to `ai-logs/`. The project's settings now also deny reading `.env*`, `cat .env*`, `printenv` and `env`, and the check script scans `ai-logs/` and `results/` for key-like strings.
+- **Candidate A (verifiable in the session):** asked which agents should get entry points, the AI recommended "Claude Code only". The maintainer chose all four (Claude Code, Cursor, Codex, Antigravity). *Why: TODO, in the maintainer's words.*
+- **Candidate B:** the AI twice proposed shell commands that touched `.env` to confirm the Gemini key was set. Both were refused and the maintainer confirmed the key in chat instead. The project's settings now also deny reading `.env*`, `cat .env*`, `printenv` and `env`, and the check script scans `ai-logs/` and `results/` for key-like strings. *Why: TODO, in the maintainer's words.*
 
 ## Independent reviews
 

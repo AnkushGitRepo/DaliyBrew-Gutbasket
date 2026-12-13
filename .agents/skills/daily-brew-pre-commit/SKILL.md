@@ -22,6 +22,7 @@ Run only what exists in this project, and say which you did not run.
 - Delete stray IDE/file-sync duplicates (`name 2.ext`) first: `find . -name '* [2-9].*' -not -path '*/node_modules/*' -print` (confirm, then delete).
 - Docs move with code: update `docs/` (CODEMAP, ADR) when the change calls for it.
 - Never commit `.env*` values, keys or tokens. Check `git diff --staged` for keys, and that `ai-logs/` exports contain none.
+- Never `git add -A` while `results/handgrade_key.json` exists and grading is unfinished; add paths explicitly.
 - Never edit `eval/questions.txt` or `eval/expected.md` after their commit to make a run pass.
 
 ## Commit

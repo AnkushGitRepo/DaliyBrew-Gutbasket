@@ -1,4 +1,5 @@
 # Python 3.11+ required: google-genai 3.x does not support 3.9/3.10
-google-genai>=3.2
-rank-bm25
-pytest
+# Pinned to the versions the benchmark ran with (results/summary.json).
+google-genai==3.9.0
+rank-bm25==0.2.2
+pytest==9.2.0

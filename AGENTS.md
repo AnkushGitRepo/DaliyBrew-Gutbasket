@@ -15,7 +15,7 @@ here — if two files ever disagree, **this file wins**. Keep it short: detail l
 ## Project summary
 
 A take-home assignment for a fictional D2C coffee brand, "Daily Brew" (cold brew, beans, instant coffee). All data is synthetic.
-Brief: [`Tech Intern Take-home Assignment.md`](./Tech%20Intern%20Take-home%20Assignment.md). Budget: 12-15 hours, API spend well under ₹200.
+Brief: `Tech Intern Take-home Assignment.md` (kept locally and not committed). Budget: 12-15 hours, API spend well under ₹200.
 A small thing done well beats a big thing half done. Never invent metrics, results or "battle-tested" language in README or copy;
 say plainly what exists and what stage it is at.
 

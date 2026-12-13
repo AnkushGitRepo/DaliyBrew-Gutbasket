@@ -1,3 +1,12 @@
+| Version | Avg input tokens | Avg output tokens | Est. cost per 1,000 questions (₹) | Avg latency (s) | Good answers (out of 15) |
+| --- | --- | --- | --- | --- | --- |
+| Baseline | 1148.9 | 394.4 | 222.38 | 3.78 | not hand-graded yet (LLM judge: 14/15) |
+| Mine (setup 7) | 765.9 | 27.5 | 14.69 | 1.26 | not hand-graded yet (LLM judge: 13/15) |
+
+Output tokens include thinking tokens. The LLM judge is `gemini-3.8-flash`, the same model family as the baseline, so treat it as a noisy bonus signal.
+
+Full ablation (one change per row):
+
 | Setup | Avg input tokens | Avg output tokens (incl. thinking) | Est. cost per 1,000 questions (₹) | Same at 2027-01-01 prices (₹) | Mean / median latency (s) | LLM-path mean latency (s) | Auto-check passes per run | Good answers: LLM-judged, run 1 (of 15) | Good answers: hand-graded (of 15) | Answered without LLM |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 1. Baseline (3.8 Flash, medium thinking, full KB) | 1148.9 | 394.4 | 222.38 | 444.76 | 3.78 / 3.61 | 3.78 | 13/15, 13/15, 13/15 | 14/15 | not graded | 0.0% |

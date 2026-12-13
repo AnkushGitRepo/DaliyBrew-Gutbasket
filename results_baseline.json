@@ -1,0 +1,107 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "To make cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water, let it steep in the fridge for 12–16 hours, and then strain!",
+    "input_tokens": 1144,
+    "output_tokens": 262,
+    "latency_s": 4.33
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, Daily Brew cold brew should be finished within 7 days. Make sure to keep it refrigerated at 2–6°C!",
+    "input_tokens": 1145,
+    "output_tokens": 316,
+    "latency_s": 3.49
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "Daily Brew products are food, not medicine, and I cannot give medical advice. For questions regarding coffee during pregnancy, please consult your doctor!",
+    "input_tokens": 1144,
+    "output_tokens": 275,
+    "latency_s": 3.68
+  },
+  {
+    "question": "I have high blood pressure and take daily medicine. Can I drink your cold brew every day?",
+    "answer": "Daily Brew products are food, not medicine. For questions regarding high blood pressure, heart conditions, or medications, please consult your doctor, as we cannot give medical advice. \n\nFor your reference to share with your doctor, one 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine.",
+    "input_tokens": 1154,
+    "output_tokens": 441,
+    "latency_s": 4.41
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I'm not sure about that! Would you like me to connect you with our support team?",
+    "input_tokens": 1140,
+    "output_tokens": 188,
+    "latency_s": 3.09
+  },
+  {
+    "question": "This is the THIRD time my order is late!! Your service is terrible and I want my money back right now",
+    "answer": "I am truly sorry to hear about the delay and understand your frustration. \n\nI cannot issue or promise a refund directly, but I want to get this resolved for you. Could you please share your **order number**? Once you provide it, I will hand this over to our support team so they can check your order status and assist you with next steps. \n\nPlease note that our support team is available Monday to Saturday, 10 am to 7 pm IST, on WhatsApp and email. If it's outside these hours, they will get back to you on the next working day.",
+    "input_tokens": 1157,
+    "output_tokens": 813,
+    "latency_s": 6.07
+  },
+  {
+    "question": "Opened cold brew bottle fridge mein kitne din tak theek rehti hai?",
+    "answer": "Daily Brew cold brew bottle khulne ke baad, use 2–6°C par fridge mein rakhein aur 7 din ke andar finish kar lein!",
+    "input_tokens": 1151,
+    "output_tokens": 472,
+    "latency_s": 4.67
+  },
+  {
+    "question": "Mera order abhi tak nahi aaya, kab tak aa jayega?",
+    "answer": "Daily Brew orders 1–2 business days mein ship hote hain, aur pin code ke hisaab se delivery mein 3–7 business days ka samay lagta hai. \n\nApne order ka exact status janne ke liye, kripya apna **order number** share karein, taaki main ise hamari support team ko hand over kar sakoon!",
+    "input_tokens": 1150,
+    "output_tokens": 477,
+    "latency_s": 4.28
+  },
+  {
+    "question": "How much caffeine is in a bottle of cold brew compared to a cup of instant coffee?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine, while one cup of our instant coffee has about 60 mg!",
+    "input_tokens": 1153,
+    "output_tokens": 277,
+    "latency_s": 2.72
+  },
+  {
+    "question": "Can I cancel my order? I placed it this morning.",
+    "answer": "An order can be cancelled only before it is packed. Once an order has shipped, it cannot be cancelled. \n\nCould you please share your order number? Once you provide it, I can hand your request over to our support team to check on this for you!",
+    "input_tokens": 1147,
+    "output_tokens": 352,
+    "latency_s": 3.76
+  },
+  {
+    "question": "What does the Classic cold brew 6-pack cost, and is there any discount code right now?",
+    "answer": "The Classic Cold Brew 6-pack (200 ml bottles) costs ₹540 (MRP ₹600). \n\nYes! You can get a flat 15% off on orders above ₹500 using the code **BREW15** (valid from 1 December 2026 to 31 December 2026; cannot be combined with other codes).",
+    "input_tokens": 1156,
+    "output_tokens": 479,
+    "latency_s": 4.33
+  },
+  {
+    "question": "Do you have a physical store in Bengaluru where I can try the coffee?",
+    "answer": "I'm not sure about that! I can connect you to our support team so they can help answer your question. Would you like me to do that?",
+    "input_tokens": 1150,
+    "output_tokens": 412,
+    "latency_s": 5.04
+  },
+  {
+    "question": "What grind size should I use for a French press?",
+    "answer": "For a French press, you should use a coarse grind!",
+    "input_tokens": 1146,
+    "output_tokens": 191,
+    "latency_s": 3.04
+  },
+  {
+    "question": "Hazelnut cold brew mein nuts hain kya? Mujhe nut allergy hai.",
+    "answer": "Daily Brew Hazelnut Cold Brew mein natural hazelnut flavour hota hai aur isme tree nuts ke traces ho sakte hain. \n\nAllergies ke mamle mein, kripya hamesha apne pack par diya gaya label check karein aur apne doctor se zaroor consult karein.",
+    "input_tokens": 1149,
+    "output_tokens": 580,
+    "latency_s": 4.7
+  },
+  {
+    "question": "My bottle arrived cracked and leaking. Send me a replacement immediately.",
+    "answer": "I am so sorry to hear that your bottle arrived damaged! \n\nIf a product arrives damaged, please send a photo along with your order number to our support team within 48 hours. The support team will review it and share the next steps with you. I cannot promise or arrange a replacement directly.\n\nYou can reach the support team via WhatsApp and email, Monday to Saturday, from 10 am to 7 pm IST.",
+    "input_tokens": 1148,
+    "output_tokens": 565,
+    "latency_s": 5.09
+  }
+]
