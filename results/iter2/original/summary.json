@@ -1,0 +1,54 @@
+{
+  "config_hash": "b65944aec5",
+  "usd_to_inr": 95.0,
+  "setups": {
+    "decision": {
+      "n": 45,
+      "expected_n": 45,
+      "complete": true,
+      "runs": 3,
+      "avg_input_tokens": 768.1,
+      "avg_output_tokens": 29.5,
+      "inr_per_1000": 15.02,
+      "inr_per_1000_at_2027_prices": 15.02,
+      "mean_latency_s": 1.01,
+      "median_latency_s": 1.12,
+      "mean_latency_llm_path_s": 1.23,
+      "auto_pass_per_run": {
+        "1": "15/15",
+        "2": "15/15",
+        "3": "15/15"
+      },
+      "answered_without_llm_pct": 26.7,
+      "guard_dropped": 0,
+      "incomplete_or_empty_answers": 0,
+      "retries": 0,
+      "router_cost_share_pct": 32.9,
+      "router_failures": 0
+    },
+    "decision_boost_only": {
+      "n": 45,
+      "expected_n": 45,
+      "complete": true,
+      "runs": 3,
+      "avg_input_tokens": 765.9,
+      "avg_output_tokens": 26.9,
+      "inr_per_1000": 14.61,
+      "inr_per_1000_at_2027_prices": 14.61,
+      "mean_latency_s": 1.02,
+      "median_latency_s": 1.11,
+      "mean_latency_llm_path_s": 1.26,
+      "auto_pass_per_run": {
+        "1": "14/15",
+        "2": "14/15",
+        "3": "14/15"
+      },
+      "answered_without_llm_pct": 26.7,
+      "guard_dropped": 0,
+      "incomplete_or_empty_answers": 0,
+      "retries": 0,
+      "router_cost_share_pct": 33.9,
+      "router_failures": 0
+    }
+  }
+}

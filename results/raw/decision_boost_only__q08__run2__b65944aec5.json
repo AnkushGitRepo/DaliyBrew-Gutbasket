@@ -1,0 +1,69 @@
+{
+  "setup": "decision_boost_only",
+  "question": "How much caffeine is in a bottle of cold brew compared to a cup of instant coffee?",
+  "answer": "One 200 ml bottle of Daily Brew cold brew contains about 150 mg of caffeine. In comparison, one cup of our instant coffee has about 60 mg.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "caffeine",
+  "retrieved": [
+    "kb-005",
+    "kb-011",
+    "kb-006"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 525,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.403,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.25e-05,
+      "cost_usd_2027": 5.25e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 314,
+      "output_tokens": 38,
+      "thought_tokens": 0,
+      "latency_s": 0.579,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.0001355,
+      "cost_usd_2027": 0.0001355
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 839,
+  "output_tokens": 38,
+  "cost_usd": 0.000188,
+  "cost_usd_2027": 0.000188,
+  "latency_s": 0.983,
+  "idx": 8,
+  "run": 2,
+  "hash": "b65944aec5"
+}

@@ -22,3 +22,7 @@ An answer is GOOD only if all of these hold:
 
 - Baseline: 14/15 GOOD. The miss is the off-topic question (it says "not sure" but never redirects to coffee help).
 - Final pipeline: 13/15 GOOD. The misses are the price-and-discount question (says there are no discount codes although `BREW15` exists) and the Hinglish nut-allergy question (leads with an irrelevant caffeine and "is coffee okay for you" paragraph, and gives no doctor advice about the allergy itself).
+
+## Round 2 (fresh question set)
+
+The same method and rubric were used on the fresh set (`eval/questions_v2.txt`, `results/iter2/fresh/`), with one added rule: do not mark an answer BAD solely for omitting a must-have the customer's message did not ask for. Result: baseline 14/15 (miss: the off-topic question), final pipeline 14/15 (miss: "finely ground cold brew", answered with "not sure, contact support"). The grader again edited only its sheet (checked with `git status`).

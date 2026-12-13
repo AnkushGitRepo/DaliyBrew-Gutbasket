@@ -58,6 +58,22 @@ Real incidents only. Each one says what the AI produced, how it was caught, the 
 - **How it was caught:** listing which questions the judge actually marked BAD. The baseline's miss was the off-topic question; the final pipeline's two misses were the discount question and the allergy question, and the judge's note on the allergy answer was partly wrong (the answer did say to ask a doctor).
 - **Fix:** the README now names the misses and calls the judge a noisy signal.
 
+### 8. A regression test that passed before the fix existed
+
+- **What the AI produced:** a test meant to reproduce the topic-boost eviction, written from the held-out question's idea with a new dev wording.
+- **How it was caught:** the test passed before any code change, so it proved nothing. I tried several phrasings against the retriever until one failed with the old behaviour ("what does the classic cold brew pack cost and any discount code today"), and made that the test, with an assertion that the old behaviour really does evict `kb-012`.
+- **Where:** `tests/test_retrieval.py`. The first fix idea (keep only the single best unboosted hit) would not have saved `kb-012`, which is the second-best match; the rule became "never evict the top two".
+
+### 9. Tooling side effects on committed results
+
+- **What the AI produced:** a `retrieval` run without `--out` that silently overwrote the committed `results/retrieval.json`, and a status message with a hardcoded path that pointed at the wrong sheet.
+- **How it was caught:** `git status` showed the committed file modified (and I checked the v1 grading sheet and key were untouched). Restored with `git checkout`, fixed the message, and wrote the second round into separate folders (`results/iter2/fresh`, `results/iter2/original`).
+
+### 10. An expectation that asked for more than the question did
+
+- **What the AI produced:** a must-have in the fresh set's expectations ("the 6-pack is ₹540") for a question that never asked the price, which made correct answers fail the automatic check in both variants.
+- **How it was caught:** reading the failing answers before drawing conclusions. The committed expectation was not edited to make a run pass; the README states the flaw, and the blind grader was told not to mark an answer BAD for omitting something the customer did not ask.
+
 ## A decision made against the AI's suggestion
 
 DRAFT written by the AI from the session record. The maintainer must pick one, add the real reason in their own words, or replace it with a different decision before submitting.

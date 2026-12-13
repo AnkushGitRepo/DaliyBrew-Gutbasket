@@ -1,0 +1,50 @@
+{
+  "setup": "decision_boost_only",
+  "question": "Mera order abhi tak nahi aaya, kab tak aa jayega?",
+  "answer": "Main order khud check nahi kar paata. Kripya apna order number hamari support team ko batayein taaki woh dekh sakein. The Daily Brew support team is available Monday to Saturday, 10 am to 7 pm IST, on WhatsApp and email. Outside these hours, leave a message and the team will reply the next working day.",
+  "route": "fixed",
+  "reason": "order_status",
+  "flags": {
+    "medical": false,
+    "order_status": true,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "orders",
+  "retrieved": null,
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": null,
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 522,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.417,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.22e-05,
+      "cost_usd_2027": 5.22e-05
+    }
+  ],
+  "llm_calls": 0,
+  "input_tokens": 522,
+  "output_tokens": 0,
+  "cost_usd": 5.22e-05,
+  "cost_usd_2027": 5.22e-05,
+  "latency_s": 0.417,
+  "idx": 7,
+  "run": 3,
+  "hash": "b65944aec5"
+}

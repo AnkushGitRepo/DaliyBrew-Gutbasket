@@ -14,7 +14,7 @@ Python 3.11+ is required (`google-genai` 3.x does not install on older Pythons).
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env                      # add GEMINI_API_KEY
-pytest                                    # 85 tests, no network
+pytest                                    # 88 tests, no network
 python bot.py "How long does opened cold brew last?"     # one question through the final pipeline
 python baseline.py                        # the starter baseline on the 15 held-out questions (15 paid calls)
 python evaluate.py run --dry-run          # shows what a full run would do; drop --dry-run to run (about $0.20)
@@ -74,10 +74,35 @@ Router calls are included. Per 1,000 questions in rupees: average cost per call 
 
 I looked at the failures once and did not retune the held-out set afterwards.
 
-1. **Price plus discount question, final pipeline:** the decision model labelled the topic `products`, the topic boost pushed the offers entry out of the top 3, and the bot said it had no discount codes although `BREW15` exists. Cause: one topic boost for a two-topic question. Fix: always keep the best unboosted hit in the top 3.
+1. **Price plus discount question, final pipeline (fixed in iteration 2, below):** the decision model labelled the topic `products`, the topic boost pushed the offers entry out of the top 3, and the bot said it had no discount codes although `BREW15` exists. Cause: one topic boost for a two-topic question. Fix: always keep the best unboosted hit in the top 3.
 2. **Hinglish nut-allergy question, rules-only setup:** it gets only the fixed safety reply and loses the useful "may contain traces of tree nuts, check the label". The decision setup answers it.
 3. **One Hinglish handoff came back in English** (rules-only, run 3): language is left to the model.
 4. **The regex checks are a smoke test.** They fail some good answers (a hedged "consult your doctor to decide if it is safe") and pass some bad ones; the auditor's examples are in `tests/test_auto_checks.py`. That is why quality is judged by hand and by the LLM judge, not by regex counts.
+
+### Iteration 2: fixing the topic-boost failure
+
+Failure 1 above had a clear cause, so I fixed it and measured again, keeping the first benchmark intact (git tag `benchmark-v1`, `results/`). New outputs are in `results/iter2/` and the code is tagged `iteration-2`.
+
+**The fix.** The topic boost may still reorder results and fill free slots, but it can no longer push out the two best matches by raw BM25 score (`keep_top=2` in `retrieval.py`). One slot was not enough: in the dev phrasing that reproduced the failure, the offers entry was the second-best match. A regression test documents the old behaviour (`tests/test_retrieval.py`).
+
+**How it was measured without cheating.** The original held-out set had been seen, so I wrote a fresh set of 15 questions (`eval/questions_v2.txt`, expectations and checks) and committed it before touching the code. I ran the baseline, the fix, and an ablation with the old boost behaviour (`decision_boost_only`), three runs each, plus the fix and the ablation on the original set (post-hoc, no longer held-out). Cost of both stages: about $0.14.
+
+| Question set | Version | Auto-check passes per run | Cost per 1,000 (₹) | Blind-graded good (run 1) |
+| --- | --- | --- | --- | --- |
+| Original (post-hoc) | ablation: old boost | 14/15, 14/15, 14/15 | 14.61 | not graded (LLM judge 14/15) |
+| Original (post-hoc) | **with the fix** | **15/15, 15/15, 15/15** | 15.02 | not graded (LLM judge 13/15) |
+| Fresh | baseline | 13/15, 14/15, 15/15 | 224.13 | 14/15 |
+| Fresh | ablation: old boost | 14/15, 13/15, 14/15 | 16.25 | not graded (LLM judge 14/15) |
+| Fresh | **with the fix** | 13/15, 13/15, 14/15 | 16.11 | 14/15 |
+
+What this does and does not show:
+
+- **The fix works on the failure it targets.** On the original set the discount question now retrieves the offers entry and answers with `BREW15`, ₹500 minimum and the end date, in all three runs, for about ₹0.40 more per 1,000 questions. The LLM judge still marked that answer BAD for omitting the ₹600 MRP, which I think is too strict.
+- **The fresh set does not validate it.** The fix and the ablation retrieved identical entries on every fresh question: on both two-topic questions the decision model picked an already-correct topic, so the boost never evicted anything. The fresh set's 0 to 1 point gap between them is sampling noise.
+- **The savings held on new questions:** the fix costs ₹16.11 per 1,000 against ₹224.13 for the baseline (about 93% cheaper), and graded 14/15, level with the baseline's 14/15. Both graders (the LLM judge and a blind agent, `docs/grading-rubric.md`) marked the baseline's miss as the off-topic question again.
+- **My check was flawed.** The coupon question fails the automatic check in both variants because I listed "the 6-pack is ₹540" as a must-have although the customer never asked the price. The answers are correct, and I left the committed expectation alone and say so here.
+- **New weakness:** the final pipeline answered "I'm not sure, contact support" to the finely-ground cold brew question even though the right entry was retrieved (the baseline gave "coarse" three times out of three); the blind grader marked it BAD. A small model is more conservative than the baseline with a shorter context.
+- **Retrieval misses "emailed":** the fresh set's expected entry is in the top 3 for 12 of 13 questions. The miss is a complaint about unanswered "emailed" messages: the aliases have "emails" but there is no stemming (`results/iter2/fresh/retrieval.json`). Not tuned.
 
 ### Routing test: rules only against rules plus decision model
 

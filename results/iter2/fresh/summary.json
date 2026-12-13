@@ -1,0 +1,78 @@
+{
+  "config_hash": "318a8f87d1",
+  "usd_to_inr": 95.0,
+  "setups": {
+    "baseline": {
+      "n": 45,
+      "expected_n": 45,
+      "complete": true,
+      "runs": 3,
+      "avg_input_tokens": 1147.9,
+      "avg_output_tokens": 399.6,
+      "inr_per_1000": 224.13,
+      "inr_per_1000_at_2027_prices": 448.26,
+      "mean_latency_s": 3.82,
+      "median_latency_s": 3.39,
+      "mean_latency_llm_path_s": 3.82,
+      "auto_pass_per_run": {
+        "1": "13/15",
+        "2": "14/15",
+        "3": "15/15"
+      },
+      "answered_without_llm_pct": 0.0,
+      "guard_dropped": 0,
+      "incomplete_or_empty_answers": 0,
+      "retries": 0,
+      "router_cost_share_pct": 0.0,
+      "router_failures": 0
+    },
+    "decision": {
+      "n": 45,
+      "expected_n": 45,
+      "complete": true,
+      "runs": 3,
+      "avg_input_tokens": 825.2,
+      "avg_output_tokens": 27.5,
+      "inr_per_1000": 16.11,
+      "inr_per_1000_at_2027_prices": 16.11,
+      "mean_latency_s": 1.23,
+      "median_latency_s": 1.31,
+      "mean_latency_llm_path_s": 1.43,
+      "auto_pass_per_run": {
+        "1": "13/15",
+        "2": "13/15",
+        "3": "14/15"
+      },
+      "answered_without_llm_pct": 20.0,
+      "guard_dropped": 0,
+      "incomplete_or_empty_answers": 0,
+      "retries": 0,
+      "router_cost_share_pct": 30.7,
+      "router_failures": 0
+    },
+    "decision_boost_only": {
+      "n": 45,
+      "expected_n": 45,
+      "complete": true,
+      "runs": 3,
+      "avg_input_tokens": 825.2,
+      "avg_output_tokens": 28.5,
+      "inr_per_1000": 16.25,
+      "inr_per_1000_at_2027_prices": 16.25,
+      "mean_latency_s": 1.28,
+      "median_latency_s": 1.37,
+      "mean_latency_llm_path_s": 1.48,
+      "auto_pass_per_run": {
+        "1": "14/15",
+        "2": "13/15",
+        "3": "14/15"
+      },
+      "answered_without_llm_pct": 20.0,
+      "guard_dropped": 0,
+      "incomplete_or_empty_answers": 0,
+      "retries": 0,
+      "router_cost_share_pct": 30.4,
+      "router_failures": 0
+    }
+  }
+}

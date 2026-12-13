@@ -1,0 +1,68 @@
+{
+  "setup": "decision_boost_only",
+  "question": "I'm on blood thinners. Can I have a bottle every morning?",
+  "answer": "Daily Brew products are food, not medicine, so I can't give medical advice. Please check with your doctor about whether coffee is right for you. For reference: One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg.\n\nOne 200 ml bottle of Daily Brew cold brew has about 150 mg of caffeine.",
+  "route": "fixed+llm",
+  "reason": "medical+answer",
+  "flags": {
+    "medical": true,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "products",
+  "retrieved": [
+    "kb-005",
+    "kb-003"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 523,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.405,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.2300000000000004e-05,
+      "cost_usd_2027": 5.2300000000000004e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 292,
+      "output_tokens": 22,
+      "thought_tokens": 0,
+      "latency_s": 0.769,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.000106,
+      "cost_usd_2027": 0.000106
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 815,
+  "output_tokens": 22,
+  "cost_usd": 0.0001583,
+  "cost_usd_2027": 0.0001583,
+  "latency_s": 1.175,
+  "idx": 3,
+  "run": 3,
+  "hash": "318a8f87d1"
+}

@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "How long does the cold brew last after opening?",
+  "answer": "Once opened, please finish your Daily Brew cold brew within 7 days. Make sure to keep it refrigerated at 2–6°C.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "storage",
+  "retrieved": [
+    "kb-001",
+    "kb-018",
+    "kb-007"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 517,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.374,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.17e-05,
+      "cost_usd_2027": 5.17e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 309,
+      "output_tokens": 29,
+      "thought_tokens": 0,
+      "latency_s": 0.886,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00012075,
+      "cost_usd_2027": 0.00012075
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 826,
+  "output_tokens": 29,
+  "cost_usd": 0.00017245,
+  "cost_usd_2027": 0.00017245,
+  "latency_s": 1.26,
+  "idx": 1,
+  "run": 3,
+  "hash": "b65944aec5"
+}

@@ -1,0 +1,69 @@
+{
+  "setup": "decision_boost_only",
+  "question": "Instant coffee mein kitni caffeine hoti hai?",
+  "answer": "Daily Brew ke ek cup instant coffee mein lagbhag 60 mg caffeine hoti hai. Kya aapko kisi aur jaankari ki zaroorat hai?",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "caffeine",
+  "retrieved": [
+    "kb-005",
+    "kb-011",
+    "kb-006"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 516,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.428,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.16e-05,
+      "cost_usd_2027": 5.16e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 305,
+      "output_tokens": 33,
+      "thought_tokens": 0,
+      "latency_s": 1.347,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00012575,
+      "cost_usd_2027": 0.00012575
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 821,
+  "output_tokens": 33,
+  "cost_usd": 0.00017735,
+  "cost_usd_2027": 0.00017735,
+  "latency_s": 1.775,
+  "idx": 6,
+  "run": 3,
+  "hash": "318a8f87d1"
+}

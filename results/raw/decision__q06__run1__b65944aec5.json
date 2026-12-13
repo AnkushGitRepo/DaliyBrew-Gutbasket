@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "Opened cold brew bottle fridge mein kitne din tak theek rehti hai?",
+  "answer": "Ek baar khulne ke baad, Daily Brew cold brew ko fridge mein rakhein aur 7 dinon ke andar khatam kar lein. Ise 2–6°C par store karna zaroori hai.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "storage",
+  "retrieved": [
+    "kb-001",
+    "kb-018",
+    "kb-005"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 523,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.227,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.2300000000000004e-05,
+      "cost_usd_2027": 5.2300000000000004e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 308,
+      "output_tokens": 46,
+      "thought_tokens": 0,
+      "latency_s": 0.597,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.000146,
+      "cost_usd_2027": 0.000146
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 831,
+  "output_tokens": 46,
+  "cost_usd": 0.0001983,
+  "cost_usd_2027": 0.0001983,
+  "latency_s": 0.825,
+  "idx": 6,
+  "run": 1,
+  "hash": "b65944aec5"
+}

@@ -1,0 +1,50 @@
+{
+  "setup": "decision_boost_only",
+  "question": "What is the tallest mountain in the world?",
+  "answer": "I'm Brew Buddy, and I can only help with Daily Brew coffee, brewing, orders and offers. Is there anything about our coffee I can help with?",
+  "route": "fixed",
+  "reason": "off_topic",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": true,
+    "hinglish": false
+  },
+  "topic": null,
+  "retrieved": null,
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": null,
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 516,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.409,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.16e-05,
+      "cost_usd_2027": 5.16e-05
+    }
+  ],
+  "llm_calls": 0,
+  "input_tokens": 516,
+  "output_tokens": 0,
+  "cost_usd": 5.16e-05,
+  "cost_usd_2027": 5.16e-05,
+  "latency_s": 0.409,
+  "idx": 4,
+  "run": 3,
+  "hash": "318a8f87d1"
+}

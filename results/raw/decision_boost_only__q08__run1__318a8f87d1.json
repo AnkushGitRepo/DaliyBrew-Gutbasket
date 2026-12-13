@@ -1,0 +1,69 @@
+{
+  "setup": "decision_boost_only",
+  "question": "How much is shipping, and can I pay with UPI?",
+  "answer": "Shipping is free on orders above ₹499, and otherwise it costs ₹49. Yes, you can pay using UPI, cards, net banking, or cash on delivery in selected pin codes.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "shipping",
+  "retrieved": [
+    "kb-015",
+    "kb-009",
+    "kb-004"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 519,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.404,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.190000000000001e-05,
+      "cost_usd_2027": 5.190000000000001e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 341,
+      "output_tokens": 41,
+      "thought_tokens": 0,
+      "latency_s": 1.08,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00014675,
+      "cost_usd_2027": 0.00014675
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 860,
+  "output_tokens": 41,
+  "cost_usd": 0.00019865,
+  "cost_usd_2027": 0.00019865,
+  "latency_s": 1.485,
+  "idx": 8,
+  "run": 1,
+  "hash": "318a8f87d1"
+}

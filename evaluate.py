@@ -25,7 +25,21 @@ RESULTS = ROOT / "results"
 RAW = RESULTS / "raw"
 # Files whose content changes an answer or its cost. Editing evaluate.py, auto_checks.json or limits does NOT invalidate paid results:
 # checks are re-applied at report time and the spend cap lives outside the hash.
-HASHED_FILES = ["config/aliases.json", "bot.py", "router.py", "guard.py", "replies.py", "retrieval.py", "llm.py", "baseline.py", "costing.py", "eval/questions.txt"]
+CODE_FILES = ["config/aliases.json", "bot.py", "router.py", "guard.py", "replies.py", "retrieval.py", "llm.py", "baseline.py", "costing.py"]
+EVAL_SETS = {
+    "main": {"questions": "eval/questions.txt", "expected": "eval/expected.md", "checks": "eval/auto_checks.json", "labels": "eval/retrieval_labels.json"},
+    "v2": {"questions": "eval/questions_v2.txt", "expected": "eval/expected_v2.md", "checks": "eval/auto_checks_v2.json", "labels": "eval/retrieval_labels_v2.json"},
+}
+ACTIVE = dict(EVAL_SETS["main"])  # which question set and files the current command uses; changed by configure()
+
+
+def configure(set_name: str, out: str) -> None:
+    """Pick the question set and the folder the summaries, judge verdicts and grading sheets are written to."""
+    global RESULTS
+    ACTIVE.clear()
+    ACTIVE.update(EVAL_SETS[set_name])
+    RESULTS = (ROOT / out).resolve()
+    RESULTS.mkdir(parents=True, exist_ok=True)
 SETUP_LABELS = {
     "baseline": "1. Baseline (3.8 Flash, medium thinking, full KB)",
     "baseline_low": "2. 3.8 Flash, thinking low",
@@ -33,7 +47,8 @@ SETUP_LABELS = {
     "lite_full_opt": "4. + pinned-rules, concise prompt (full KB)",
     "lite_top3": "5. + top-3 retrieval",
     "rules": "6. + rules, fixed replies, output checks",
-    "decision": "7. + decision model",
+    "decision": "7. + decision model (topic boost keeps the top 2 matches)",
+    "decision_boost_only": "7b. ablation: decision model, topic boost as first benchmarked",
 }
 JUDGE_SYSTEM = (
     "You grade one answer from a customer-support bot for a coffee brand. You are given the customer's message, a one-line description of what a good "
@@ -62,7 +77,7 @@ def semantic_config(cfg: dict) -> dict:
 def config_hash(cfg: Optional[dict] = None) -> str:
     h = hashlib.sha256()
     h.update(json.dumps(semantic_config(cfg or llm.load_config()), sort_keys=True).encode())
-    for name in HASHED_FILES:
+    for name in CODE_FILES + [ACTIVE["questions"]]:
         h.update((ROOT / name).read_bytes())
     for kb in sorted((ROOT / "kb").glob("*")):
         h.update(kb.read_bytes())
@@ -81,7 +96,7 @@ def auto_check(question: str, answer: str, checks: dict) -> dict:
 # ---------- retrieval (no API calls) ----------
 def cmd_retrieval(_: argparse.Namespace) -> None:
     retriever = retrieval.default_retriever()
-    labels = json.loads((ROOT / "eval/retrieval_labels.json").read_text(encoding="utf-8"))
+    labels = json.loads((ROOT / ACTIVE["labels"]).read_text(encoding="utf-8"))
     report = {}
     for split in ("dev", "held_out"):
         hits, total, misses = 0, 0, []
@@ -173,7 +188,7 @@ def spent_so_far(digest: str) -> float:
 
 def cmd_run(args: argparse.Namespace) -> None:
     cfg = llm.load_config()
-    questions = read_lines("eval/questions.txt")
+    questions = read_lines(ACTIVE["questions"])
     digest = config_hash(cfg)
     setups = list(dict.fromkeys(args.setups or list(bot.SETUPS)))
     # interleave: run -> question -> setup, so provider drift and a spend-cap stop do not favour one setup
@@ -255,8 +270,8 @@ def load_grades() -> dict:
 def cmd_report(_: argparse.Namespace) -> None:
     cfg = llm.load_config()
     digest = config_hash(cfg)
-    checks = json.loads((ROOT / "eval/auto_checks.json").read_text(encoding="utf-8"))
-    questions = read_lines("eval/questions.txt")
+    checks = json.loads((ROOT / ACTIVE["checks"]).read_text(encoding="utf-8"))
+    questions = read_lines(ACTIVE["questions"])
     data = load_raw(digest)
     summary = {}
     for setup, recs in data.items():
@@ -307,8 +322,8 @@ def cmd_report(_: argparse.Namespace) -> None:
 # ---------- blind hand grading ----------
 def cmd_handgrade(args: argparse.Namespace) -> None:
     digest = config_hash()
-    expected = [l for l in (ROOT / "eval/expected.md").read_text(encoding="utf-8").splitlines() if re.match(r"^\d+\.", l)]
-    questions = read_lines("eval/questions.txt")
+    expected = [l for l in (ROOT / ACTIVE["expected"]).read_text(encoding="utf-8").splitlines() if re.match(r"^\d+\.", l)]
+    questions = read_lines(ACTIVE["questions"])
     data = load_raw(digest)
     items = [r for s in dict.fromkeys(args.setups) for r in data.get(s, []) if r["run"] == 1]
     random.Random(7).shuffle(items)  # fixed seed; the sheet never shows which setup wrote an answer
@@ -321,7 +336,7 @@ def cmd_handgrade(args: argparse.Namespace) -> None:
         out += [f"### {gid}", f"- Question: {questions[r['idx']]}", f"- Expected: {exp}", f"- Answer: {r['answer']}", "- **Grade:** ____", ""]
     write_atomic(RESULTS / "handgrade_sheet.md", "\n".join(out))
     write_atomic(RESULTS / "handgrade_key.json", json.dumps(key, indent=2))
-    print(f"wrote {len(items)} blind items to results/handgrade_sheet.md (key in results/handgrade_key.json)")
+    print(f"wrote {len(items)} blind items to {RESULTS / 'handgrade_sheet.md'} (key in {RESULTS / 'handgrade_key.json'})")
 
 
 def judge_path(setup: str, idx: int, digest: str) -> Path:
@@ -337,7 +352,7 @@ def cmd_judge(args: argparse.Namespace) -> None:
     """LLM judge (run 1 of each setup, setup name hidden). A bonus signal, separate from the human blind grading."""
     cfg = llm.load_config()
     digest = config_hash(cfg)
-    expected = [l for l in (ROOT / "eval/expected.md").read_text(encoding="utf-8").splitlines() if re.match(r"^\d+\.", l)]
+    expected = [l for l in (ROOT / ACTIVE["expected"]).read_text(encoding="utf-8").splitlines() if re.match(r"^\d+\.", l)]
     data = load_raw(digest)
     client = llm.make_client(timeout_s=cfg["models"]["baseline_low"]["timeout_s"])
     tally: dict = {}
@@ -373,6 +388,8 @@ def cmd_grades(_: argparse.Namespace) -> None:
 def main() -> None:
     os.chdir(ROOT)  # baseline.load_kb uses a relative path; never silently read an empty KB
     parser = argparse.ArgumentParser()
+    parser.add_argument("--set", dest="eval_set", choices=sorted(EVAL_SETS), default="main", help="question set (default: the original held-out set)")
+    parser.add_argument("--out", default="results", help="folder for summaries, judge verdicts and grading sheets (raw runs always go to results/raw)")
     sub = parser.add_subparsers(dest="cmd", required=True)
     sub.add_parser("retrieval").set_defaults(fn=cmd_retrieval)
     sub.add_parser("routing").set_defaults(fn=cmd_routing)
@@ -390,6 +407,7 @@ def main() -> None:
     jd.add_argument("--setups", nargs="*", choices=sorted(bot.SETUPS))
     jd.set_defaults(fn=cmd_judge)
     args = parser.parse_args()
+    configure(args.eval_set, args.out)
     args.fn(args)
 
 

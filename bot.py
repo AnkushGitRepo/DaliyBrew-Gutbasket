@@ -22,6 +22,8 @@ SETUPS = {
     "lite_top3": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": False, "decision": False},
     "rules": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": True, "decision": False},
     "decision": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": True, "decision": True},
+    # ablation: the decision setup as first benchmarked (topic boost may evict a top match); not part of the pipeline
+    "decision_boost_only": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": True, "decision": True, "keep_top": 0},
 }
 
 OPTIMIZED_PROMPT = """You are Brew Buddy, the friendly assistant for Daily Brew coffee.
@@ -114,7 +116,7 @@ class Pipeline:
         topic = plan.topic if plan else None
         fallback = False
         if setup["retrieval"]:
-            hits, _ = self.retriever.search(text, k=3, topic=topic)
+            hits, _ = self.retriever.search(text, k=3, topic=topic, keep_top=setup.get("keep_top", retrieval.DEFAULT_KEEP_TOP))
             fallback = not hits  # nothing matched: send the whole KB (it is small) and let the model say it is not sure
             context_entries = self.entries if fallback else hits
             context = entry_text(context_entries)

@@ -28,5 +28,5 @@ Retrieval, rules and fixed replies, decision model, output checks, seven-setup r
 
 ## Follow-ups (not blocking anything)
 
-- Fix the topic-boost failure (keep the best unboosted hit), add a Hinglish language check, grow the question set, get a dated exchange rate.
+- Done in iteration 2: topic-boost fix. Next: stemming, a Hinglish language check, the small model's "not sure" on finely ground cold brew, a bigger question set, a dated exchange rate.
 - Optional: `bot.py --create-ticket --phone <n>`; a short hero video; Lighthouse pass.

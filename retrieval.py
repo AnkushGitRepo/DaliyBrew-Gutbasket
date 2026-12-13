@@ -14,6 +14,7 @@ STOPWORDS = frozenset(
     "which who this that there any have has will would should please hai ho ka ki ke ko se me mein kya ye yeh toh to bhi".split()
 )
 TOPIC_BOOST = 0.25  # entries in the chosen topic get +25% of the best raw score
+DEFAULT_KEEP_TOP = 2  # the best matches by raw score that the topic boost can never push out
 
 
 @dataclass(frozen=True)
@@ -54,8 +55,11 @@ class Retriever:
         self._doc_tokens = [set(d) for d in docs]
         self._bm25 = BM25Plus(docs)
 
-    def search(self, query: str, k: int = 3, topic: Optional[str] = None) -> tuple:
-        """Returns (top-k entries, best raw score). Score 0 means no query word matched anything."""
+    def search(self, query: str, k: int = 3, topic: Optional[str] = None, keep_top: int = DEFAULT_KEEP_TOP) -> tuple:
+        """Returns (top-k entries, best raw score). Score 0 means no query word matched anything.
+
+        The topic boost may reorder results and fill the free slots, but it never evicts the `keep_top` best matches by raw score
+        (a two-topic question such as price plus discount code must not lose its second topic to the boosted one)."""
         tokens = tokenize(query)
         if not tokens:
             return [], 0.0
@@ -66,8 +70,12 @@ class Retriever:
         if best <= 0:
             return [], 0.0
         boosted = [s + (TOPIC_BOOST * best if topic and self.entries[i].topic == topic else 0.0) for i, s in enumerate(raw)]
-        order = sorted(range(len(raw)), key=lambda i: (-boosted[i], self.entries[i].id))
-        return [self.entries[i] for i in order[:k] if raw[i] > 0], best
+        by_raw = sorted((i for i in range(len(raw)) if raw[i] > 0), key=lambda i: (-raw[i], self.entries[i].id))
+        by_boosted = sorted((i for i in range(len(raw)) if raw[i] > 0), key=lambda i: (-boosted[i], self.entries[i].id))
+        chosen = by_raw[: min(keep_top, k)]
+        chosen += [i for i in by_boosted if i not in chosen][: k - len(chosen)]
+        chosen.sort(key=lambda i: (-boosted[i], self.entries[i].id))
+        return [self.entries[i] for i in chosen], best
 
 
 def default_retriever() -> Retriever:

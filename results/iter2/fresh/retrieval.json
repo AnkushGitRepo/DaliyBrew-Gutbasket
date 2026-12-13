@@ -1,0 +1,21 @@
+{
+  "dev": {
+    "hits": 0,
+    "total": 0,
+    "misses": []
+  },
+  "held_out": {
+    "hits": 12,
+    "total": 13,
+    "misses": [
+      {
+        "question": "I've emailed you three times and nobody has replied. This is ridiculous.",
+        "expected": [
+          "kb-017"
+        ],
+        "got": []
+      }
+    ]
+  },
+  "chance_level_top3_of_n": 0.167
+}
