@@ -127,6 +127,12 @@ Keep one codebase and move everything country-specific into a small `regions` co
 The offer banner reads `site/data/offer.json` (headline, code, start, end with a UTC offset). It checks the date in the browser, so a static build cannot freeze it; I proved both states in a built site (shown inside the window, hidden when I set it to January 2026).
 Mobile-first, checked at 375 px with no horizontal overflow. Scroll motion uses GSAP and is skipped for reduced-motion users. Product photos were generated with Nano Banana 3 (`scripts/make_assets.py`); they carry Google's SynthID watermark. An editable layered SVG poster (named layers, three real text elements) is in `site/design-source/`.
 
+| Classic (dark theme) | Hazelnut (light theme, same template) |
+| --- | --- |
+| ![Classic page at 375 px](docs/screenshots/classic-375.png) | ![Hazelnut page at 375 px](docs/screenshots/hazelnut-375.png) |
+
+Both screenshots are the built site at 375 px with the sticky buy bar hidden for the capture. The photos are Nano Banana 3 output.
+
 **Releasing it safely on a live store:** build it behind a preview URL and check both products at 375 px; run `npm test` and `npm run build` in CI (schema and offer-window tests fail the build); ship the new page next to the old one and switch traffic with a flag or a share of visitors; keep the previous deployment so rollback is one click; and treat `offer.json` as the kill switch for a bad promotion.
 
 ## What I would do with another week
