@@ -1,0 +1,116 @@
+{
+  "slug": "hazelnut-cold-brew-6-pack",
+  "name": "Daily Brew Hazelnut Cold Brew",
+  "tagline": "Cold brew with a warm, nutty twist.",
+  "description": "The same slow-steeped cold brew, finished with natural hazelnut flavour. Pour it over ice and go.",
+  "pack": "200 ml × 6 pack",
+  "price": 570,
+  "mrp": 630,
+  "currency": "INR",
+  "theme": {
+    "bg": "#f3e3c9",
+    "ink": "#3a2415",
+    "accent": "#b4521a",
+    "card": "#ffffff"
+  },
+  "marquee": [
+    "Hazelnut",
+    "Cold brew",
+    "Ready to drink",
+    "Natural flavour",
+    "Serve over ice"
+  ],
+  "benefits": [
+    {
+      "title": "Hazelnut, softly",
+      "body": "Natural hazelnut flavour layered over smooth cold brew, so it tastes like dessert without the sugar rush.",
+      "stat": "Natural flavour"
+    },
+    {
+      "title": "Same smooth cold brew",
+      "body": "Brewed cold and slow, then bottled so every pour tastes the same.",
+      "stat": "Slow-steeped"
+    },
+    {
+      "title": "Ready in a glass",
+      "body": "Chill, pour over ice, done. Make it creamier with a splash of cold milk.",
+      "stat": "Zero prep"
+    }
+  ],
+  "ingredients": [
+    {
+      "name": "Coffee",
+      "note": "Cold-brewed, medium roast"
+    },
+    {
+      "name": "Water",
+      "note": "Filtered"
+    },
+    {
+      "name": "Natural hazelnut flavour",
+      "note": "May contain traces of tree nuts. Check the label."
+    }
+  ],
+  "storage": "Keep refrigerated at 2–6°C. Once opened, finish within 7 days.",
+  "serve": [
+    {
+      "title": "Chill it",
+      "body": "Keep the bottles in the fridge at 2–6°C until you are ready."
+    },
+    {
+      "title": "Pour over ice",
+      "body": "Fill a tall glass with ice and pour the whole bottle."
+    },
+    {
+      "title": "Make it creamy",
+      "body": "For a milder, creamier cup, mix 100 ml of cold brew with 100 ml of cold milk."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does it contain nuts?",
+      "a": "It has natural hazelnut flavour and may contain traces of tree nuts. Please check the label, and ask your doctor if you have an allergy."
+    },
+    {
+      "q": "How long does it last after opening?",
+      "a": "Once opened, finish it within 7 days and keep it refrigerated at 2–6°C."
+    },
+    {
+      "q": "How do I make it creamier?",
+      "a": "Mix 100 ml of cold brew with 100 ml of cold milk, and serve over ice."
+    },
+    {
+      "q": "How long does delivery take?",
+      "a": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code."
+    }
+  ],
+  "reviews": {
+    "rating": 4.5,
+    "count": 3,
+    "note": "Sample reviews written for this demo, not from real customers.",
+    "items": [
+      {
+        "name": "Nikhil P.",
+        "city": "Hyderabad",
+        "rating": 5,
+        "title": "Dessert-ish",
+        "body": "The hazelnut is gentle, not syrupy. Great with ice."
+      },
+      {
+        "name": "Sana M.",
+        "city": "Chennai",
+        "rating": 4,
+        "title": "Nice change",
+        "body": "I switch between this and Classic through the week."
+      },
+      {
+        "name": "Dev A.",
+        "city": "Jaipur",
+        "rating": 5,
+        "title": "Smells amazing",
+        "body": "Opens up like a cafe. Finished the pack in four days."
+      }
+    ]
+  },
+  "healthNote": "Daily Brew products are food, not medicine. If you are pregnant or have a health condition, check with your doctor."
+}

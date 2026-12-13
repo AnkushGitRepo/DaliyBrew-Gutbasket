@@ -1,0 +1,119 @@
+{
+  "slug": "classic-cold-brew-6-pack",
+  "name": "Daily Brew Classic Cold Brew",
+  "tagline": "Cold, smooth and ready when you are.",
+  "description": "Slow-steeped coffee, bottled cold. Pour it over ice and your morning is sorted.",
+  "pack": "200 ml × 6 pack",
+  "price": 540,
+  "mrp": 600,
+  "currency": "INR",
+  "theme": {
+    "bg": "#2b1a12",
+    "ink": "#fff4e6",
+    "accent": "#ff8a1f",
+    "card": "#3d271b"
+  },
+  "marquee": [
+    "Cold brew",
+    "Ready to drink",
+    "No added sugar",
+    "Serve over ice",
+    "Smooth, never bitter"
+  ],
+  "benefits": [
+    {
+      "title": "Smooth, never bitter",
+      "body": "Brewed cold and slow, so the coffee tastes rounder and gentler than a hot cup left to cool.",
+      "stat": "Slow-steeped"
+    },
+    {
+      "title": "Caffeine you can plan around",
+      "body": "Every 200 ml bottle has about 150 mg of caffeine, so you know what is in your glass.",
+      "stat": "≈150 mg"
+    },
+    {
+      "title": "Nothing added, nothing to prep",
+      "body": "Just coffee and water, with no added sugar. Open, pour, enjoy.",
+      "stat": "No added sugar"
+    }
+  ],
+  "ingredients": [
+    {
+      "name": "Coffee",
+      "note": "Cold-brewed, medium roast"
+    },
+    {
+      "name": "Water",
+      "note": "Filtered"
+    }
+  ],
+  "storage": "Keep refrigerated at 2–6°C. Once opened, finish within 7 days.",
+  "serve": [
+    {
+      "title": "Chill it",
+      "body": "Keep the bottles in the fridge at 2–6°C until you are ready."
+    },
+    {
+      "title": "Pour over ice",
+      "body": "Fill a tall glass with ice and pour the whole bottle."
+    },
+    {
+      "title": "Make it creamy",
+      "body": "For a milder, creamier cup, mix 100 ml of cold brew with 100 ml of cold milk."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How long does it last after opening?",
+      "a": "Once opened, finish it within 7 days and keep it refrigerated at 2–6°C."
+    },
+    {
+      "q": "How much caffeine is in one bottle?",
+      "a": "One 200 ml bottle has about 150 mg of caffeine."
+    },
+    {
+      "q": "Is it sweetened?",
+      "a": "No. Classic Cold Brew is made from coffee and water only, with no added sugar."
+    },
+    {
+      "q": "How long does delivery take?",
+      "a": "Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code."
+    }
+  ],
+  "reviews": {
+    "rating": 4.6,
+    "count": 4,
+    "note": "Sample reviews written for this demo, not from real customers.",
+    "items": [
+      {
+        "name": "Asha R.",
+        "city": "Bengaluru",
+        "rating": 5,
+        "title": "Mornings sorted",
+        "body": "Smooth and not sour. The 6-pack lasted my week."
+      },
+      {
+        "name": "Rohit K.",
+        "city": "Mumbai",
+        "rating": 5,
+        "title": "Better than the cafe",
+        "body": "Over ice with a splash of milk. Done."
+      },
+      {
+        "name": "Meera S.",
+        "city": "Delhi",
+        "rating": 4,
+        "title": "Good, a little strong",
+        "body": "I mix it half and half with milk and it is perfect."
+      },
+      {
+        "name": "Kabir T.",
+        "city": "Pune",
+        "rating": 4,
+        "title": "Handy for work",
+        "body": "Keeps in the office fridge. I wish there were a bigger pack."
+      }
+    ]
+  },
+  "healthNote": "Daily Brew products are food, not medicine. If you are pregnant or have a health condition, check with your doctor."
+}
