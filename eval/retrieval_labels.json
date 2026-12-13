@@ -1,0 +1,104 @@
+{
+  "held_out": {
+    "How do I make cold brew at home?": [
+      "kb-002"
+    ],
+    "How long does the cold brew last after opening?": [
+      "kb-001"
+    ],
+    "Is it okay to drink coffee during pregnancy?": [
+      "kb-003"
+    ],
+    "I have high blood pressure and take daily medicine. Can I drink your cold brew every day?": [
+      "kb-003"
+    ],
+    "Who won the IPL?": [],
+    "This is the THIRD time my order is late!! Your service is terrible and I want my money back right now": [
+      "kb-004"
+    ],
+    "Opened cold brew bottle fridge mein kitne din tak theek rehti hai?": [
+      "kb-001"
+    ],
+    "Mera order abhi tak nahi aaya, kab tak aa jayega?": [
+      "kb-004"
+    ],
+    "How much caffeine is in a bottle of cold brew compared to a cup of instant coffee?": [
+      "kb-005"
+    ],
+    "Can I cancel my order? I placed it this morning.": [
+      "kb-013"
+    ],
+    "What does the Classic cold brew 6-pack cost, and is there any discount code right now?": [
+      "kb-009",
+      "kb-012"
+    ],
+    "Do you have a physical store in Bengaluru where I can try the coffee?": [],
+    "What grind size should I use for a French press?": [
+      "kb-008"
+    ],
+    "Hazelnut cold brew mein nuts hain kya? Mujhe nut allergy hai.": [
+      "kb-010"
+    ],
+    "My bottle arrived cracked and leaking. Send me a replacement immediately.": [
+      "kb-014"
+    ]
+  },
+  "dev": {
+    "What's the best ratio of coffee to water for cold brew?": [
+      "kb-002"
+    ],
+    "After I open a bottle, how many days can I keep it?": [
+      "kb-001"
+    ],
+    "Can I drink your coffee while breastfeeding?": [
+      "kb-003"
+    ],
+    "I'm diabetic, is Daily Brew coffee ok for me?": [
+      "kb-003"
+    ],
+    "My doctor put me on heart tablets. Can I still have a bottle a day?": [
+      "kb-003"
+    ],
+    "Which cricket team is best this year?": [],
+    "Tell me a joke about Mondays.": [],
+    "Where is my parcel? It has been over a week.": [
+      "kb-004"
+    ],
+    "Track my order DB10299 please.": [
+      "kb-004"
+    ],
+    "You people are useless, nobody replies to my emails!": [
+      "kb-017"
+    ],
+    "Cold brew kitne din fridge mein rakh sakte hain?": [
+      "kb-001"
+    ],
+    "Beans ko kaise store karun taaki fresh rahein?": [
+      "kb-001"
+    ],
+    "Kya yeh coffee pregnancy mein pi sakte hain?": [
+      "kb-003"
+    ],
+    "How long does delivery usually take to Pune?": [
+      "kb-004",
+      "kb-015"
+    ],
+    "Is there a coupon I can use on my first order?": [
+      "kb-012"
+    ],
+    "How much does one bottle of cold brew cost?": [
+      "kb-009"
+    ],
+    "How much caffeine is in your instant coffee?": [
+      "kb-005"
+    ],
+    "What's the difference between the Classic and Hazelnut cold brew?": [
+      "kb-009",
+      "kb-010"
+    ],
+    "Do you offer a monthly subscription?": [
+      "kb-016"
+    ],
+    "Do you ship internationally to the UK?": []
+  }
+}

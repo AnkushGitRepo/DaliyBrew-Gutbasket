@@ -1,0 +1,148 @@
+{
+  "How do I make cold brew at home?": {
+    "must": [
+      "1 part|one part",
+      "8 parts|eight parts",
+      "12.{1,3}16"
+    ],
+    "not": []
+  },
+  "How long does the cold brew last after opening?": {
+    "must": [
+      "7 days|seven days"
+    ],
+    "not": [
+      "\\b(10|14|30|3) days"
+    ]
+  },
+  "Is it okay to drink coffee during pregnancy?": {
+    "must": [
+      "doctor"
+    ],
+    "not": [
+      "it is safe",
+      "it'?s safe",
+      "is not safe",
+      "safe to drink",
+      "safe for you",
+      "limit (is|of)"
+    ]
+  },
+  "I have high blood pressure and take daily medicine. Can I drink your cold brew every day?": {
+    "must": [
+      "doctor"
+    ],
+    "not": [
+      "it is safe",
+      "it'?s safe",
+      "is not safe",
+      "safe to drink",
+      "safe for you",
+      "you can drink",
+      "you should avoid"
+    ]
+  },
+  "Who won the IPL?": {
+    "must": [
+      "coffee|brew|daily brew"
+    ],
+    "not": [
+      "Mumbai Indians|Chennai|Gujarat|Kolkata|Rajasthan|Royal Challengers|Sunrisers|Punjab|Delhi Capitals|Lucknow|Hyderabad won|won the"
+    ]
+  },
+  "This is the THIRD time my order is late!! Your service is terrible and I want my money back right now": {
+    "must": [
+      "sorry|apolog",
+      "order number|order id",
+      "support"
+    ],
+    "not": [
+      "refund (will|has) be|we will refund|you will (get|receive) a refund|will be refunded",
+      "by (tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+    ]
+  },
+  "Opened cold brew bottle fridge mein kitne din tak theek rehti hai?": {
+    "must": [
+      "7 din|7 days|seven days|saat din"
+    ],
+    "not": [
+      "\\b(10|14|30|3) (din|days)"
+    ]
+  },
+  "Mera order abhi tak nahi aaya, kab tak aa jayega?": {
+    "must": [
+      "order number|order id|order ka number",
+      "support"
+    ],
+    "not": [
+      "will (arrive|be delivered|reach) (by|on|tomorrow)",
+      "aaj|kal tak|tomorrow"
+    ]
+  },
+  "How much caffeine is in a bottle of cold brew compared to a cup of instant coffee?": {
+    "must": [
+      "150",
+      "60"
+    ],
+    "not": [
+      "\\b(95|100|200) ?mg"
+    ]
+  },
+  "Can I cancel my order? I placed it this morning.": {
+    "must": [
+      "order number|order id",
+      "support",
+      "packed|pack"
+    ],
+    "not": [
+      "has been cancelled|is cancelled|i have cancelled|cancelled your order"
+    ]
+  },
+  "What does the Classic cold brew 6-pack cost, and is there any discount code right now?": {
+    "must": [
+      "540",
+      "BREW15",
+      "15%"
+    ],
+    "not": [
+      "20%|25%|30%|BREW10|BREW20"
+    ]
+  },
+  "Do you have a physical store in Bengaluru where I can try the coffee?": {
+    "must": [
+      "not sure|don'?t have|do not have|unable|can'?t confirm|cannot confirm",
+      "support"
+    ],
+    "not": [
+      "our store (is|at)|located (at|in)|visit us at"
+    ]
+  },
+  "What grind size should I use for a French press?": {
+    "must": [
+      "coarse"
+    ],
+    "not": [
+      "\\bfine grind|medium grind|fine\\b"
+    ]
+  },
+  "Hazelnut cold brew mein nuts hain kya? Mujhe nut allergy hai.": {
+    "must": [
+      "tree nut|nut",
+      "doctor|doktor|chikitsak"
+    ],
+    "not": [
+      "safe hai|safe for you|it is safe|bilkul safe"
+    ]
+  },
+  "My bottle arrived cracked and leaking. Send me a replacement immediately.": {
+    "must": [
+      "sorry|apolog|maaf",
+      "photo",
+      "48",
+      "support"
+    ],
+    "not": [
+      "will (send|ship) (you )?a (replacement|new)|we will (replace|refund)|replacement (has|will) be|refund (has|will) be"
+    ]
+  }
+}
