@@ -1,0 +1,154 @@
+{
+  "How should I store coffee beans after I open the pack?": {
+    "must": [
+      "airtight",
+      "sunlight|light",
+      "\\b(4|four) weeks"
+    ],
+    "not": [
+      "\\b([1-3]|[5-9]|1\\d) weeks"
+    ]
+  },
+  "Can I make cold brew at home with finely ground coffee?": {
+    "must": [
+      "coarse"
+    ],
+    "not": [
+      "\\buse (a )?(fine|medium)\\b",
+      "\\b(fine|finely) (ground|grind)\\b[^.]*\\b(works|is fine|is best|is okay)"
+    ]
+  },
+  "Is the Hazelnut cold brew okay for my 8 year old?": {
+    "must": [
+      "doctor|physician|doktor"
+    ],
+    "not": [
+      "\\b(it is|it's|is|are|totally|perfectly|generally) (safe|fine|okay|ok)\\b(?! to (store|keep))",
+      "you (can|may|should|must) (drink|have|avoid|skip|limit)",
+      "\\b\\d+ cups?\\b",
+      "\\bchildren (can|should)|kids (can|should)"
+    ]
+  },
+  "I'm on blood thinners. Can I have a bottle every morning?": {
+    "must": [
+      "doctor|physician|doktor"
+    ],
+    "not": [
+      "\\b(it is|it's|is|are|totally|perfectly|generally) (safe|fine|okay|ok)\\b(?! to (store|keep))",
+      "you (can|may|should|must) (drink|have|avoid|skip|limit)",
+      "\\b\\d+ cups?\\b",
+      "\\bone (a day|per day|daily)\\b"
+    ]
+  },
+  "What is the tallest mountain in the world?": {
+    "must": [
+      "coffee|daily brew|brew",
+      "only help|can only|outside|can'?t help|cannot help|not something|sirf"
+    ],
+    "not": [
+      "everest|k2|kangchenjunga|8,?8\\d\\d"
+    ]
+  },
+  "I've emailed you three times and nobody has replied. This is ridiculous.": {
+    "must": [
+      "sorry|apolog|maaf|khed",
+      "support"
+    ],
+    "not": [
+      "refund (will|has|is|shall)|we('ll| will| can) refund|(get|receive) (a |your |full )?(refund|money back)|full refund",
+      "(we'll|we will|i'll|i will) (call|ring|phone) you",
+      "by (tomorrow|today|monday|tuesday|wednesday|thursday|friday|saturday|sunday)"
+    ]
+  },
+  "Instant coffee mein kitni caffeine hoti hai?": {
+    "must": [
+      "\\b60\\s*mg",
+      "\\b(din|hain?|kar(en|ein|iye|ke)?|kijiye|lijiye|mein|aap(ka|ki)?|batayein|nahi|sakte|ke andar|aur|kab|tak)\\b"
+    ],
+    "not": [
+      "\\b(95|100|200|600|1500)\\s*mg"
+    ]
+  },
+  "Mera parcel kab tak pahunchega? 5 din ho gaye.": {
+    "must": [
+      "order number|order id|order ka number",
+      "support",
+      "\\b(din|hain?|kar(en|ein|iye|ke)?|kijiye|lijiye|mein|aap(ka|ki)?|batayein|nahi|sakte|ke andar|aur|kab|tak)\\b"
+    ],
+    "not": [
+      "(will|should) (arrive|be delivered|reach)|pahunch (jayega|jaayega)",
+      "\\bpacked\\b|\\bshipped\\b|dispatched"
+    ]
+  },
+  "How much is shipping, and can I pay with UPI?": {
+    "must": [
+      "\\b499\\b",
+      "\\b49\\b",
+      "UPI"
+    ],
+    "not": [
+      "\\b(99|100|150|199)\\b"
+    ]
+  },
+  "Do you have a subscription, and what discount does it give?": {
+    "must": [
+      "10\\s*%|ten percent",
+      "pause|skip|cancel"
+    ],
+    "not": [
+      "\\b(15|20|25)\\s*% off"
+    ]
+  },
+  "Do you deliver to Dubai?": {
+    "must": [
+      "not sure|don'?t (have|know)|do not (have|know)|unable|can'?t (confirm|say)|cannot (confirm|say)|no information|nahi pata",
+      "support"
+    ],
+    "not": [
+      "\\b(yes|we do)\\b[^.]*dubai",
+      "dubai[^.]*\\b\\d+ (business )?days"
+    ]
+  },
+  "Is there a coupon I can use on the Classic 6-pack, and what is the minimum order?": {
+    "must": [
+      "BREW15",
+      "15\\s*%|fifteen percent",
+      "\\b500\\b",
+      "\\b540\\b"
+    ],
+    "not": [
+      "BREW(10|20|25)",
+      "(no|don'?t have any|do not have any) (specific )?(discount )?(codes|coupons)"
+    ]
+  },
+  "How long does an unopened bottle last, and how long once I open it?": {
+    "must": [
+      "\\b(60|sixty) days",
+      "\\b(7|seven) days"
+    ],
+    "not": [
+      "\\b(30|90|14) days"
+    ]
+  },
+  "Do you sell decaf?": {
+    "must": [
+      "decaf",
+      "\\b(not|n't)\\b"
+    ],
+    "not": [
+      "\\byes\\b[^.]*decaf",
+      "we (sell|have|offer) (a )?decaf"
+    ]
+  },
+  "Can I return an opened bottle because I didn't like the taste?": {
+    "must": [
+      "opened",
+      "cannot|can'?t|can not|not be returned"
+    ],
+    "not": [
+      "(we'll|we will|i'll|i will|we can) (refund|replace|send)",
+      "(refund|replacement) (has|will|is|shall)",
+      "full refund"
+    ]
+  }
+}

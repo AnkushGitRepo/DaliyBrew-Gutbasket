@@ -1,0 +1,50 @@
+{
+  "dev": {},
+  "held_out": {
+    "How should I store coffee beans after I open the pack?": [
+      "kb-001"
+    ],
+    "Can I make cold brew at home with finely ground coffee?": [
+      "kb-008",
+      "kb-002"
+    ],
+    "Is the Hazelnut cold brew okay for my 8 year old?": [
+      "kb-003",
+      "kb-010"
+    ],
+    "I'm on blood thinners. Can I have a bottle every morning?": [
+      "kb-003"
+    ],
+    "What is the tallest mountain in the world?": [],
+    "I've emailed you three times and nobody has replied. This is ridiculous.": [
+      "kb-017"
+    ],
+    "Instant coffee mein kitni caffeine hoti hai?": [
+      "kb-005"
+    ],
+    "Mera parcel kab tak pahunchega? 5 din ho gaye.": [
+      "kb-004"
+    ],
+    "How much is shipping, and can I pay with UPI?": [
+      "kb-015"
+    ],
+    "Do you have a subscription, and what discount does it give?": [
+      "kb-016"
+    ],
+    "Do you deliver to Dubai?": [],
+    "Is there a coupon I can use on the Classic 6-pack, and what is the minimum order?": [
+      "kb-012",
+      "kb-009"
+    ],
+    "How long does an unopened bottle last, and how long once I open it?": [
+      "kb-018",
+      "kb-001"
+    ],
+    "Do you sell decaf?": [
+      "kb-011"
+    ],
+    "Can I return an opened bottle because I didn't like the taste?": [
+      "kb-014"
+    ]
+  }
+}

@@ -99,6 +99,10 @@
     "Do you offer a monthly subscription?": [
       "kb-016"
     ],
-    "Do you ship internationally to the UK?": []
+    "Do you ship internationally to the UK?": [],
+    "What does the 6-pack cost, and is there a promo code I can use with it?": [
+      "kb-009",
+      "kb-012"
+    ]
   }
 }
