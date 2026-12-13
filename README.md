@@ -11,7 +11,7 @@ A take-home for a fictional D2C coffee brand. Everything here (brand, products, 
 - **Quality:** 15 held-out questions, graded blind: baseline 14/15, final pipeline 12/15 as first benchmarked. It fixes the baseline's miss (off-topic) but has three of its own, two of which were fixed afterwards (below). On a fresh set written later: 14/15 and 14/15; on a Hinglish-heavy set after the Hinglish fix: 13/15 and 13/15.
 - **Two bugs found and fixed:** a topic boost could push a second-topic entry out of retrieval (iteration 2; the fresh set did not separately validate it), and Hinglish replies pasted English KB sentences (iteration 3: 9/15 to 13/15 on a Hinglish-heavy set, level with the baseline).
 - **Evidence:** 765 recorded runs, every table below regenerated from `results/`, and a test that fails if a README table number has no source file.
-- **Spend:** about ₹63 in total against the ₹200 budget (`results/spend.json`). **Tests:** 88% line coverage of the Part B modules (`results/coverage.txt`).
+- **Spend:** about ₹79 in total against the ₹200 budget (`results/spend.json`). **Tests:** 88% line coverage of the Part B modules (`results/coverage.txt`).
 - **Not done:** Part C (by choice), and the maintainer has not yet reviewed the blind grades.
 
 ## Run it in under 5 minutes
