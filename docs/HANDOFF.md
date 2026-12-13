@@ -3,7 +3,7 @@
 > **Purpose.** Everything a new coding agent needs to pick this project up cold: where it stands, how to run it, and the traps already hit.
 > Rules live in [`AGENTS.md`](../AGENTS.md); this file is the *state*. Rewrite "Where we are" at the end of every session.
 
-> **Where the project stands:** 2026-12-13. Part B and Part A are built and committed; the benchmark has run (315 runs). Waiting on the maintainer: hand grades, `ai-logs/` export, video.
+> **Where the project stands:** 2026-12-13, end of session. Part B and Part A are built, three iterations are measured and documented, everything is pushed. Waiting on the maintainer: review the blind grades, confirm the AI_NOTES decision, record the video.
 
 ## If you remember only a few things
 

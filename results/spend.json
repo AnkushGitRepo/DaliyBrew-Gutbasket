@@ -2,8 +2,8 @@
   "usd_to_inr": 95.0,
   "budget_inr": 200,
   "logged_usd": {
-    "benchmark and iteration runs (results/raw)": 0.3404,
-    "LLM-judge calls (results/**/judge)": 0.0875,
+    "benchmark and iteration runs (results/raw)": 0.4823,
+    "LLM-judge calls (results/**/judge)": 0.114,
     "starter baseline.py run (results_baseline.json)": 0.0358,
     "routing-test decision calls (20 messages)": 0.001
   },
@@ -11,8 +11,8 @@
     "3 generated images (2 bottles at 1K, 1 layered poster at 2K), at documented per-image prices": 0.168,
     "development smoke calls and dev-set runs (about 60 calls, upper estimate)": 0.03
   },
-  "total_usd": 0.6628,
-  "total_inr": 63.0,
-  "logged_inr": 44.2,
+  "total_usd": 0.8311,
+  "total_inr": 79.0,
+  "logged_inr": 60.1,
   "note": "Everything is billed at paid prices even if some calls ran inside a free-tier allowance. Image prices come from a page summary."
 }
