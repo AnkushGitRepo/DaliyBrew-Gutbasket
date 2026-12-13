@@ -6,41 +6,27 @@ Mark phases ✅ shipped, 🔄 in progress, ⏳ planned. Move finished detail to 
 
 - [x] `AGENTS.md`, entry points, `docs/` state files, shared skills, check script (ADR 0001, 0004)
 
-## Phase 1 — Part B: evaluation set and baseline ⏳
+## Phase 1: Part B evaluation set and baseline ✅
 
-**Goal:** a trustworthy yardstick before any optimisation.
+KB (18 entries), 15 held-out questions, expected answers, dev set, routing test, retrieval labels and automatic checks, all committed before router code. Baseline runs through `baseline.py`.
 
-- [ ] Read the Gemini docs listed in `AGENTS.md`; confirm models and prices; write `config/models.json`
-- [ ] `kb/` with the 5 starter entries + 10-15 of our own
-- [ ] `eval/questions.txt` (15), `eval/expected.md`, `eval/routing_test.jsonl`, `eval/dev_questions.txt`, committed before any router/alias code
-- [ ] `baseline.py` with `call_llm` filled in; first baseline run
+## Phase 2: Part B optimisations and measurement ✅
 
-**Done means:** baseline results exist in `results/raw/` and the eval files are committed.
+Retrieval, rules and fixed replies, decision model, output checks, seven-setup runner, 315 runs, README table. Full detail in `README.md` and `results/`.
 
-## Phase 2 — Part B: optimisations and measurement ⏳
+## Phase 3: Part A product page ✅
 
-- [ ] Retrieval (BM25 top 3), rules and fixed replies, decision model, output check
-- [ ] `evaluate.py`: 6 setups × 3 runs, retrieval hit check, routing test
-- [ ] Results table in README with the cost formula; every number traceable to `results/`
+`site/` Next.js app, two products from JSON, offer banner from config, checked at 375 px. Assets generated with Nano Banana 3 (`scripts/make_assets.py`): Classic and Hazelnut bottle cut-outs (transparent PNG) and an editable layered SVG poster in `site/design-source/`. No video was generated.
 
-## Phase 3 — Part A: product page ⏳
+## Phase 4: Deliverables 🔄
 
-- [ ] Design pass (reference direction in AGENTS.md; original assets only)
-- [ ] `site/` Next.js app; template reads product JSON; two products; offer banner config with start/end dates; 375 px check
-- [ ] Release-safety paragraph in README
-
-### Assets to create (original, for the maintainer to generate in AI Studio)
-
-TODO(maintainer): confirm which AI Studio tool produces video. Do not assume the image model does.
-
-- Hero product shot: 200 ml cold brew bottle, 6-pack (Classic) and Hazelnut variant
-- Ingredient/flavour cut-outs, lifestyle shots (3-4), optional short looping hero video
-- A Daily Brew logo mark and colour palette
-
-## Phase 4 — Deliverables ⏳
-
-- [ ] `README.md` (run in <5 min, results, cost formula, why these optimisations, Dubai paragraph, next steps), `AI_NOTES.md`, `ai-logs/`, 5-minute video
+- [x] `README.md`, `AI_NOTES.md`
+- [ ] Maintainer: hand-grade `results/handgrade_sheet.md`, then `python evaluate.py grades && python evaluate.py report`
+- [ ] Maintainer: confirm or replace the drafted "decision against the AI" in `AI_NOTES.md`
+- [ ] Maintainer: `/export` this session into `ai-logs/` and check it for keys
+- [ ] Maintainer: 5-minute video (demo, results table, one AI mistake)
 
 ## Follow-ups (not blocking anything)
 
-- Optional: `bot.py --create-ticket --phone <n>`. Cut order if short on time: ticket creation, Dubai paragraph, decision model. Never cut evaluation, README or video.
+- Fix the topic-boost failure (keep the best unboosted hit), add a Hinglish language check, grow the question set, get a dated exchange rate.
+- Optional: `bot.py --create-ticket --phone <n>`; a short hero video; Lighthouse pass.

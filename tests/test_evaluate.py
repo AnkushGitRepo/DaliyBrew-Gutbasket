@@ -54,3 +54,9 @@ def test_summarise_flags_incomplete_and_recomputes_auto_checks():
            "latency_s": 1.0, "llm_calls": 1, "dropped": "", "auto": {"pass": False}, "calls": [{"kind": "answer", "status": "completed", "retries": 0}]}
     out = evaluate.summarise([rec], 85.0, {"q": {"must": ["doctor"], "not": []}}, expected_n=15)
     assert out["complete"] is False and out["auto_pass_per_run"] == {"1": "1/1"}
+
+
+def test_parse_judge_verdict():
+    assert evaluate.parse_judge("GOOD - meets every point") == "GOOD"
+    assert evaluate.parse_judge("bad - promises a refund") == "BAD"
+    assert evaluate.parse_judge("Maybe") is None

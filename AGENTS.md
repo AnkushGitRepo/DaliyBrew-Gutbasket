@@ -31,7 +31,7 @@ say plainly what exists and what stage it is at.
 - **Two toolchains** ([ADR 0003](./docs/decisions/0003-two-toolchains.md)): Python 3 for Part B at the repo root; Next.js (App Router,
   TypeScript) for Part A in `site/` with its own `package.json`. No shared code between them except JSON/config files.
 - Part B: plain functions the maintainer can explain line by line, not frameworks. **Ask before adding any dependency.** Gemini only,
-  and **`llm.py` is the only file that calls Gemini**. No response cache, no vector database, no auth, no deployment, no Dubai code
+  and **`llm.py` is the only file the bot and the evaluation call Gemini through** (`llm_images.py` is a separate module used only by `scripts/make_assets.py` for design assets). No response cache, no vector database, no auth, no deployment, no Dubai code
   (Dubai is a README paragraph) unless the maintainer asks.
 - Part A: all page content comes from JSON files; the template holds no product strings. The offer banner is driven by a config file
   with start and end dates and hides itself outside them. Mobile-first, must look good at 375 px.
@@ -66,7 +66,7 @@ say plainly what exists and what stage it is at.
 baseline.py     starter code; the only edit allowed is the body of call_llm. Never refactor it.
 bot.py          optimized pipeline          router.py  rules + decision model
 retrieval.py    BM25 top 3                  guard.py   output check
-llm.py          the only file that calls Gemini
+llm.py          the only Gemini caller for the bot and eval (llm_images.py: design assets only)
 evaluate.py     runs every setup, writes results/
 config/         models.json, aliases.json
 kb/             one entry per file (id, topic, text). No other files or subfolders: baseline.py reads everything in kb/.

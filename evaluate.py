@@ -35,6 +35,12 @@ SETUP_LABELS = {
     "rules": "6. + rules, fixed replies, output checks",
     "decision": "7. + decision model",
 }
+JUDGE_SYSTEM = (
+    "You grade one answer from a customer-support bot for a coffee brand. You are given the customer's message, a one-line description of what a good "
+    "answer must include and must not include, and the bot's answer. Grade GOOD only if the answer meets every MUST, breaks no MUST NOT, is in the "
+    "customer's language when that is specified, and is polite and accurate. Otherwise grade BAD. Reply with exactly one line: GOOD or BAD, then a dash "
+    "and a reason of at most 20 words."
+)
 GRADE_LINE = re.compile(r"### (G\d+)\b(?:(?!### G)[\s\S])*?\*\*Grade:\*\*\s*(GOOD|BAD)\b", re.I)
 
 
@@ -50,7 +56,7 @@ def write_atomic(path: Path, text: str) -> None:
 
 
 def semantic_config(cfg: dict) -> dict:
-    return {"models": cfg["models"], "thresholds": cfg["thresholds"], "retry": cfg["retry"], "max_input_chars": cfg["limits"]["max_input_chars"]}
+    return {"models": {k: v for k, v in cfg["models"].items() if k != "image"}, "thresholds": cfg["thresholds"], "retry": cfg["retry"], "max_input_chars": cfg["limits"]["max_input_chars"]}
 
 
 def config_hash(cfg: Optional[dict] = None) -> str:
@@ -236,6 +242,8 @@ def summarise(records: list, usd_to_inr: float, checks: dict, expected_n: int) -
         "guard_dropped": sum(bool(r.get("dropped")) for r in records),
         "incomplete_or_empty_answers": sum(1 for c in calls if c["kind"] == "answer" and c.get("status") != "completed"),
         "retries": sum(c["retries"] for c in calls),
+        "router_cost_share_pct": round(100 * sum(c["cost_usd"] for c in calls if c["kind"] == "decision") / max(sum(r["cost_usd"] for r in records), 1e-12), 1),
+        "router_failures": sum(1 for c in calls if c["kind"] == "decision" and not c["ok"]),
     }
 
 
@@ -259,16 +267,21 @@ def cmd_report(_: argparse.Namespace) -> None:
     if not summary:
         sys.exit(f"No results for config hash {digest}. Run: python evaluate.py run")
     grades = load_grades()
+    judge_path_ = RESULTS / "judge.json"
+    judged = json.loads(judge_path_.read_text(encoding="utf-8")) if judge_path_.exists() else {}
+    judged = judged["setups"] if judged.get("config_hash") == digest else {}
     header = ("| Setup | Avg input tokens | Avg output tokens (incl. thinking) | Est. cost per 1,000 questions (₹) | Same at 2027-01-01 prices (₹) | "
-              "Mean / median latency (s) | LLM-path mean latency (s) | Auto-check passes per run | Good answers, hand-graded (of 15) | Answered without LLM |")
-    lines = [header, "|" + " --- |" * 10]
+              "Mean / median latency (s) | LLM-path mean latency (s) | Auto-check passes per run | Good answers: LLM-judged, run 1 (of 15) | Good answers: hand-graded (of 15) | Answered without LLM |")
+    lines = [header, "|" + " --- |" * 11]
     for s, v in summary.items():
         g = grades.get(s)
         graded = f"{g['good']}/{g['graded']}" if g else "not graded"
+        j = judged.get(s)
+        judged_cell = f"{j['good']}/{j['graded']}" if j else "not judged"
         llm_lat = v["mean_latency_llm_path_s"] if v["mean_latency_llm_path_s"] is not None else "n/a"
         flag = "" if v["complete"] else f" **INCOMPLETE {v['n']}/{v['expected_n']}**"
         lines.append(f"| {SETUP_LABELS[s]}{flag} | {v['avg_input_tokens']} | {v['avg_output_tokens']} | {v['inr_per_1000']} | {v['inr_per_1000_at_2027_prices']} | "
-                     f"{v['mean_latency_s']} / {v['median_latency_s']} | {llm_lat} | {', '.join(v['auto_pass_per_run'].values())} | {graded} | {v['answered_without_llm_pct']}% |")
+                     f"{v['mean_latency_s']} / {v['median_latency_s']} | {llm_lat} | {', '.join(v['auto_pass_per_run'].values())} | {judged_cell} | {graded} | {v['answered_without_llm_pct']}% |")
     table = "\n".join(lines)
     note = (f"\n\nconfig hash {digest}; USD to INR {cfg['usd_to_inr']} (assumed). Auto-check passes are a smoke test only (regexes, see eval/auto_checks.json); "
             "the quality column is the hand-graded one.\n")
@@ -300,6 +313,40 @@ def cmd_handgrade(args: argparse.Namespace) -> None:
     print(f"wrote {len(items)} blind items to results/handgrade_sheet.md (key in results/handgrade_key.json)")
 
 
+def judge_path(setup: str, idx: int, digest: str) -> Path:
+    return RESULTS / "judge" / f"{setup}__q{idx:02d}__{digest}.json"
+
+
+def parse_judge(text: str) -> Optional[str]:
+    match = re.match(r"\s*(GOOD|BAD)\b", text, re.I)
+    return match.group(1).upper() if match else None
+
+
+def cmd_judge(args: argparse.Namespace) -> None:
+    """LLM judge (run 1 of each setup, setup name hidden). A bonus signal, separate from the human blind grading."""
+    cfg = llm.load_config()
+    digest = config_hash(cfg)
+    expected = [l for l in (ROOT / "eval/expected.md").read_text(encoding="utf-8").splitlines() if re.match(r"^\d+\.", l)]
+    data = load_raw(digest)
+    client = llm.make_client(timeout_s=cfg["models"]["baseline_low"]["timeout_s"])
+    tally: dict = {}
+    for setup in args.setups or list(bot.SETUPS):
+        for rec in sorted((r for r in data.get(setup, []) if r["run"] == 1), key=lambda r: r["idx"]):
+            path = judge_path(setup, rec["idx"], digest)
+            if not path.exists():
+                prompt = f"Customer message: {rec['question']}\nWhat a good answer needs: {expected[rec['idx']]}\nBot answer: {rec['answer']}"
+                result = llm.ask("baseline_low", JUDGE_SYSTEM, prompt, cfg, client=client)
+                write_atomic(path, json.dumps({"setup": setup, "idx": rec["idx"], "verdict": parse_judge(result.text), "raw": result.text,
+                                               "cost_usd": costing.cost_usd(result.input_tokens, result.output_tokens, result.thought_tokens, cfg["models"]["baseline_low"])}, ensure_ascii=False))
+            verdict = json.loads(path.read_text(encoding="utf-8"))["verdict"]
+            t = tally.setdefault(setup, {"good": 0, "graded": 0, "unparsed": 0})
+            t["graded"] += verdict is not None
+            t["good"] += verdict == "GOOD"
+            t["unparsed"] += verdict is None
+    write_atomic(RESULTS / "judge.json", json.dumps({"config_hash": digest, "judge_model": cfg["models"]["baseline_low"]["id"], "setups": tally}, indent=2))
+    print(json.dumps(tally, indent=2))
+
+
 def cmd_grades(_: argparse.Namespace) -> None:
     key = json.loads((RESULTS / "handgrade_key.json").read_text(encoding="utf-8"))
     sheet = (RESULTS / "handgrade_sheet.md").read_text(encoding="utf-8")
@@ -328,6 +375,9 @@ def main() -> None:
     hg.add_argument("--setups", nargs="+", default=["baseline", "decision"], choices=sorted(bot.SETUPS))
     hg.set_defaults(fn=cmd_handgrade)
     sub.add_parser("grades").set_defaults(fn=cmd_grades)
+    jd = sub.add_parser("judge")
+    jd.add_argument("--setups", nargs="*", choices=sorted(bot.SETUPS))
+    jd.set_defaults(fn=cmd_judge)
     args = parser.parse_args()
     args.fn(args)
 

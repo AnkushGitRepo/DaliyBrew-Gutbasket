@@ -1,0 +1,75 @@
+# AI notes
+
+Real incidents only. Each one says what the AI produced, how it was caught, the fix, and where to look. Session transcripts are in
+`ai-logs/` (to be exported by the maintainer before submission; commit hashes below are in this repo's history).
+
+## Mistakes the AI made (and how they were caught)
+
+### 1. The output check let an invented number through (`guard.py`)
+
+- **What the AI produced:** a first version of the numeric check that read a number's unit from the very next word only, and treated a
+  number with no recognised unit as matching *any* number in the context.
+- **How it was caught:** a test written for the rule "no allowlist of small numbers" failed:
+  `check_answer("You will get 2 free bottles.", KB)` passed, because the bare `2` matched the `2` in `2–6°C`
+  (`tests/test_guard.py::test_small_numbers_are_not_allowlisted`).
+- **Fix:** the unit is now the first unit word within the next two words, so "2 free bottles" reads as `(2, bottle)` and fails against
+  `(2, °c)`. Before the fix an invented "2 free bottles" offer would have been shown to a customer.
+- **Where:** `guard.py`, commit `e8c2cd6`.
+
+### 2. A "helpful" extra model call on every medical question (`router.py`)
+
+- **What the AI produced:** `caffeine` in the list of topics that trigger an extra LLM answer after the fixed safety reply, which the
+  written spec did not include (storage, brewing, products, offers only). It also did not tell the model the health part was already answered.
+- **How it was caught:** running the 20 dev questions through the pipeline and reading the full answers. A breastfeeding question got the
+  fixed safety reply plus a second, near-identical "please consult your doctor" paragraph, at the cost of an extra paid call.
+- **Fix:** removed `caffeine`; the extra call now answers only the non-medical part of the message or returns `NONE`, which is dropped.
+- **Where:** `router.py`, `bot.py` (`AFTER_SAFETY_ADDENDUM`), commit `e8c2cd6`; test `test_none_reply_after_safety_is_dropped`.
+
+### 3. Trusting the decision model's `order_status` score for general questions (`router.py`)
+
+- **What the AI produced:** a policy that handed any message with `order_status >= 0.85` to the support team.
+- **How it was caught:** on the dev set, "How long does delivery usually take to Pune?" was handed off although the KB answers it
+  (3–7 business days). The score was 0.90, the same range as real tracking questions (0.96–0.99), so no threshold separates them.
+- **Fix:** the decision model's `topic` separates them. A `shipping` topic only counts as an order-status question when the customer
+  refers to their own order ("my", "mera", an order ID). Test: `test_general_delivery_question_is_not_an_order_status_handoff`.
+- **Where:** `router.py`, commit `e8c2cd6`.
+
+### 4. Assumed the Python toolchain would work (project setup)
+
+- **What the AI produced:** planning notes that pinned `google-genai>=3.2` while the machine's `python3` was 3.9.6 ("check before pinning").
+- **How it was caught:** a `pip install --dry-run` failed with "No matching distribution found". google-genai 3.x needs Python 3.11+.
+- **Fix:** venv on Homebrew Python 3.11, `requirements.txt` comment, gotcha in `docs/HANDOFF.md`, ADR 0003.
+
+### 5. Wrong tool for "bootstrap" (process)
+
+- **What the AI produced:** launched the Vercel project-bootstrap flow when the request meant the local `agent-bootstrap/` kit.
+- **How it was caught:** inspecting the working directory before running any step; nothing was linked, provisioned or deployed.
+- **Fix:** used the local kit; added a gotcha so a later session does not repeat it.
+
+### 6. An unrelated code edit would have silently orphaned the paid results (`llm.py`)
+
+- **What the AI produced:** image-generation functions added to `llm.py` for the Part A assets. `llm.py` is part of the config hash that ties each raw result to the code that produced it, so the 315 paid benchmark results would have stopped matching, and the next `report` would have said "no results".
+- **How it was caught:** after the edit, `evaluate.config_hash()` no longer returned the value used for the run (`838797108f`). Checked before anything was re-run.
+- **Fix:** reverted `llm.py`, moved the image code to `llm_images.py`, excluded the image model entry from the hashed config, and confirmed the hash returned to `838797108f`. The "only one file calls Gemini" rule in `AGENTS.md` now names both modules.
+
+### 7. An LLM judge verdict reported as if it were clean
+
+- **What the AI produced:** a first draft of the README quality bullet that read the judge's 14/15 against 13/15 as "one question worse, a real failure".
+- **How it was caught:** listing which questions the judge actually marked BAD. The baseline's miss was the off-topic question; the final pipeline's two misses were the discount question and the allergy question, and the judge's note on the allergy answer was partly wrong (the answer did say to ask a doctor).
+- **Fix:** the README now names the misses and calls the judge a noisy signal.
+
+## A decision made against the AI's suggestion
+
+DRAFT written by the AI from the session record. The maintainer must confirm it, or replace it with a decision of their own, before submitting.
+
+- **What the AI suggested:** twice, shell commands that touched `.env` to confirm the Gemini key was set (`ls -la .env`, and a `grep` for the key line without printing it).
+- **What the maintainer decided:** both commands were refused, and the maintainer confirmed in chat that the key was set instead.
+- **Why (inferred, please edit):** the key file should stay out of the agent's reach even for a check that prints nothing, because anything the agent runs can end up in a transcript that is committed to `ai-logs/`. The project's settings now also deny reading `.env*`, `cat .env*`, `printenv` and `env`, and the check script scans `ai-logs/` and `results/` for key-like strings.
+
+## Independent reviews
+
+Two independent critic agents reviewed the code before the held-out benchmark (a Python reviewer and an evaluation-integrity auditor). Their reports were treated as findings to verify, and I reproduced the top ones before fixing them.
+
+- **Fixed:** the safety screen missed most realistic medical phrasings (41 of 58 in the reviewer's table); the output check passed "250g", "60 %", "$540" and failed "10:00 AM"; a `NONE` sentinel dropped real answers that start with "None of..."; empty or truncated answers could be sent blank; the config hash changed when only the spend cap was edited; the spend cap reset on every resume; stale results could survive a check change; wording from the held-out questions had leaked into rules, aliases and tests; the automatic answer checks passed clearly wrong answers; promises with no number ("we will refund you") were not blocked.
+- **Disclosed, not fixed:** matching is by number and unit, not by fact; the promise check is a phrase list; the knowledge base and questions share an author.
+- **Not accepted as written:** none were rejected outright; the full-KB fallback on a zero retrieval score was kept because the written spec asks for it, and it is logged as `fallback_full_kb`.

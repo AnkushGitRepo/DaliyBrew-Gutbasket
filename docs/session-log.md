@@ -26,3 +26,10 @@ into the monthly archive until 12 remain (see the context maintenance protocol i
 **Decisions:** ADR 0001 one rulebook; 0002 Part A not C; 0003 two toolchains; 0004 light git flow and no agent attribution.
 **Verified:** `scripts/check-agent-setup.sh` passes.
 **Not verified:** no project code exists yet, so no tests or build were run. GitHub login for the maintainer is not recorded.
+
+## 2026-12-13 — Part B pipeline, benchmark and Part A site
+
+**What changed:** built retrieval, router, output checks, pipeline and evaluate.py; two independent reviews and a round of fixes; ran the 7-setup benchmark (315 runs, about $0.20); LLM judge on run 1; Part A Next.js site with generated assets (Nano Banana 3, transparent PNGs, layered SVG); README and AI_NOTES.
+**Decisions:** ADRs 0002-0004; image helpers in `llm_images.py` so asset work cannot change the hashed code; the held-out set was not retuned after the run.
+**Verified:** 85 Python tests, 11 site tests, site production build, 375 px browser check of both products, banner shown in window and hidden when expired in a built site, config hash unchanged (`838797108f`) after the image edit.
+**Not verified:** hand grading (sheet generated, not graded); decision-model price and exchange rate are approximate; no deploy; the Chrome extension was not connected, so AI Studio's web UI was not used (layers came from the API).

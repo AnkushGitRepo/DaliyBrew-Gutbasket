@@ -15,14 +15,16 @@
 | `Tech Intern Take-home Assignment.md` / `.pdf` | The brief |
 | `Makefile` | `agents-sync`, `agents-check` |
 | `.env.example` | Env var names only |
-| planned: `baseline.py`, `bot.py`, `router.py`, `retrieval.py`, `guard.py`, `llm.py`, `evaluate.py` | Part B code (layout in AGENTS.md) |
-| planned: `kb/`, `eval/`, `config/`, `tests/`, `results/`, `ai-logs/` | Part B data, evals, config, raw results, session logs |
-| planned: `site/` | Part A Next.js product page (own `package.json`) |
-| planned: `README.md`, `AI_NOTES.md` | Brief deliverables |
+| `baseline.py`, `bot.py`, `router.py`, `retrieval.py`, `guard.py`, `replies.py`, `costing.py`, `evaluate.py` | Part B: starter baseline, seven-setup pipeline, routing policy, BM25 retrieval, output checks, fixed replies, cost maths, runner |
+| `llm.py` / `llm_images.py` | The only Gemini callers (bot and eval / design assets only) |
+| `kb/`, `eval/`, `config/`, `tests/`, `results/`, `ai-logs/` | KB entries, eval sets and labels, models/aliases config, Python tests, raw runs and summaries, session exports |
+| `scripts/make_assets.py` | Generates Part A images with Nano Banana 3 |
+| `site/` | Part A Next.js app (`data/` JSON, `components/`, `lib/`, `tests/`, `design-source/` layered SVG) |
+| `README.md`, `AI_NOTES.md` | Brief deliverables |
 
 ## Feature → files
 
 | Feature | Where |
 |---------|-------|
-| Part B Brew Buddy | planned, see AGENTS.md "Part B reference" |
-| Part A product page + offer banner | planned in `site/`, ADR 0002, 0003 |
+| Part B Brew Buddy | `bot.py` (pipeline), `router.py`, `guard.py`, `evaluate.py`; ADR 0004 for workflow |
+| Part A product page + offer banner | `site/` (`lib/offer.ts`, `components/OfferBanner.tsx`, `data/`), ADR 0002, 0003 |

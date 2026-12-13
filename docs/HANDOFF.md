@@ -3,7 +3,7 @@
 > **Purpose.** Everything a new coding agent needs to pick this project up cold: where it stands, how to run it, and the traps already hit.
 > Rules live in [`AGENTS.md`](../AGENTS.md); this file is the *state*. Rewrite "Where we are" at the end of every session.
 
-> **Where the project stands:** 2026-12-13 — agent workflow set up. No application code yet.
+> **Where the project stands:** 2026-12-13. Part B and Part A are built and committed; the benchmark has run (315 runs). Waiting on the maintainer: hand grades, `ai-logs/` export, video.
 
 ## If you remember only a few things
 
@@ -14,10 +14,9 @@
 
 ## Where we are (2026-12-13)
 
-- Shipped: agent workflow files, ADRs 0001-0004, `.env.example`, `Makefile`. The brief and the two earlier plans are in the repo
-  (`docs/archive/critiques/`).
-- In progress: nothing. Next step is Phase 1 in `docs/ROADMAP.md` (read the Gemini docs, then eval files before any router code).
-- Blocked / waiting on: maintainer to confirm which AI Studio tool generates video; GitHub login not recorded (TODO(maintainer)).
+- Shipped: Part B pipeline, evaluation runner and results (`results/`), README, AI_NOTES; Part A site with generated assets; 85 Python tests and 11 site tests.
+- In progress: nothing. Remaining items are the maintainer's (see `docs/ROADMAP.md` Phase 4).
+- Known issues (deliberately not tuned, see README): topic boost can crowd out a second topic; rules-only mode drops product facts on allergy questions; Hinglish replies are not language-checked.
 
 ## Environment and how to run
 
@@ -25,6 +24,8 @@
 python3.11 -m venv .venv && source .venv/bin/activate   # 3.11+ required
 pip install -r requirements.txt
 cp .env.example .env                                  # add GEMINI_API_KEY
+pytest && python evaluate.py report
+(cd site && npm install && npm test && npm run build)
 make agents-check
 ```
 
@@ -42,8 +43,10 @@ Append-only. What happened, the symptom, the fix.
 1. **Kit confusion:** "bootstrap" here means the local `agent-bootstrap/` kit, not the Vercel bootstrap skill. Do not run `vercel link`,
    provision a database or create `AUTH_SECRET` for this project.
 2. **Banner dates in Next.js:** a date check run at build or static render time is frozen. Evaluate on the client or per request and pass "now" in.
-3. **Python version:** `google-genai>=3.2` needs Python 3.11+; the default `python3` is 3.9.6 and pip cannot find a matching version there (error: "No matching distribution found"). Use `/opt/homebrew/bin/python3.11`.
-4. **`kb/` is read whole by `baseline.py`:** nothing but entry files may live there.
+3. **Editing hashed code invalidates paid results.** `evaluate.config_hash()` covers `llm.py`, `bot.py`, `router.py`, `guard.py`, `replies.py`, `retrieval.py`, `baseline.py`, `costing.py`, aliases, KB, questions and the non-image model config. Check the hash before and after any edit near them (the run used `838797108f`). Image work lives in `llm_images.py` for this reason.
+4. **Python version:** `google-genai>=3.2` needs Python 3.11+; the default `python3` is 3.9.6 and pip cannot find a matching version there (error: "No matching distribution found"). Use `/opt/homebrew/bin/python3.11`.
+5. **File-sync duplicates break `tsc`:** this folder is on a synced Desktop, which can leave `name 2.ext` copies in `site/.next/` (symptom: `tsc` says `Duplicate identifier 'LayoutProps'`; `next build` still passes). List them with `find . -name '* [2-9].*' -not -path '*/node_modules/*'`, then delete `site/.next` and rebuild.
+6. **`kb/` is read whole by `baseline.py`:** nothing but entry files may live there.
 
 ## Using different coding agents on this repo
 
