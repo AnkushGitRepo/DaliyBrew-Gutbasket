@@ -74,6 +74,12 @@ Real incidents only. Each one says what the AI produced, how it was caught, the 
 - **What the AI produced:** a must-have in the fresh set's expectations ("the 6-pack is ₹540") for a question that never asked the price, which made correct answers fail the automatic check in both variants.
 - **How it was caught:** reading the failing answers before drawing conclusions. The committed expectation was not edited to make a run pass; the README states the flaw, and the blind grader was told not to mark an answer BAD for omitting something the customer did not ask.
 
+### 11. README claims that went beyond the data
+
+- **What the AI produced:** a README with about 110 claims, some of which overreached: a stale "next week" bullet for work already done, a test count that was out of date, "the grader agreed with the judge on 30 of 30" (59 of 60 once the second round is counted), "the decision model fixes compound messages" (it does not), "a small saving" for a 60% cost cut, a "KB of about 1,150 tokens" that was really the whole prompt, and a confident cause ("the small model is more conservative") for a failure where the grind-size entry had simply not been retrieved.
+- **How it was caught:** a separate read-only fact-checking agent with one job: compare every number and causal claim in the README with the files in `results/`. I reproduced the points before changing anything.
+- **Fix:** each sentence now says only what the stored data supports, the weaker causes are labelled hypotheses, and a test (`tests/test_readme_numbers.py`) fails if a README table number has no source file. The live token-accounting check that the README cited was not stored anywhere; it is now `results/token-accounting.json`.
+
 ## A decision made against the AI's suggestion
 
 DRAFT written by the AI from the session record. The maintainer must pick one, add the real reason in their own words, or replace it with a different decision before submitting.

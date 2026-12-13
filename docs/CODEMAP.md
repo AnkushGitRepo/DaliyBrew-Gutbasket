@@ -18,7 +18,7 @@
 | `baseline.py`, `bot.py`, `router.py`, `retrieval.py`, `guard.py`, `replies.py`, `costing.py`, `evaluate.py` | Part B: starter baseline, seven-setup pipeline, routing policy, BM25 retrieval, output checks, fixed replies, cost maths, runner |
 | `llm.py` / `llm_images.py` | The only Gemini callers (bot and eval / design assets only) |
 | `kb/`, `eval/`, `config/`, `tests/`, `results/`, `ai-logs/` | KB entries, eval sets and labels, models/aliases config, Python tests, raw runs and summaries, session exports |
-| `scripts/make_assets.py` | Generates Part A images with Nano Banana 3 |
+| `scripts/make_assets.py` / `scripts/chat.py` / `scripts/spend.py` | Part A image generation / interactive Brew Buddy demo for the video / total API spend into `results/spend.json` |
 | `site/` | Part A Next.js app (`data/` JSON, `components/`, `lib/`, `tests/`, `design-source/` layered SVG) |
 | `README.md`, `AI_NOTES.md` | Brief deliverables |
 

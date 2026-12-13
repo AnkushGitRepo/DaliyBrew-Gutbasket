@@ -9,5 +9,13 @@
   "requests": 18,
   "first_contentful_paint_ms": 148,
   "largest_contentful_paint_ms": 148,
-  "note": "Transfer sizes as reported by the browser (encodedBodySize). A real network will be slower; this is a weight check, not a Lighthouse score."
+  "note": "Transfer sizes as reported by the browser (encodedBodySize). A real network will be slower; this is a weight check, not a Lighthouse score.",
+  "browser_checks": {
+    "viewport_px": 375,
+    "horizontal_overflow": false,
+    "offer_banner_shown_inside_window": true,
+    "offer_banner_hidden_when_window_expired": true,
+    "how": "Production build served on localhost and inspected in Playwright Chromium; the second check rebuilt with offer.json set to January 2026, then restored.",
+    "observed": "2026-12-13"
+  }
 }

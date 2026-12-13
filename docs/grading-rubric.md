@@ -4,7 +4,7 @@ The "Good answers" column in the README comes from a blind grading pass over 30 
 
 **Who graded:** a separate Claude agent, not the maintainer and not the agent that built the pipeline. It was allowed to read only the sheet, `eval/expected.md`, `eval/questions.txt` and `kb/`, and to edit only the grade and rationale lines in the sheet. It never saw the key, the LLM-judge verdicts, the raw results or the code. After it finished, `git diff` showed only the sheet had changed. The maintainer has not yet reviewed these grades; the rationale line under each answer is there for that review.
 
-**Independence caveat:** the grader, the LLM judge and the bot are the same model family, and the grader agreed with the judge on 30 of 30 items. Treat the agreement as consistency, not as independent confirmation.
+**Independence caveat:** the grader, the LLM judge and the bot are the same model family, and the grader agreed with the judge on 30 of 30 items in round 1 (59 of 60 including round 2, where the judge marked one coupon answer BAD and the grader GOOD). Treat the agreement as consistency, not as independent confirmation.
 
 ## Rubric (as given to the grader)
 
