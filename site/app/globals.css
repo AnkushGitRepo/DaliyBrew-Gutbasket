@@ -40,6 +40,8 @@ p{margin:0 0 1rem}
 .hero-art{position:relative;display:grid;place-items:center;min-height:300px}
 .ring{position:absolute;width:min(78vw,380px);aspect-ratio:1;border-radius:50%;background:var(--accent);opacity:.9}
 .bottle{position:relative;width:min(52vw,230px);height:auto;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35))}
+.bottle.photo{width:min(64vw,290px)}
+.mini-bottle.photo{width:90px}
 
 /* marquee */
 .marquee{overflow:hidden;background:var(--accent);color:#120b06;border-block:3px solid var(--ink);transform:rotate(-1.2deg);margin:18px -8px}
@@ -98,5 +100,6 @@ p{margin:0 0 1rem}
   .site-header{padding:18px 40px}
   .fineprint{padding:0 40px}
   .bottle{width:min(30vw,280px)}
+  .bottle.photo{width:min(32vw,340px)}
 }
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}html{scroll-behavior:auto}}

@@ -42,6 +42,10 @@ describe("products", () => {
     }
   });
 
+  it("every image a product points at exists in public/", () => {
+    for (const p of products) if (p.image) expect(fs.existsSync(path.join("public", p.image))).toBe(true);
+  });
+
   it("formats money in rupees", () => {
     expect(formatMoney(540, "INR")).toContain("540");
   });

@@ -1,8 +1,8 @@
 {
   "pricing_as_of": "2026-12-13",
   "pricing_source": "https://aistudio.google.com/docs/pricing (paid tier, USD per 1M tokens). gemini-decision-1 input price read from a page summary, not verbatim: re-check.",
-  "usd_to_inr": 85.0,
-  "usd_to_inr_note": "Assumed rate, not looked up. TODO(maintainer): confirm a rate and its date before the final run.",
+  "usd_to_inr": 95.0,
+  "usd_to_inr_note": "Approximate. A web search found no dated quote for 2026-12-13; dated sources showed 94.66 (21 May 2026) and 96.47 (Jul 2026). Replace with a dated mid-market rate if one is required. Cost figures scale linearly with this number.",
   "models": {
     "baseline": {
       "id": "gemini-3.8-flash",
@@ -42,6 +42,14 @@
       "input_per_1m": 0.1,
       "output_per_1m": 0.0,
       "timeout_s": 2
+    },
+    "image": {
+      "id": "gemini-nano-banana-3",
+      "api_version": "v1beta",
+      "timeout_s": 180,
+      "usd_per_image_1k": 0.0336,
+      "usd_per_image_2k": 0.0504,
+      "price_note": "From a page summary (paid tier, Standard); verify before relying on it. Image models have no free tier."
     }
   },
   "thresholds": {

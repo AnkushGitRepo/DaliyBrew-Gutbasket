@@ -115,5 +115,6 @@
       }
     ]
   },
-  "healthNote": "Daily Brew products are food, not medicine. If you are pregnant or have a health condition, check with your doctor."
+  "healthNote": "Daily Brew products are food, not medicine. If you are pregnant or have a health condition, check with your doctor.",
+  "image": "/images/classic-bottle.png"
 }

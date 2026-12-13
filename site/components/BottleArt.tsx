@@ -4,7 +4,7 @@ import type { Product } from "../lib/schema";
 export function BottleArt({ product, className }: { product: Product; className?: string }) {
   if (product.image) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img className={className} src={product.image} alt={product.name} width={520} height={680} />;
+    return <img className={`${className ?? ""} photo`} src={product.image} alt={product.name} width={864} height={1152} />;
   }
   const { accent, ink, card } = product.theme;
   return (
