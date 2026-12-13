@@ -2,23 +2,23 @@
 
 SAFETY = {
     "en": "Daily Brew products are food, not medicine, so I can't give medical advice. Please check with your doctor about whether coffee is right for you. For reference: {caffeine}",
-    "hi": "Daily Brew ke products food hain, dawai nahi, isliye main medical salah nahi de sakta. Kripya apne doctor se poochhein ki coffee aapke liye theek hai ya nahi. Reference ke liye: {caffeine}",
+    "hi": "Daily Brew ke products food hain, dawai nahi, isliye medical salah dena mere liye possible nahi hai. Kripya apne doctor se poochhein ki coffee aapke liye theek hai ya nahi. Reference ke liye: {caffeine}",
 }
 HANDOFF = {
-    "en": "Please share your order number and I'll hand this over to our support team, who can look into it for you.",
-    "hi": "Kripya apna order number batayein, main ise hamari support team ko de dunga, woh aapki madad karenge.",
+    "en": "I can't check an order myself. Please share your order number with our support team so they can look into it. {support}",
+    "hi": "Main order khud check nahi kar paata. Kripya apna order number hamari support team ko batayein taaki woh dekh sakein. {support}",
 }
 HANDOFF_ANGRY = {
-    "en": "I'm really sorry about this experience. Please share your order number and I'll hand this over to our support team right away.",
-    "hi": "Is anubhav ke liye mujhe bahut khed hai. Kripya apna order number batayein, main ise turant hamari support team ko de dunga.",
+    "en": "I'm really sorry about this experience. I can't check an order myself, so please share your order number with our support team and they will take it from there. {support}",
+    "hi": "Is anubhav ke liye mujhe bahut khed hai. Main order khud check nahi kar paata, kripya apna order number hamari support team ko batayein, woh aage dekhenge. {support}",
 }
 OFF_TOPIC = {
     "en": "I'm Brew Buddy, and I can only help with Daily Brew coffee, brewing, orders and offers. Is there anything about our coffee I can help with?",
     "hi": "Main Brew Buddy hoon aur sirf Daily Brew coffee, brewing, orders aur offers mein madad kar sakta hoon. Kya main aapki coffee se jude kisi sawal mein madad karoon?",
 }
 NOT_SURE = {
-    "en": "I'm not sure about that, so I'll connect you with our support team who can help.",
-    "hi": "Mujhe iske baare mein pakka nahi pata, isliye main aapko hamari support team se jod deta hoon.",
+    "en": "I'm not sure about that. Please contact our support team, who can help. {support}",
+    "hi": "Mujhe iske baare mein pakka nahi pata. Kripya hamari support team se sampark karein. {support}",
 }
 TOO_LONG = {
     "en": "That message is too long for me. Could you shorten it to a sentence or two?",

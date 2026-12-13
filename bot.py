@@ -1,8 +1,9 @@
-"""Brew Buddy pipeline. One function, six setups, each adding one change to the one before (see SETUPS)."""
+"""Brew Buddy pipeline. One function, seven setups, each adding one change to the one before (see SETUPS)."""
 import argparse
 import json
+import re
 import time
-from typing import Callable, Optional
+from typing import Any, Callable, Optional
 
 import baseline
 import costing
@@ -17,6 +18,7 @@ SETUPS = {
     "baseline": {"role": "baseline", "prompt": "baseline", "retrieval": False, "rules": False, "decision": False},
     "baseline_low": {"role": "baseline_low", "prompt": "baseline", "retrieval": False, "rules": False, "decision": False},
     "lite_full": {"role": "answer", "prompt": "baseline", "retrieval": False, "rules": False, "decision": False},
+    "lite_full_opt": {"role": "answer", "prompt": "optimized", "retrieval": False, "rules": False, "decision": False},
     "lite_top3": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": False, "decision": False},
     "rules": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": True, "decision": False},
     "decision": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": True, "decision": True},
@@ -40,7 +42,7 @@ AFTER_SAFETY_ADDENDUM = (
     "\nThe customer's health question has already been answered separately. Answer ONLY the non-medical part of their message "
     "from the knowledge base. If there is no non-medical part, reply with exactly: NONE"
 )
-FULL_KB_FALLBACK = "full_kb"
+NONE_SENTINEL = re.compile(r"NONE\.?", re.I)
 
 
 def entry_text(entries: list) -> str:
@@ -51,7 +53,7 @@ def record_answer_call(result: llm.LLMResult, model_cfg: dict) -> dict:
     return {
         "kind": "answer", "model": result.model, "thinking_level": result.thinking_level, "status": result.status,
         "input_tokens": result.input_tokens, "output_tokens": result.output_tokens, "thought_tokens": result.thought_tokens,
-        "latency_s": result.latency_s, "wait_s": result.wait_s, "retries": result.retries,
+        "latency_s": result.latency_s, "wait_s": result.wait_s, "failed_s": result.failed_s, "retries": result.retries,
         "cost_usd": costing.cost_usd(result.input_tokens, result.output_tokens, result.thought_tokens, model_cfg),
         "cost_usd_2027": costing.cost_usd(result.input_tokens, result.output_tokens, result.thought_tokens, model_cfg, from_2027=True),
     }
@@ -62,59 +64,90 @@ def record_decision_call(decision: llm.Decision, model_cfg: dict) -> dict:
     return {
         "kind": "decision", "model": model_cfg["id"], "ok": decision.ok, "error": decision.error,
         "input_tokens": decision.input_tokens, "output_tokens": 0, "thought_tokens": 0, "latency_s": decision.latency_s,
-        "wait_s": 0.0, "retries": 0, "cost_usd": cost, "cost_usd_2027": cost,
+        "wait_s": 0.0, "failed_s": 0.0, "retries": 0, "cost_usd": cost, "cost_usd_2027": cost,
     }
 
 
 class Pipeline:
     def __init__(self, config: Optional[dict] = None, ask_fn: Callable = llm.ask, decide_fn: Callable = llm.decide,
-                 retriever: Optional[retrieval.Retriever] = None):
+                 retriever: Optional[retrieval.Retriever] = None, client_factory: Callable = llm.make_client):
         self.config = config or llm.load_config()
-        self.ask_fn, self.decide_fn = ask_fn, decide_fn
+        self.ask_fn, self.decide_fn, self._client_factory = ask_fn, decide_fn, client_factory
+        self._clients: dict = {}
         self.entries = retrieval.load_entries()
         self.retriever = retriever or retrieval.Retriever(self.entries, retrieval.load_aliases())
         self.full_kb = baseline.load_kb()
+        if not self.full_kb.strip() or not self.entries:
+            raise RuntimeError("The knowledge base is empty. Run from the repo root (kb/ must be reachable).")
         by_id = {e.id: e for e in self.entries}
-        self.caffeine_fact = by_id["kb-005"].text
+        self.facts = {"caffeine": by_id["kb-005"].text, "support": by_id["kb-017"].text}
+
+    def _client(self, key: str, **kwargs: Any) -> Any:
+        """One client per purpose, built on first use and reused (no per-call connection setup in the timings)."""
+        if key not in self._clients:
+            self._clients[key] = self._client_factory(**kwargs)
+        return self._clients[key]
 
     def _ask(self, setup: dict, system: str, user: str, calls: list) -> llm.LLMResult:
-        result = self.ask_fn(setup["role"], system, user, self.config)
-        calls.append(record_answer_call(result, self.config["models"][setup["role"]]))
+        model_cfg = self.config["models"][setup["role"]]
+        client = self._client(setup["role"], timeout_s=model_cfg.get("timeout_s"))
+        result = self.ask_fn(setup["role"], system, user, self.config, client=client)
+        calls.append(record_answer_call(result, model_cfg))
         return result
+
+    def _decide(self, text: str, calls: list) -> llm.Decision:
+        router_cfg = self.config["models"]["router"]
+        client = self._client("router", api_version=router_cfg["api_version"], timeout_s=router_cfg["timeout_s"])
+        decision = self.decide_fn(text, self.config, client=client)
+        calls.append(record_decision_call(decision, router_cfg))
+        return decision
 
     def _fixed(self, key: str, hinglish: bool) -> str:
         table = {"safety": replies.SAFETY, "handoff": replies.HANDOFF, "handoff_angry": replies.HANDOFF_ANGRY, "off_topic": replies.OFF_TOPIC}[key]
-        return replies.pick(table, hinglish).format(caffeine=self.caffeine_fact)
+        return replies.pick(table, hinglish).format(**self.facts)
 
-    def _llm_answer(self, setup: dict, text: str, route: Optional[router.Route], calls: list) -> dict:
+    def _not_sure(self, hinglish: bool) -> str:
+        return replies.pick(replies.NOT_SURE, hinglish).format(**self.facts)
+
+    def _llm_answer(self, setup: dict, text: str, plan: Optional[router.Route], calls: list) -> dict:
         """Retrieve, ask the answer model, and (when the rules are on) check the output."""
-        topic = route.topic if route else None
+        topic = plan.topic if plan else None
+        fallback = False
         if setup["retrieval"]:
-            hits, best = self.retriever.search(text, k=3, topic=topic)
-            use_full = not hits and not topic
-            context_entries = self.entries if use_full or not hits else hits
+            hits, _ = self.retriever.search(text, k=3, topic=topic)
+            fallback = not hits  # nothing matched: send the whole KB (it is small) and let the model say it is not sure
+            context_entries = self.entries if fallback else hits
             context = entry_text(context_entries)
-            source = FULL_KB_FALLBACK if (use_full or not hits) else "top3"
         else:
-            context, source, context_entries = self.full_kb, "full", self.entries
+            context, context_entries = self.full_kb, self.entries
         template = baseline.SYSTEM_PROMPT if setup["prompt"] == "baseline" else OPTIMIZED_PROMPT
         system = template.format(kb=context)
-        if route and route.human_addendum:
+        if plan and plan.human_addendum:
             system += HUMAN_ADDENDUM
-        if route and route.after_safety:
+        if plan and plan.after_safety:
             system += AFTER_SAFETY_ADDENDUM
         result = self._ask(setup, system, text, calls)
-        out = {"text": result.text.strip(), "context_source": source, "retrieved": [e.id for e in context_entries] if source != "full" else "all"}
+        out = {"text": result.text.strip(), "status": result.status, "fallback_full_kb": fallback,
+               "retrieved": [e.id for e in context_entries], "dropped": ""}
         if setup["rules"]:
-            check = guard.check_answer(out["text"], context, text)
-            out["guard_ok"], out["ungrounded"] = check.ok, [list(x) for x in check.ungrounded]
+            numbers = guard.check_answer(out["text"], context, text)
+            health = router.safety_flag(text) or bool(plan and plan.flags.get("medical"))
+            promises = guard.promise_hits(out["text"], health_context=health)
+            if not out["text"] or result.status != "completed":
+                out["dropped"] = "empty_or_incomplete"
+            elif not numbers.ok:
+                out["dropped"] = "ungrounded_number"
+            elif promises:
+                out["dropped"] = "promise_or_verdict"
+            out["guard_ok"], out["ungrounded"] = not out["dropped"], [list(x) for x in numbers.ungrounded]
         return out
 
     def respond(self, setup_name: str, text: str) -> dict:
         setup = SETUPS[setup_name]
         started = time.time()
         calls: list = []
-        info = {"route": "llm", "reason": "no_rules", "flags": {}, "topic": None, "retrieved": None, "guard_ok": None, "ungrounded": []}
+        info = {"route": "llm", "reason": "no_rules", "flags": {}, "topic": None, "retrieved": None, "guard_ok": None, "ungrounded": [],
+                "decision_used": False, "decision_ok": None, "fallback_full_kb": False, "dropped": "", "status": None}
         limits = self.config["limits"]
 
         if setup["rules"]:
@@ -128,8 +161,8 @@ class Pipeline:
                 return self._finish(setup_name, text, self._fixed(key, hinglish), {**info, "route": "fixed", "reason": "fast_order_path", "flags": {"hinglish": hinglish}}, calls, started)
             scores, topic = None, None
             if setup["decision"]:
-                decision = self.decide_fn(text, self.config)
-                calls.append(record_decision_call(decision, self.config["models"]["router"]))
+                decision = self._decide(text, calls)
+                info["decision_ok"] = decision.ok
                 if decision.ok:
                     scores, topic = decision.scores, decision.topic
             plan = router.route(text, scores, topic, self.config["thresholds"])
@@ -138,31 +171,34 @@ class Pipeline:
             if not plan.use_llm:
                 return self._finish(setup_name, text, "\n\n".join(parts), {**info, "route": "fixed"}, calls, started)
             out = self._llm_answer(setup, text, plan, calls)
-            info.update({"route": "fixed+llm" if parts else "llm", "retrieved": out["retrieved"], "context_source": out["context_source"],
-                         "guard_ok": out["guard_ok"], "ungrounded": out["ungrounded"]})
-            if plan.after_safety and out["text"].strip().upper().startswith("NONE"):
+            info.update({"retrieved": out["retrieved"], "fallback_full_kb": out["fallback_full_kb"], "status": out["status"],
+                         "guard_ok": out["guard_ok"], "ungrounded": out["ungrounded"], "dropped": out["dropped"]})
+            info["route"] = "fixed+llm" if parts else "llm"
+            if plan.after_safety and NONE_SENTINEL.fullmatch(out["text"]):
                 info["route"] = "fixed"
             elif out["guard_ok"]:
                 parts.append(out["text"])
             elif not parts:
-                parts.append(replies.pick(replies.NOT_SURE, plan.hinglish))
+                parts.append(self._not_sure(plan.hinglish))
                 info["route"] = "guard_handoff"
+            else:
+                info["route"] = "fixed+guard_dropped"
             return self._finish(setup_name, text, "\n\n".join(parts), info, calls, started)
 
         out = self._llm_answer(setup, text, None, calls)
-        info.update({"retrieved": out["retrieved"], "context_source": out["context_source"]})
+        info.update({"retrieved": out["retrieved"], "fallback_full_kb": out["fallback_full_kb"], "status": out["status"]})
         return self._finish(setup_name, text, out["text"], info, calls, started)
 
     def _finish(self, setup_name: str, text: str, answer: str, info: dict, calls: list, started: float) -> dict:
         wall = time.time() - started
-        waited = sum(c["wait_s"] for c in calls)
+        lost = sum(c["wait_s"] + c["failed_s"] for c in calls)  # retry sleeps and failed attempts are not latency
         return {
             "setup": setup_name, "question": text, "answer": answer, **info,
             "calls": calls, "llm_calls": sum(c["kind"] == "answer" for c in calls),
             "input_tokens": sum(c["input_tokens"] for c in calls),
             "output_tokens": sum(c["output_tokens"] + c["thought_tokens"] for c in calls),
             "cost_usd": sum(c["cost_usd"] for c in calls), "cost_usd_2027": sum(c["cost_usd_2027"] for c in calls),
-            "latency_s": round(max(wall - waited, 0.0), 3),
+            "latency_s": round(max(wall - lost, 0.0), 3),
         }
 
 

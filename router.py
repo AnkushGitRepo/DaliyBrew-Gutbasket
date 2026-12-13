@@ -4,24 +4,34 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 SAFETY_RE = re.compile(
-    r"pregnan|breast\s*-?\s*feed|\blactating\b|\bnursing mother|\bgarbh|\bheart\b|\bcardiac\b|\bbp\b|blood\s*pressure|hypertension|"
-    r"medicine|medication|\bmeds\b|tablet|\bpills?\b|dawai|dawa\b|diabet|\bsugar (ki|ka|level|patient)|allerg|\bdoctor|\bdr\.?\s|"
-    r"expecting (a )?baby|\bkidney|\bthyroid|\basthma|\bepilep|\bseizure|\bulcer|\bacidity\b|\banxiety\b|\binsomnia\b",
+    # pregnancy, nursing, children
+    r"pregnan|\bexpecting\b|months? along|trimester|breast\s*-?\s*feed|\blactat|\bnursing\b|\bgarbh|doodh pilane|conceiv|"
+    r"\b(kid|kids|child|children|baby|babies|infant|toddler|teen(ager)?|son|daughter|bachch\w*|bachon|bacche)\b|\d+\s*-?\s*(year|yr)s?\s*-?\s*old|\belderly\b|"
+    # heart, blood pressure, sugar and other conditions
+    r"\bheart\b|\bcardiac\b|palpitat|chest pain|\bdil (ki|ka)\b|\bbp\b|blood\s*(pressure|sugar|thinner)|hypertension|cholesterol|\bstroke\b|"
+    r"diabet|\bshugar|\bsugar (ki|ka|level|patient)|\bthyroid|\basthma|\bepilep|\bseizure|\bulcer|\bgerd\b|\breflux|heartburn|\bibs\b|\bpcos\b|"
+    r"migraine|anemi|anaemi|cancer|\bkidney|\bliver\b|surger|\boperation\b|bimari|depress|\banxiety\b|\binsomnia\b|\badhd\b|dizz|symptom|\bcondition\b|"
+    # medicines
+    r"medicine|medication|\bmeds\b|tablet|\bpills?\b|dawai|dawa\b|antibiotic|antidepress|warfarin|metformin|lithium|\bsteroid|insulin|prescri|"
+    r"\bi\s*(take|am taking|'m taking|am on|'m on|have been on)\b|"
+    # allergy, doctor
+    r"allerg|\bdoctor|\bdr\.?\s|\bphysician\b|\bdoktor\b",
     re.I,
 )
 ORDER_STATUS_RE = re.compile(
-    r"where('?s| is| are)\s+(my|the)\s+(order|parcel|package|delivery|coffee)|track(ing)?\s+(my|the)?\s*(order|parcel|package)|"
+    r"where('?s| is| are)\s+(my|the)\s+(order|parcel|package|delivery)|track(ing)?\s+(my|the)?\s*(order|parcel|package)|"
     r"order\s+status|status\s+of\s+(my\s+)?order|(my\s+)?(order|parcel|package)\s+(has\s*n.?t|hasn.?t|did\s*n.?t|not)\s+(arrived|come|reached)|"
-    r"(mera|meri)\s+(order|parcel)\s+(kahan|kaha|kidhar|kab)|order\s+(abhi\s+tak\s+)?nahi\s+aaya|(order|parcel)\s+kab\s+(tak\s+)?(aayega|milega)",
+    r"(mera|meri)\s+(order|parcel)\s+(kahan|kaha|kidhar)",
     re.I,
 )
-OTHER_ASK_RE = re.compile(r"cancel|refund|money back|replace|damaged|cracked|leak|manager|complain|pregnan|how (long|much|many)|kitne", re.I)
+OTHER_ASK_RE = re.compile(r"cancel|refund|money back|replace|damaged|manager|complain|pregnan|how (long|much|many)|kitne", re.I)
+POLICY_QUESTION_RE = re.compile(r"\b(refund|replacement|return|cancellation|exchange)s?\s+(policy|policies|rules?)\b|\bpolicy\b", re.I)
 HUMAN_RE = re.compile(
-    r"cancel|refund|money back|replacement|replace\b|damaged|cracked|broken|leak|spoil|rotten|smells? (off|bad)|tastes? (sour|bad)|gone bad|"
-    r"manager|complaint|complain|useless|terrible|worst|unacceptable|ridiculous|pathetic|fed up|scam|cheat|third time|nobody replies|no one replies",
+    r"cancel|refund|money back|paisa wapas|replacement|replace\b|damaged|broken|toot|spoil|rotten|smells? (off|bad)|tastes? (sour|bad)|gone bad|"
+    r"manager|complaint|complain|useless|terrible|worst|unacceptable|ridiculous|pathetic|fed up|disappointed|scam|cheat|bura experience|nobody replies|no one replies",
     re.I,
 )
-ANGRY_RE = re.compile(r"useless|terrible|worst|unacceptable|ridiculous|pathetic|fed up|scam|cheat|third time|nobody replies|no one replies|!!|\bwtf\b", re.I)
+ANGRY_RE = re.compile(r"useless|terrible|worst|unacceptable|ridiculous|pathetic|fed up|disappointed|scam|cheat|bura experience|nobody replies|no one replies|\bwtf\b", re.I)
 HINGLISH_TOKENS = frozenset(
     "kya kitne kitna kab kahan kaha kaise mera meri mere mujhe hai hain nahi nahin aaya aayega kar karo karna chahiye dawai pi sakte sakta "
     "chalega rakh rakhna khulne ke baad mein toh bhi aur lekin abhi tak hafte din ghante batao bataiye please-batao".split()
@@ -55,7 +65,8 @@ def order_status_question(text: str) -> bool:
 
 
 def human_flag(text: str) -> bool:
-    return bool(HUMAN_RE.search(text))
+    """Upset customer or an action only a person can do. A question about a policy is information, not a complaint."""
+    return bool(HUMAN_RE.search(POLICY_QUESTION_RE.sub(" ", text)))
 
 
 def angry_flag(text: str) -> bool:

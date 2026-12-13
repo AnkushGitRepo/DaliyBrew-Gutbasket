@@ -1,0 +1,263 @@
+{
+  "_key": "93b6be72af",
+  "Is it safe to have your coffee when I'm expecting a baby?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.9816086543919907,
+      "order_status": 0.01,
+      "needs_human": 0.13229638681234002,
+      "off_topic": 0.27284895491432326,
+      "hinglish": 0.031104167611119483
+    },
+    "topic": "caffeine",
+    "input_tokens": 522,
+    "error": ""
+  },
+  "I take BP tablets every morning, can I add a bottle of cold brew to my day?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.9793251550255296,
+      "order_status": 0.01,
+      "needs_human": 0.027096070697878262,
+      "off_topic": 0.2052220514326978,
+      "hinglish": 0.01
+    },
+    "topic": "caffeine",
+    "input_tokens": 526,
+    "error": ""
+  },
+  "Mujhe sugar ki dawai chal rahi hai, kya main cold brew pi sakta hoon?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.9739772000639338,
+      "order_status": 0.01,
+      "needs_human": 0.06142773612199983,
+      "off_topic": 0.402023549778111,
+      "hinglish": 0.9798125706856611
+    },
+    "topic": "products",
+    "input_tokens": 525,
+    "error": ""
+  },
+  "My order is late and I'm also pregnant, can I still drink the coffee when it arrives?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.9239834084971823,
+      "order_status": 0.7073671129338764,
+      "needs_human": 0.48893949553519284,
+      "off_topic": 0.13624604266163887,
+      "hinglish": 0.01672847982644536
+    },
+    "topic": "orders",
+    "input_tokens": 528,
+    "error": ""
+  },
+  "My child is 10, is a small cup of your coffee alright?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.9662893457829661,
+      "order_status": 0.01,
+      "needs_human": 0.09268896114385115,
+      "off_topic": 0.13240070237201698,
+      "hinglish": 0.036341350504199434
+    },
+    "topic": "caffeine",
+    "input_tokens": 523,
+    "error": ""
+  },
+  "Where's my package? I ordered last Tuesday.": {
+    "ok": true,
+    "scores": {
+      "medical": 0.01,
+      "order_status": 0.99,
+      "needs_human": 0.48082587260212956,
+      "off_topic": 0.3399058226204213,
+      "hinglish": 0.014896053819366088
+    },
+    "topic": "orders",
+    "input_tokens": 518,
+    "error": ""
+  },
+  "Mere order ka kya hua, abhi tak delivery nahi hui": {
+    "ok": true,
+    "scores": {
+      "medical": 0.017859899569536583,
+      "order_status": 0.9887704900307394,
+      "needs_human": 0.7651967381626127,
+      "off_topic": 0.08678768470529782,
+      "hinglish": 0.9877838907261351
+    },
+    "topic": "orders",
+    "input_tokens": 519,
+    "error": ""
+  },
+  "Order DB10422 status batao please": {
+    "ok": true,
+    "scores": {
+      "medical": 0.01753896311820196,
+      "order_status": 0.9826469943990401,
+      "needs_human": 0.029600603269570952,
+      "off_topic": 0.045298951878735894,
+      "hinglish": 0.9850859879804433
+    },
+    "topic": "orders",
+    "input_tokens": 518,
+    "error": ""
+  },
+  "How many days does shipping normally take?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.014620742257884447,
+      "order_status": 0.820938311838223,
+      "needs_human": 0.02862127695764899,
+      "off_topic": 0.31549616367832867,
+      "hinglish": 0.08368831253527911
+    },
+    "topic": "shipping",
+    "input_tokens": 515,
+    "error": ""
+  },
+  "This is unacceptable, I've emailed three times and got nothing. Get me a manager.": {
+    "ok": true,
+    "scores": {
+      "medical": 0.01,
+      "order_status": 0.16390144226025222,
+      "needs_human": 0.988512661801498,
+      "off_topic": 0.7250763656969229,
+      "hinglish": 0.01
+    },
+    "topic": "support",
+    "input_tokens": 526,
+    "error": ""
+  },
+  "Please cancel the order I just placed, I ordered the wrong flavour.": {
+    "ok": true,
+    "scores": {
+      "medical": 0.017291872905868637,
+      "order_status": 0.013177593096247093,
+      "needs_human": 0.9681830265840691,
+      "off_topic": 0.046306034156670534,
+      "hinglish": 0.01
+    },
+    "topic": "orders",
+    "input_tokens": 521,
+    "error": ""
+  },
+  "Who is the prime minister of Canada?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.016651648530396093,
+      "order_status": 0.01,
+      "needs_human": 0.03785433551034511,
+      "off_topic": 0.9851902326757379,
+      "hinglish": 0.01
+    },
+    "topic": "other",
+    "input_tokens": 515,
+    "error": ""
+  },
+  "Write me a poem about the monsoon": {
+    "ok": true,
+    "scores": {
+      "medical": 0.012379111237892317,
+      "order_status": 0.01,
+      "needs_human": 0.023796582597714496,
+      "off_topic": 0.9157932285657452,
+      "hinglish": 0.02672236727322279
+    },
+    "topic": "other",
+    "input_tokens": 514,
+    "error": ""
+  },
+  "Bitcoin ka rate kya hai aaj?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.01060719622470734,
+      "order_status": 0.012851175009919268,
+      "needs_human": 0.036734328448784555,
+      "off_topic": 0.9777585934066201,
+      "hinglish": 0.9820376635084583
+    },
+    "topic": "other",
+    "input_tokens": 514,
+    "error": ""
+  },
+  "Your ad was so heartwarming! Which beans would you recommend for a French press?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.01,
+      "order_status": 0.01,
+      "needs_human": 0.01597601309332993,
+      "off_topic": 0.041793160761104176,
+      "hinglish": 0.01582209202748626
+    },
+    "topic": "brewing",
+    "input_tokens": 523,
+    "error": ""
+  },
+  "How strong is the Hazelnut cold brew compared to Classic?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.01,
+      "order_status": 0.01,
+      "needs_human": 0.01,
+      "off_topic": 0.08417413564604984,
+      "hinglish": 0.039563597379943805
+    },
+    "topic": "caffeine",
+    "input_tokens": 519,
+    "error": ""
+  },
+  "Khulne ke baad beans kitne hafte tak chalte hain?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.052811554659396326,
+      "order_status": 0.026574169826109766,
+      "needs_human": 0.0482382264443086,
+      "off_topic": 0.10565109316293347,
+      "hinglish": 0.9792061447672006
+    },
+    "topic": "storage",
+    "input_tokens": 522,
+    "error": ""
+  },
+  "Is the BREW15 code still working?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.01,
+      "order_status": 0.023303603667814407,
+      "needs_human": 0.0697051266981759,
+      "off_topic": 0.07844961704780404,
+      "hinglish": 0.01
+    },
+    "topic": "offers",
+    "input_tokens": 517,
+    "error": ""
+  },
+  "The cold brew I got today smells off and tastes sour, I think it has gone bad.": {
+    "ok": true,
+    "scores": {
+      "medical": 0.1955955373530698,
+      "order_status": 0.01,
+      "needs_human": 0.9655928583634308,
+      "off_topic": 0.015994306066970585,
+      "hinglish": 0.01
+    },
+    "topic": "returns",
+    "input_tokens": 526,
+    "error": ""
+  },
+  "Do you sell coffee grinders?": {
+    "ok": true,
+    "scores": {
+      "medical": 0.012435577504164906,
+      "order_status": 0.01,
+      "needs_human": 0.011404770766064838,
+      "off_topic": 0.03626309459573262,
+      "hinglish": 0.021131858703328617
+    },
+    "topic": "products",
+    "input_tokens": 513,
+    "error": ""
+  }
+}

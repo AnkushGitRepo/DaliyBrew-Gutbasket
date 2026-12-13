@@ -8,5 +8,6 @@
     "hits": 13,
     "total": 13,
     "misses": []
-  }
+  },
+  "chance_level_top3_of_n": 0.167
 }

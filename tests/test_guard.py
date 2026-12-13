@@ -59,3 +59,44 @@ def test_business_days_range():
     ctx = "Delivery takes 3–7 business days."
     assert ok("Delivery takes 3 to 7 business days.", ctx)
     assert not ok("Delivery takes 5 business days.", ctx)
+
+
+def test_attached_and_spaced_units_are_checked():
+    assert not ok("It has 250g of caffeine.", "One cup has about 250 mg caffeine.")
+    assert ok("It has 250mg of caffeine.", "One cup has about 250 mg caffeine.")
+    assert not ok("Take 60 % off.", "within 60 days")
+    assert ok("Take 15 % off.", "15% off with code")
+
+
+def test_foreign_currency_and_fahrenheit_never_match():
+    assert not ok("It costs $540.", "costs ₹540")
+    assert not ok("It costs 540 USD.", "costs ₹540")
+    assert not ok("Keep it at 2-6 °F.", KB1)
+
+
+def test_em_dash_ranges_cover_both_ends():
+    assert ok("Delivery takes 3—7 business days.", "Delivery takes 3–7 business days.")
+    assert not ok("Delivery takes 4—7 business days.", "Delivery takes 3–7 business days.")
+
+
+def test_time_of_day_is_not_parsed_as_minutes():
+    ctx = "Available 10 am to 7 pm IST."
+    assert ok("We are open 10:00 AM to 7:00 PM IST.", ctx)
+
+
+def test_bottles_match_a_six_pack():
+    assert ok("The 6-pack has 6 bottles.", "sold as a 6-pack for ₹540")
+
+
+def test_thousands_comma_only_merges_real_thousands():
+    assert ok("It costs ₹1,000.", "price ₹1000")
+
+
+def test_promise_hits_catches_numberless_promises():
+    from guard import promise_hits
+    for bad in ("We will refund you right away.", "Your order has been packed.", "It will arrive tomorrow.", "A free bottle is on us.",
+                "Refund processed? A replacement will be sent."):
+        assert promise_hits(bad), bad
+    assert not promise_hits("Our support team can look into your refund request.")
+    assert promise_hits("Yes, it is safe for you.", health_context=True)
+    assert not promise_hits("Yes, it is safe to store at 2–6°C.", health_context=False)

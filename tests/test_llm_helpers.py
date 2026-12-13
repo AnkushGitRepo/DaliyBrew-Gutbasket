@@ -57,7 +57,7 @@ def test_ask_retries_then_succeeds_without_counting_wait_as_latency(monkeypatch)
     cfg = {"models": {"x": {"id": "m", "thinking_level": "minimal", "max_output_tokens": 10}},
            "retry": {"max_retries": 2, "base_delay_s": 1.0}}
     r = llm.ask("x", "sys", "hi", config=cfg, client=Client())
-    assert r.text == "ok" and r.retries == 1 and r.wait_s == 1.0 and r.latency_s < 1
+    assert r.text == "ok" and r.retries == 1 and r.wait_s == 1.0 and r.latency_s < 1 and r.failed_s >= 0
 
 
 def test_ask_does_not_retry_client_errors(monkeypatch):

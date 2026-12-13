@@ -17,8 +17,9 @@ class LLMResult:
     input_tokens: int
     output_tokens: int  # visible output only
     thought_tokens: int  # billed at the output rate
-    latency_s: float  # the successful attempt only; retry waits are excluded
+    latency_s: float  # the successful attempt only
     wait_s: float  # time spent sleeping between retries
+    failed_s: float  # time spent in attempts that failed and were retried
     retries: int
     model: str
     thinking_level: str
@@ -51,7 +52,8 @@ def is_retryable(error: Exception) -> bool:
     code = getattr(error, "code", None) or getattr(error, "status_code", None)
     if isinstance(code, int):
         return code in RETRYABLE_CODES
-    return type(error).__name__ in ("ConnectError", "ReadTimeout", "ConnectTimeout", "RemoteProtocolError")
+    return isinstance(error, (TimeoutError, ConnectionError)) or type(error).__name__ in (
+        "ConnectError", "ReadTimeout", "ConnectTimeout", "ReadError", "WriteTimeout", "PoolTimeout", "RemoteProtocolError", "TimeoutException")
 
 
 def make_client(api_version: Optional[str] = None, timeout_s: Optional[float] = None) -> Any:
@@ -72,13 +74,14 @@ def ask(role: str, system: str, user: str, config: Optional[dict] = None, client
     """One answer call via interactions.create. `role` is a key under models in config/models.json."""
     cfg = config or load_config()
     model_cfg = cfg["models"][role]
-    client = client or make_client()
+    client = client or make_client(timeout_s=model_cfg.get("timeout_s"))
     retry = cfg["retry"]
     generation_config = {
         "thinking_level": model_cfg["thinking_level"],
         "max_output_tokens": model_cfg["max_output_tokens"],
     }
     wait_s = 0.0
+    failed_s = 0.0
     for attempt in range(retry["max_retries"] + 1):
         start = time.time()
         try:
@@ -90,6 +93,7 @@ def ask(role: str, system: str, user: str, config: Optional[dict] = None, client
                 store=False,
             )
         except Exception as error:  # re-raised below with the key removed
+            failed_s += time.time() - start
             if is_retryable(error) and attempt < retry["max_retries"]:
                 delay = retry["base_delay_s"] * (2 ** attempt)
                 time.sleep(delay)
@@ -105,6 +109,7 @@ def ask(role: str, system: str, user: str, config: Optional[dict] = None, client
             thought_tokens=usage.total_thought_tokens or 0,
             latency_s=round(latency, 3),
             wait_s=round(wait_s, 3),
+            failed_s=round(failed_s, 3),
             retries=attempt,
             model=model_cfg["id"],
             thinking_level=model_cfg["thinking_level"],
@@ -148,9 +153,12 @@ def decide(text: str, config: Optional[dict] = None, client: Any = None) -> Deci
     """One decision-model call: five yes/no signals and one topic choice. Never raises; errors mean ok=False."""
     cfg = config or load_config()
     router = cfg["models"]["router"]
-    start = time.time()
     try:
         client = client or make_client(router["api_version"], timeout_s=router["timeout_s"])
+    except Exception as error:  # e.g. no API key: continue with rules only
+        return Decision(False, {}, "", 0, 0.0, redact(f"{type(error).__name__}: {error}")[:200])
+    start = time.time()
+    try:
         questions = {name: {"type": "noul", "instructions": q} for name, q in YES_NO_QUESTIONS.items()}
         questions["topic"] = {"type": "choice", "instructions": "What is the message mainly about?", "criteria": TOPIC_CHOICES}
         result = client.decisions.create(model=router["id"], input=text, questions=questions)

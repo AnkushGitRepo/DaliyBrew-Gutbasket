@@ -13,7 +13,8 @@
         "input_per_1m": 1.5,
         "output_per_1m": 7.5
       },
-      "max_output_tokens": 2048
+      "max_output_tokens": 2048,
+      "timeout_s": 60
     },
     "baseline_low": {
       "id": "gemini-3.8-flash",
@@ -24,14 +25,16 @@
         "input_per_1m": 1.5,
         "output_per_1m": 7.5
       },
-      "max_output_tokens": 2048
+      "max_output_tokens": 2048,
+      "timeout_s": 60
     },
     "answer": {
       "id": "gemini-3.1-flash-lite",
       "thinking_level": "minimal",
       "input_per_1m": 0.25,
       "output_per_1m": 1.5,
-      "max_output_tokens": 600
+      "max_output_tokens": 600,
+      "timeout_s": 60
     },
     "router": {
       "id": "gemini-decision-1",
