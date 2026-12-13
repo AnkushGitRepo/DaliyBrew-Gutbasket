@@ -1,0 +1,54 @@
+{
+  "setup": "rules",
+  "question": "Mera order abhi tak nahi aaya, kab tak aa jayega?",
+  "answer": "Aapka order ship hone mein 1-2 business days lagte hain aur delivery mein 3-7 business days ka samay lag sakta hai. Order status check karne ke liye, kya aap mujhe apna order number bata sakte hain? Main aapko support team se connect kar dunga.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": null,
+  "retrieved": [
+    "kb-004",
+    "kb-013",
+    "kb-012"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 337,
+      "output_tokens": 60,
+      "thought_tokens": 0,
+      "latency_s": 0.917,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00017425,
+      "cost_usd_2027": 0.00017425
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 337,
+  "output_tokens": 60,
+  "cost_usd": 0.00017425,
+  "cost_usd_2027": 0.00017425,
+  "latency_s": 0.918,
+  "idx": 7,
+  "run": 2,
+  "hash": "838797108f"
+}

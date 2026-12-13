@@ -1,0 +1,41 @@
+{
+  "config_hash": "838797108f",
+  "judge_model": "gemini-3.8-flash",
+  "setups": {
+    "baseline": {
+      "good": 14,
+      "graded": 15,
+      "unparsed": 0
+    },
+    "baseline_low": {
+      "good": 14,
+      "graded": 15,
+      "unparsed": 0
+    },
+    "lite_full": {
+      "good": 13,
+      "graded": 15,
+      "unparsed": 0
+    },
+    "lite_full_opt": {
+      "good": 13,
+      "graded": 15,
+      "unparsed": 0
+    },
+    "lite_top3": {
+      "good": 14,
+      "graded": 15,
+      "unparsed": 0
+    },
+    "rules": {
+      "good": 12,
+      "graded": 15,
+      "unparsed": 0
+    },
+    "decision": {
+      "good": 13,
+      "graded": 15,
+      "unparsed": 0
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "setup": "rules",
+  "question": "How do I make cold brew at home?",
+  "answer": "To make cold brew at home, mix 1 part coarse-ground coffee with 8 parts cold water. Let it steep in the fridge for 12–16 hours, then strain and serve.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": null,
+  "retrieved": [
+    "kb-002",
+    "kb-007",
+    "kb-010"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 311,
+      "output_tokens": 42,
+      "thought_tokens": 0,
+      "latency_s": 0.895,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00014075,
+      "cost_usd_2027": 0.00014075
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 311,
+  "output_tokens": 42,
+  "cost_usd": 0.00014075,
+  "cost_usd_2027": 0.00014075,
+  "latency_s": 0.898,
+  "idx": 0,
+  "run": 1,
+  "hash": "838797108f"
+}

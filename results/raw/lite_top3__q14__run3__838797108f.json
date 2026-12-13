@@ -1,0 +1,47 @@
+{
+  "setup": "lite_top3",
+  "question": "My bottle arrived cracked and leaking. Send me a replacement immediately.",
+  "answer": "I am sorry to hear your bottle arrived damaged. Please send a photo and your order number to our support team within 48 hours so they can review it and share the next steps.",
+  "route": "llm",
+  "reason": "no_rules",
+  "flags": {},
+  "topic": null,
+  "retrieved": [
+    "kb-014",
+    "kb-005",
+    "kb-004"
+  ],
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 327,
+      "output_tokens": 38,
+      "thought_tokens": 0,
+      "latency_s": 0.876,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00013875,
+      "cost_usd_2027": 0.00013875
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 327,
+  "output_tokens": 38,
+  "cost_usd": 0.00013875,
+  "cost_usd_2027": 0.00013875,
+  "latency_s": 0.877,
+  "idx": 14,
+  "run": 3,
+  "hash": "838797108f"
+}

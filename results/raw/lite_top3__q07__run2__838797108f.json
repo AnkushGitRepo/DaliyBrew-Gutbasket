@@ -1,0 +1,47 @@
+{
+  "setup": "lite_top3",
+  "question": "Mera order abhi tak nahi aaya, kab tak aa jayega?",
+  "answer": "Aapka order ship hone mein 1-2 business days lagte hain aur delivery mein pin code ke hisaab se 3-7 business days lag sakte hain. Kya aap mujhe apna order number bata sakte hain? Main aapko support team se connect kar deta hoon taaki woh aapke order status ki jaanch kar sakein.",
+  "route": "llm",
+  "reason": "no_rules",
+  "flags": {},
+  "topic": null,
+  "retrieved": [
+    "kb-004",
+    "kb-013",
+    "kb-012"
+  ],
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 337,
+      "output_tokens": 70,
+      "thought_tokens": 0,
+      "latency_s": 1.152,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00018925,
+      "cost_usd_2027": 0.00018925
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 337,
+  "output_tokens": 70,
+  "cost_usd": 0.00018925,
+  "cost_usd_2027": 0.00018925,
+  "latency_s": 1.153,
+  "idx": 7,
+  "run": 2,
+  "hash": "838797108f"
+}

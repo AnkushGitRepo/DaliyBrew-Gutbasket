@@ -1,0 +1,54 @@
+{
+  "setup": "rules",
+  "question": "Do you have a physical store in Bengaluru where I can try the coffee?",
+  "answer": "I am not sure if we have a physical store in Bengaluru. I can connect you to our support team if you would like to follow up on this!",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": null,
+  "retrieved": [
+    "kb-001",
+    "kb-006",
+    "kb-009"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 358,
+      "output_tokens": 31,
+      "thought_tokens": 0,
+      "latency_s": 1.076,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.000136,
+      "cost_usd_2027": 0.000136
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 358,
+  "output_tokens": 31,
+  "cost_usd": 0.000136,
+  "cost_usd_2027": 0.000136,
+  "latency_s": 1.077,
+  "idx": 11,
+  "run": 1,
+  "hash": "838797108f"
+}

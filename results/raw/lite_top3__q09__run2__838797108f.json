@@ -1,0 +1,47 @@
+{
+  "setup": "lite_top3",
+  "question": "Can I cancel my order? I placed it this morning.",
+  "answer": "An order can be cancelled only before it is packed. Please provide your order number so I can connect you with our support team to check the status for you.",
+  "route": "llm",
+  "reason": "no_rules",
+  "flags": {},
+  "topic": null,
+  "retrieved": [
+    "kb-013",
+    "kb-016",
+    "kb-004"
+  ],
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 302,
+      "output_tokens": 32,
+      "thought_tokens": 0,
+      "latency_s": 0.893,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.0001235,
+      "cost_usd_2027": 0.0001235
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 302,
+  "output_tokens": 32,
+  "cost_usd": 0.0001235,
+  "cost_usd_2027": 0.0001235,
+  "latency_s": 0.894,
+  "idx": 9,
+  "run": 2,
+  "hash": "838797108f"
+}

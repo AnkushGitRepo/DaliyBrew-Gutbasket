@@ -1,0 +1,47 @@
+{
+  "setup": "lite_top3",
+  "question": "Mera order abhi tak nahi aaya, kab tak aa jayega?",
+  "answer": "Orders usually take 3–7 business days to deliver depending on your pin code. Could you please share your order number so I can connect you with our support team to check the status?",
+  "route": "llm",
+  "reason": "no_rules",
+  "flags": {},
+  "topic": null,
+  "retrieved": [
+    "kb-004",
+    "kb-013",
+    "kb-012"
+  ],
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 337,
+      "output_tokens": 38,
+      "thought_tokens": 0,
+      "latency_s": 0.88,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00014125,
+      "cost_usd_2027": 0.00014125
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 337,
+  "output_tokens": 38,
+  "cost_usd": 0.00014125,
+  "cost_usd_2027": 0.00014125,
+  "latency_s": 0.88,
+  "idx": 7,
+  "run": 3,
+  "hash": "838797108f"
+}

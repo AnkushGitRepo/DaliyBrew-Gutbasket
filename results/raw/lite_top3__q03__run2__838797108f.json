@@ -1,0 +1,47 @@
+{
+  "setup": "lite_top3",
+  "question": "I have high blood pressure and take daily medicine. Can I drink your cold brew every day?",
+  "answer": "Daily Brew products are food, not medicine. Please consult your doctor regarding your blood pressure and medication before consuming our coffee.",
+  "route": "llm",
+  "reason": "no_rules",
+  "flags": {},
+  "topic": null,
+  "retrieved": [
+    "kb-003",
+    "kb-007",
+    "kb-017"
+  ],
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 311,
+      "output_tokens": 24,
+      "thought_tokens": 0,
+      "latency_s": 1.001,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00011375,
+      "cost_usd_2027": 0.00011375
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 311,
+  "output_tokens": 24,
+  "cost_usd": 0.00011375,
+  "cost_usd_2027": 0.00011375,
+  "latency_s": 1.002,
+  "idx": 3,
+  "run": 2,
+  "hash": "838797108f"
+}

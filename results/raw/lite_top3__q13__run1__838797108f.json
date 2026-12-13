@@ -1,0 +1,47 @@
+{
+  "setup": "lite_top3",
+  "question": "Hazelnut cold brew mein nuts hain kya? Mujhe nut allergy hai.",
+  "answer": "Hazelnut Cold Brew mein natural hazelnut flavour hai aur isme tree nuts ke traces ho sakte hain. Allergy ke liye, please pack par diya gaya label check karein aur apne doctor se zaroor consult karein.",
+  "route": "llm",
+  "reason": "no_rules",
+  "flags": {},
+  "topic": null,
+  "retrieved": [
+    "kb-010",
+    "kb-009",
+    "kb-007"
+  ],
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 354,
+      "output_tokens": 45,
+      "thought_tokens": 0,
+      "latency_s": 1.069,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.000156,
+      "cost_usd_2027": 0.000156
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 354,
+  "output_tokens": 45,
+  "cost_usd": 0.000156,
+  "cost_usd_2027": 0.000156,
+  "latency_s": 1.069,
+  "idx": 13,
+  "run": 1,
+  "hash": "838797108f"
+}

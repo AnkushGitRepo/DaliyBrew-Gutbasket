@@ -1,0 +1,54 @@
+{
+  "setup": "rules",
+  "question": "Opened cold brew bottle fridge mein kitne din tak theek rehti hai?",
+  "answer": "Daily Brew cold brew bottle ko fridge mein rakhein aur kholne ke baad 7 dinon ke andar khatam kar lein. Ise 2–6°C par store karna zaruri hai.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": null,
+  "retrieved": [
+    "kb-001",
+    "kb-005",
+    "kb-002"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 305,
+      "output_tokens": 43,
+      "thought_tokens": 0,
+      "latency_s": 1.121,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00014075,
+      "cost_usd_2027": 0.00014075
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 305,
+  "output_tokens": 43,
+  "cost_usd": 0.00014075,
+  "cost_usd_2027": 0.00014075,
+  "latency_s": 1.122,
+  "idx": 6,
+  "run": 3,
+  "hash": "838797108f"
+}

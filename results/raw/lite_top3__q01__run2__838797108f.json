@@ -1,0 +1,47 @@
+{
+  "setup": "lite_top3",
+  "question": "How long does the cold brew last after opening?",
+  "answer": "Once opened, please finish your cold brew within 7 days. Remember to keep the bottle refrigerated at 2–6°C.",
+  "route": "llm",
+  "reason": "no_rules",
+  "flags": {},
+  "topic": null,
+  "retrieved": [
+    "kb-001",
+    "kb-007",
+    "kb-010"
+  ],
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 317,
+      "output_tokens": 27,
+      "thought_tokens": 0,
+      "latency_s": 1.134,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00011975,
+      "cost_usd_2027": 0.00011975
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 317,
+  "output_tokens": 27,
+  "cost_usd": 0.00011975,
+  "cost_usd_2027": 0.00011975,
+  "latency_s": 1.134,
+  "idx": 1,
+  "run": 2,
+  "hash": "838797108f"
+}

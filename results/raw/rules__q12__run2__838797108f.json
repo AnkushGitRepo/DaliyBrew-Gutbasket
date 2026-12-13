@@ -1,0 +1,53 @@
+{
+  "setup": "rules",
+  "question": "What grind size should I use for a French press?",
+  "answer": "For a French press, you should use a coarse grind for your Daily Brew beans. Enjoy your coffee!",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": null,
+  "retrieved": [
+    "kb-008",
+    "kb-001"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": false,
+  "decision_ok": null,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 262,
+      "output_tokens": 21,
+      "thought_tokens": 0,
+      "latency_s": 0.989,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 9.7e-05,
+      "cost_usd_2027": 9.7e-05
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 262,
+  "output_tokens": 21,
+  "cost_usd": 9.7e-05,
+  "cost_usd_2027": 9.7e-05,
+  "latency_s": 0.99,
+  "idx": 12,
+  "run": 2,
+  "hash": "838797108f"
+}

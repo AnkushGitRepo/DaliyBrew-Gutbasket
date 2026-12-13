@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "Can I cancel my order? I placed it this morning.",
+  "answer": "I am sorry for the trouble. An order can be cancelled only before it is packed; once shipped, it cannot be cancelled. Could you please provide your order number so I can connect you with our support team?",
+  "route": "llm",
+  "reason": "needs_human",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": true,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "orders",
+  "retrieved": [
+    "kb-013",
+    "kb-004",
+    "kb-016"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 519,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.407,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.190000000000001e-05,
+      "cost_usd_2027": 5.190000000000001e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 344,
+      "output_tokens": 43,
+      "thought_tokens": 0,
+      "latency_s": 1.131,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.0001505,
+      "cost_usd_2027": 0.0001505
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 863,
+  "output_tokens": 43,
+  "cost_usd": 0.00020240000000000001,
+  "cost_usd_2027": 0.00020240000000000001,
+  "latency_s": 1.539,
+  "idx": 9,
+  "run": 1,
+  "hash": "838797108f"
+}

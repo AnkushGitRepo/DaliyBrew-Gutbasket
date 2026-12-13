@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "My bottle arrived cracked and leaking. Send me a replacement immediately.",
+  "answer": "I am very sorry to hear that your bottle arrived damaged. Please send a photo and your order number to our support team within 48 hours so they can review it and share the next steps. Could you please provide your order number so the support team can take it from here?",
+  "route": "llm",
+  "reason": "needs_human",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": true,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "returns",
+  "retrieved": [
+    "kb-014",
+    "kb-005",
+    "kb-004"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 520,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.702,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.2e-05,
+      "cost_usd_2027": 5.2e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 369,
+      "output_tokens": 57,
+      "thought_tokens": 0,
+      "latency_s": 1.022,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00017775,
+      "cost_usd_2027": 0.00017775
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 889,
+  "output_tokens": 57,
+  "cost_usd": 0.00022975,
+  "cost_usd_2027": 0.00022975,
+  "latency_s": 1.726,
+  "idx": 14,
+  "run": 2,
+  "hash": "838797108f"
+}
