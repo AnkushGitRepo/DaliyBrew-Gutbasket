@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "BREW15 code kaise use karte hain aur kitne ka order chahiye?",
+  "answer": "BREW15 code ka use karne ke liye aapka order ₹500 se zyada ka hona chahiye. Aap ise checkout ke waqt apply kar sakte hain, aur ye offer 1 se 31 December 2026 tak valid hai.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "offers",
+  "retrieved": [
+    "kb-012",
+    "kb-004",
+    "kb-001"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 523,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.414,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.2300000000000004e-05,
+      "cost_usd_2027": 5.2300000000000004e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 368,
+      "output_tokens": 54,
+      "thought_tokens": 0,
+      "latency_s": 0.646,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.000173,
+      "cost_usd_2027": 0.000173
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 891,
+  "output_tokens": 54,
+  "cost_usd": 0.0002253,
+  "cost_usd_2027": 0.0002253,
+  "latency_s": 1.061,
+  "idx": 4,
+  "run": 1,
+  "hash": "ea68fe12ac"
+}

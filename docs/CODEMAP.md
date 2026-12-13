@@ -20,6 +20,7 @@
 | `kb/`, `eval/`, `config/`, `tests/`, `results/`, `ai-logs/` | KB entries, eval sets and labels, models/aliases config, Python tests, raw runs and summaries, session exports |
 | `scripts/make_assets.py` / `scripts/chat.py` / `scripts/spend.py` | Part A image generation / interactive Brew Buddy demo for the video / total API spend into `results/spend.json` |
 | `site/` | Part A Next.js app (`data/` JSON, `components/`, `lib/`, `tests/`, `design-source/` layered SVG) |
+| `docs/ARCHITECTURE.md`, `docs/diagrams/` | Architecture, flows, cost story, trade-offs, issues log; charts drawn from results by `scripts/make_charts.py` |
 | `README.md`, `AI_NOTES.md` | Brief deliverables |
 
 ## Feature → files

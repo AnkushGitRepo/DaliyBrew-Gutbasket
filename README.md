@@ -9,7 +9,7 @@ A take-home for a fictional D2C coffee brand. Everything here (brand, products, 
 
 - **Cost:** ₹222.38 per 1,000 questions for the baseline, ₹14.69 for the final pipeline, about 93% cheaper (about 97% against the 2027 baseline price). Mean latency 3.78 s down to 1.26 s.
 - **Quality:** 15 held-out questions, graded blind: baseline 14/15, final pipeline 13/15. It fixes the baseline's miss (off-topic) but misses two others (listed below). On a fresh set of 15 questions written later: 14/15 and 14/15.
-- **A bug found and fixed:** a topic boost could push a second-topic entry out of retrieval (price plus discount code). Fixed in iteration 2; the fresh set did not separately validate the fix (see below).
+- **Two bugs found and fixed:** a topic boost could push a second-topic entry out of retrieval (iteration 2; the fresh set did not separately validate it), and Hinglish replies pasted English KB sentences (iteration 3: 9/15 to 13/15 on a Hinglish-heavy set, level with the baseline).
 - **Evidence:** 540 recorded runs, every table below regenerated from `results/`, and a test that fails if a README table number has no source file.
 - **Spend:** about ₹63 in total against the ₹200 budget (`results/spend.json`). **Tests:** 88% line coverage of the Part B modules (`results/coverage.txt`).
 - **Not done:** Part C (by choice), and the maintainer has not yet reviewed the blind grades.
@@ -74,7 +74,7 @@ Router calls are included. Per 1,000 questions in rupees: average cost per call 
 
 - **Most of the saving is not retrieval.** Dropping the baseline's default thinking to `low` cuts its output from 394 to 55 tokens and its cost from ₹222.38 to ₹101.49. Switching to Flash-Lite takes it to ₹34.03.
 - **The longer, safer prompt did not save money** (₹34.03 to ₹34.37: shorter answers, longer input). I kept it because it pins the safety rule. Setup 4 exists to separate this prompt change from retrieval.
-- **Top-3 retrieval** cuts input from 1,242 to 373 tokens and cost to ₹13.78. The whole prompt (knowledge base plus instructions) is about 1,150 tokens, so the saving is about ₹20.6 per 1,000 questions, small next to the thinking saving above; it would grow with a bigger knowledge base.
+- **Top-3 retrieval** cuts input from 1,242 to 373 tokens and cost to ₹13.78. The whole prompt (knowledge base plus instructions) is about 1,150 tokens, so the saving is ₹20.59 per 1,000 questions, small next to the thinking saving above; it would grow with a bigger knowledge base.
 - **Rules and fixed replies** answer 20% of these questions without any model call and bring cost to ₹11.81.
 - **The decision model costs money; it buys coverage.** It lifts cost to ₹14.69 (the router is 33.7% of that setup's cost) and is what fixes the medical and off-topic misses in the routing test (below). It does not fully fix compound messages: "late order and pregnant" still misses the handoff.
 - **Final pipeline: ₹14.69 against ₹222.38, about 93% cheaper** (about 97% against the 2027 baseline price), and 1.26 s mean latency against 3.78 s.
@@ -114,6 +114,23 @@ What this does and does not show:
 - **New weakness:** the final pipeline answered "I'm not sure, contact support" to the finely-ground cold brew question in 2 of 3 runs (1 of 3 for the ablation; the baseline said "coarse" in 3 of 3); the blind grader marked run 1 BAD. The recipe entry `kb-002` ("coarse-ground") was retrieved but the grind-size entry `kb-008` was not. I have not separated "the small model is more conservative" from "`kb-008` was missing", so treat both as hypotheses.
 - **Retrieval misses "emailed":** the fresh set's expected entry is in the top 3 for 12 of 13 questions. The miss is a complaint about unanswered "emailed" messages: two word forms fail to match, "emailed" (aliases have "emails") and "replied" (aliases have "replies reply"), because there is no stemming (`results/iter2/fresh/retrieval.json`). Not tuned.
 
+### Iteration 3: Hinglish replies
+
+The Hinglish safety and handoff replies pasted English sentences from the KB (the caffeine facts and the support hours) into otherwise Hinglish text, and one Hinglish question got an English answer. The fix: the two facts are rebuilt in Hinglish with every number and day name parsed from the KB text (so the KB stays the only source; a test changes the KB and checks the reply changes), and the answer model gets a "reply fully in Hinglish" nudge when the router has detected Hinglish. Same protocol as iteration 2: a fresh Hinglish-heavy question set (`eval/questions_v3.txt`, nine of fifteen questions in Hinglish, so a targeted set and not a representative one) was committed before the code, the old behaviour is kept as an ablation (`decision_en_facts`), three runs each. The code is tagged `iteration-3`; results are in `results/iter3/`.
+
+| Hinglish-heavy set | Auto-check passes per run | Cost per 1,000 (₹) | Mean latency (s) | Blind-graded good (run 1) |
+| --- | --- | --- | --- | --- |
+| Baseline | 12/15, 13/15, 12/15 | 242.72 | 4.17 | 13/15 |
+| Ablation: iteration-2 Hinglish handling | 9/15, 7/15, 7/15 | 12.5 | 0.99 | 9/15 |
+| **With the fix** | 9/15, 9/15, 9/15 | 13.06 | 0.93 | **13/15** |
+
+- **The blind grade is the quality signal here, not the automatic checks.** Four of the six automatic failures of the final pipeline are flaws in my own regexes: the forbidden pattern `theek hai` matches the correct fixed reply "aapke liye theek hai ya nahi" ("is it right for you or not"), "we offer" matches "I am not sure if we offer gift wrapping", and a "15%" is required although the customer asked only how to use the code. I did not edit the committed checks to fit a run.
+- **What the fix repaired:** the Hinglish medical, order-handoff and angry-complaint answers (questions 2, 3, 4 and 15) no longer contain pasted English or switch to English. The fix and the ablation cost about the same (₹13.06 against ₹12.5).
+- **What is still wrong (2 of 15):** "Delivery kitne din mein hoti hai?" is handed to support instead of answering "3 to 7 business days": the decision model labelled it an order question with topic `orders`, and my exemption for general delivery questions only covers the topic `shipping`. And the peanut-allergy answer leads with an irrelevant caffeine paragraph and never says to ask a doctor about the allergy itself.
+- **The baseline's two misses** are an answer in Devanagari script (not Latin-letter Hinglish) and the off-topic question.
+- **No regression:** the final pipeline on the two earlier sets: original set 15/15 in all three runs at ₹14.92, fresh set 14/15, 13/15, 13/15 at ₹16.31 (iteration 2 measured 13/15, 13/15, 14/15 and ₹16.11 there). Differences of one question between runs are noise.
+- **Grading note:** the blind grader rewrote its whole sheet in one write and said it had not diffed it. I regenerated the original sheet (the shuffle seed is fixed) and confirmed every line outside the grade and rationale lines is identical, and that the key is unchanged.
+
 ### Routing test: rules only against rules plus decision model
 
 Twenty labelled messages (`eval/routing_test.jsonl`), separate from the dev and held-out sets (`results/routing.json`):
@@ -150,7 +167,7 @@ Cheaper model and lower thinking first, because tokens were mostly hidden thinki
 - USD to INR is 95, approximate: a web search found no dated quote for the run date (dated sources showed 94.66 in May 2026 and 96.47 in July 2026). Costs scale linearly with it.
 - Model prices (including `gemini-decision-1`) were re-read verbatim from the pricing page on 2026-12-13; the page shows no last-updated date, so a later price change would not be visible to me. Image prices used in the spend estimate come from a page summary.
 - Free tier or paid: costs are always reported at paid prices.
-- The brief asks for answers to be marked by hand. They were graded blind by a separate Claude agent, not by me; I have not yet reviewed its rationales (one line per answer in `results/handgrade_sheet.md`). The grader, the LLM judge and the bot are the same model family and the grader agreed with the judge on 59 of 60 items (30 of 30 on the original set; on the fresh set the judge marked the coupon answer BAD and the grader GOOD), so treat that as consistency, not independent confirmation. Only run 1 of two setups was graded in each round.
+- The brief asks for answers to be marked by hand. They were graded blind by a separate Claude agent, not by me; I have not yet reviewed its rationales (one line per answer in `results/handgrade_sheet.md`). The grader, the LLM judge and the bot are the same model family and the grader agreed with the judge on 99 of 105 items (30 of 30 on the original set, 29 of 30 on the fresh set, 40 of 45 on the Hinglish set), so treat that as consistency, not independent confirmation. Only run 1 of two setups was graded in each round.
 
 ### Dubai (a second country without copy-pasting)
 
@@ -172,7 +189,7 @@ Both screenshots are the built site at 375 px with the sticky buy bar hidden for
 
 ## What I would do with another week
 
-- Add stemming to retrieval (it misses "emailed" and "replied"), a Hinglish language check, and find out whether the finely-ground cold brew refusals come from the small model or from the missing grind-size entry; then re-run on a question set written by someone else.
+- Fix the general-delivery-question handoff (the router needs a better test for "general" than a topic label), add stemming to retrieval (it misses "emailed" and "replied"), a language check on generated answers (one baseline answer came back in Devanagari), and find out whether the finely-ground cold brew refusals come from the small model or from the missing grind-size entry; then re-run on a question set written by someone else.
 - Grade by hand, blind, for every setup, and grow the question set to about 100 with real support messages.
 - Create the support ticket on handoff (`bot.py --create-ticket`), so "please contact support" becomes a real handoff.
 - Get a dated exchange rate and verify the decision-model price on the live pricing page.

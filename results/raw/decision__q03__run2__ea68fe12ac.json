@@ -1,0 +1,50 @@
+{
+  "setup": "decision",
+  "question": "Mera order abhi tak nahi pahuncha, kya aap check kar sakte hain?",
+  "answer": "Main order khud check nahi kar paata. Kripya apna order number hamari support team ko batayein taaki woh dekh sakein. Hamari support team Monday se Saturday tak, subah 10 baje se shaam 7 baje (IST) tak WhatsApp aur email par milti hai. Uske baad message chhod dein, team agle working din jawab degi.",
+  "route": "fixed",
+  "reason": "order_status",
+  "flags": {
+    "medical": false,
+    "order_status": true,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "orders",
+  "retrieved": null,
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": null,
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 525,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.393,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.25e-05,
+      "cost_usd_2027": 5.25e-05
+    }
+  ],
+  "llm_calls": 0,
+  "input_tokens": 525,
+  "output_tokens": 0,
+  "cost_usd": 5.25e-05,
+  "cost_usd_2027": 5.25e-05,
+  "latency_s": 0.393,
+  "idx": 3,
+  "run": 2,
+  "hash": "ea68fe12ac"
+}

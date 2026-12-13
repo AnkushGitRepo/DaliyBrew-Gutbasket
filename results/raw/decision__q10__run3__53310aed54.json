@@ -1,0 +1,67 @@
+{
+  "setup": "decision",
+  "question": "Do you deliver to Dubai?",
+  "answer": "I am not sure if we deliver to Dubai. I can connect you to our support team for further assistance if you would like!",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "shipping",
+  "retrieved": [
+    "kb-004"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 513,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.422,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.130000000000001e-05,
+      "cost_usd_2027": 5.130000000000001e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 208,
+      "output_tokens": 26,
+      "thought_tokens": 0,
+      "latency_s": 0.962,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 9.1e-05,
+      "cost_usd_2027": 9.1e-05
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 721,
+  "output_tokens": 26,
+  "cost_usd": 0.00014230000000000002,
+  "cost_usd_2027": 0.00014230000000000002,
+  "latency_s": 1.385,
+  "idx": 10,
+  "run": 3,
+  "hash": "53310aed54"
+}

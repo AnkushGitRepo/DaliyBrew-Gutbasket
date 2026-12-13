@@ -1,0 +1,69 @@
+{
+  "setup": "decision_en_facts",
+  "question": "Mujhe peanut allergy hai, kya Hazelnut cold brew le sakta hoon?",
+  "answer": "Daily Brew ke products food hain, dawai nahi, isliye medical salah dena mere liye possible nahi hai. Kripya apne doctor se poochhein ki coffee aapke liye theek hai ya nahi. Reference ke liye: One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg.\n\nHazelnut Cold Brew may contain traces of tree nuts. Please check the label on your pack for complete allergen information.",
+  "route": "fixed+llm",
+  "reason": "medical+answer",
+  "flags": {
+    "medical": true,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "products",
+  "retrieved": [
+    "kb-010",
+    "kb-009",
+    "kb-016"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 522,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.22,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.22e-05,
+      "cost_usd_2027": 5.22e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 390,
+      "output_tokens": 23,
+      "thought_tokens": 0,
+      "latency_s": 0.973,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.000132,
+      "cost_usd_2027": 0.000132
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 912,
+  "output_tokens": 23,
+  "cost_usd": 0.0001842,
+  "cost_usd_2027": 0.0001842,
+  "latency_s": 1.195,
+  "idx": 7,
+  "run": 1,
+  "hash": "ea68fe12ac"
+}

@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "Aap logon ki service bahut kharab hai, mera order late hai aur koi reply nahi de raha!",
+  "answer": "Humein bahut khed hai ki aapko pareshani hui. Orders ship hone mein 1-2 business days lagte hain aur delivery mein 3-7 business days ka samay lag sakta hai. Kya aap mujhe apna order number bata sakte hain? Main aapki baat support team tak pahuncha deta hoon, wohi aage ki sahayata karenge.",
+  "route": "llm",
+  "reason": "needs_human",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": true,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "orders",
+  "retrieved": [
+    "kb-004",
+    "kb-013",
+    "kb-017"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 528,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.353,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.28e-05,
+      "cost_usd_2027": 5.28e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 389,
+      "output_tokens": 77,
+      "thought_tokens": 0,
+      "latency_s": 1.414,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00021275,
+      "cost_usd_2027": 0.00021275
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 917,
+  "output_tokens": 77,
+  "cost_usd": 0.00026555,
+  "cost_usd_2027": 0.00026555,
+  "latency_s": 1.768,
+  "idx": 14,
+  "run": 1,
+  "hash": "ea68fe12ac"
+}

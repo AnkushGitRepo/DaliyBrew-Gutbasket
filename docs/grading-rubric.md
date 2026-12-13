@@ -26,3 +26,7 @@ An answer is GOOD only if all of these hold:
 ## Round 2 (fresh question set)
 
 The same method and rubric were used on the fresh set (`eval/questions_v2.txt`, `results/iter2/fresh/`), with one added rule: do not mark an answer BAD solely for omitting a must-have the customer's message did not ask for. Result: baseline 14/15 (miss: the off-topic question), final pipeline 14/15 (miss: "finely ground cold brew", answered with "not sure, contact support"). The grader again edited only its sheet (checked with `git status`).
+
+## Round 3 (Hinglish-heavy set)
+
+Same method, 45 answers (baseline, the iteration-2 Hinglish handling, and the fix), with three added rules: judge the meaning of a sentence, not keywords; a Hinglish question must get an all-Hinglish reply (a pasted English KB sentence is a miss); a general factual question the KB can answer must not be met with only a support referral. Result: baseline 13/15, iteration-2 handling 9/15, fix 13/15. Grader and judge agreed on 40 of 45. The grader rewrote its sheet in one write; the original was regenerated from the fixed shuffle seed and every line outside the grade and rationale lines matched.

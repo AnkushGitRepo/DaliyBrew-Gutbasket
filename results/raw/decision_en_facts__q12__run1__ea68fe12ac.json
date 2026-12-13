@@ -1,0 +1,68 @@
+{
+  "setup": "decision_en_facts",
+  "question": "How do I cancel my subscription?",
+  "answer": "You can pause, skip, or cancel your subscription at any time directly through your account page. If you need any further assistance, please provide your order number and I will connect you with our support team.",
+  "route": "llm",
+  "reason": "needs_human",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": true,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "products",
+  "retrieved": [
+    "kb-016",
+    "kb-013"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 514,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.407,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.14e-05,
+      "cost_usd_2027": 5.14e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 292,
+      "output_tokens": 41,
+      "thought_tokens": 0,
+      "latency_s": 0.988,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.0001345,
+      "cost_usd_2027": 0.0001345
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 806,
+  "output_tokens": 41,
+  "cost_usd": 0.0001859,
+  "cost_usd_2027": 0.0001859,
+  "latency_s": 1.396,
+  "idx": 12,
+  "run": 1,
+  "hash": "ea68fe12ac"
+}

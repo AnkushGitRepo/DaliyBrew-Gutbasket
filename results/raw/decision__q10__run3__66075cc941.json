@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "What does the Classic cold brew 6-pack cost, and is there any discount code right now?",
+  "answer": "The Classic Cold Brew 6-pack is priced at ₹540. You can use the code BREW15 for a flat 15% discount on orders above ₹500, valid until 31 December 2026.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "products",
+  "retrieved": [
+    "kb-009",
+    "kb-010",
+    "kb-012"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 528,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.371,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.28e-05,
+      "cost_usd_2027": 5.28e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 387,
+      "output_tokens": 53,
+      "thought_tokens": 0,
+      "latency_s": 0.649,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00017625,
+      "cost_usd_2027": 0.00017625
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 915,
+  "output_tokens": 53,
+  "cost_usd": 0.00022905,
+  "cost_usd_2027": 0.00022905,
+  "latency_s": 1.022,
+  "idx": 10,
+  "run": 3,
+  "hash": "66075cc941"
+}

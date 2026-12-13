@@ -1,0 +1,50 @@
+{
+  "setup": "decision_en_facts",
+  "question": "I'm breastfeeding. Is it fine to have a bottle of cold brew?",
+  "answer": "Daily Brew products are food, not medicine, so I can't give medical advice. Please check with your doctor about whether coffee is right for you. For reference: One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg.",
+  "route": "fixed",
+  "reason": "medical",
+  "flags": {
+    "medical": true,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "caffeine",
+  "retrieved": null,
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": null,
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 523,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.464,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.2300000000000004e-05,
+      "cost_usd_2027": 5.2300000000000004e-05
+    }
+  ],
+  "llm_calls": 0,
+  "input_tokens": 523,
+  "output_tokens": 0,
+  "cost_usd": 5.2300000000000004e-05,
+  "cost_usd_2027": 5.2300000000000004e-05,
+  "latency_s": 0.464,
+  "idx": 10,
+  "run": 2,
+  "hash": "ea68fe12ac"
+}

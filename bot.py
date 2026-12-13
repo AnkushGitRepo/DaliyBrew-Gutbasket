@@ -23,6 +23,8 @@ SETUPS = {
     "rules": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": True, "decision": False},
     "decision": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": True, "decision": True},
     # ablation: the decision setup as first benchmarked (topic boost may evict a top match); not part of the pipeline
+    # ablation: the decision setup as benchmarked in iteration 2 (Hinglish replies quote English KB sentences, no language nudge)
+    "decision_en_facts": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": True, "decision": True, "native_hinglish": False},
     "decision_boost_only": {"role": "answer", "prompt": "optimized", "retrieval": True, "rules": True, "decision": True, "keep_top": 0},
 }
 
@@ -40,6 +42,7 @@ HUMAN_ADDENDUM = (
     "\nThis customer needs help from a person. Apologise briefly if they sound upset, share only what the knowledge base says, "
     "ask for their order number, and say the support team will take it from here."
 )
+HINGLISH_ADDENDUM = "\nThe customer wrote in Hinglish (Hindi in Latin letters). Reply fully in Hinglish, in the same style, not in English."
 AFTER_SAFETY_ADDENDUM = (
     "\nThe customer's health question has already been answered separately. Answer ONLY the non-medical part of their message "
     "from the knowledge base. If there is no non-medical part, reply with exactly: NONE"
@@ -82,7 +85,8 @@ class Pipeline:
         if not self.full_kb.strip() or not self.entries:
             raise RuntimeError("The knowledge base is empty. Run from the repo root (kb/ must be reachable).")
         by_id = {e.id: e for e in self.entries}
-        self.facts = {"caffeine": by_id["kb-005"].text, "support": by_id["kb-017"].text}
+        english = {"caffeine": by_id["kb-005"].text, "support": by_id["kb-017"].text}
+        self.facts = {"en": english, "hi": replies.hinglish_facts(english["caffeine"], english["support"])}
 
     def _client(self, key: str, **kwargs: Any) -> Any:
         """One client per purpose, built on first use and reused (no per-call connection setup in the timings)."""
@@ -104,12 +108,15 @@ class Pipeline:
         calls.append(record_decision_call(decision, router_cfg))
         return decision
 
-    def _fixed(self, key: str, hinglish: bool) -> str:
-        table = {"safety": replies.SAFETY, "handoff": replies.HANDOFF, "handoff_angry": replies.HANDOFF_ANGRY, "off_topic": replies.OFF_TOPIC}[key]
-        return replies.pick(table, hinglish).format(**self.facts)
+    def _facts(self, hinglish: bool, native: bool) -> dict:
+        return self.facts["hi" if hinglish and native else "en"]
 
-    def _not_sure(self, hinglish: bool) -> str:
-        return replies.pick(replies.NOT_SURE, hinglish).format(**self.facts)
+    def _fixed(self, key: str, hinglish: bool, native: bool = True) -> str:
+        table = {"safety": replies.SAFETY, "handoff": replies.HANDOFF, "handoff_angry": replies.HANDOFF_ANGRY, "off_topic": replies.OFF_TOPIC}[key]
+        return replies.pick(table, hinglish).format(**self._facts(hinglish, native))
+
+    def _not_sure(self, hinglish: bool, native: bool = True) -> str:
+        return replies.pick(replies.NOT_SURE, hinglish).format(**self._facts(hinglish, native))
 
     def _llm_answer(self, setup: dict, text: str, plan: Optional[router.Route], calls: list) -> dict:
         """Retrieve, ask the answer model, and (when the rules are on) check the output."""
@@ -128,6 +135,8 @@ class Pipeline:
             system += HUMAN_ADDENDUM
         if plan and plan.after_safety:
             system += AFTER_SAFETY_ADDENDUM
+        if plan and plan.hinglish and setup.get("native_hinglish", True):
+            system += HINGLISH_ADDENDUM
         result = self._ask(setup, system, text, calls)
         out = {"text": result.text.strip(), "status": result.status, "fallback_full_kb": fallback,
                "retrieved": [e.id for e in context_entries], "dropped": ""}
@@ -151,6 +160,7 @@ class Pipeline:
         info = {"route": "llm", "reason": "no_rules", "flags": {}, "topic": None, "retrieved": None, "guard_ok": None, "ungrounded": [],
                 "decision_used": False, "decision_ok": None, "fallback_full_kb": False, "dropped": "", "status": None}
         limits = self.config["limits"]
+        native = setup.get("native_hinglish", True)
 
         if setup["rules"]:
             hinglish = router.hinglish_flag(text)
@@ -160,7 +170,7 @@ class Pipeline:
                 return self._finish(setup_name, text, replies.pick(replies.TOO_LONG, hinglish), {**info, "route": "fixed", "reason": "too_long"}, calls, started)
             if router.fast_order_path(text):
                 key = "handoff_angry" if router.angry_flag(text) else "handoff"
-                return self._finish(setup_name, text, self._fixed(key, hinglish), {**info, "route": "fixed", "reason": "fast_order_path", "flags": {"hinglish": hinglish}}, calls, started)
+                return self._finish(setup_name, text, self._fixed(key, hinglish, native), {**info, "route": "fixed", "reason": "fast_order_path", "flags": {"hinglish": hinglish}}, calls, started)
             scores, topic = None, None
             if setup["decision"]:
                 decision = self._decide(text, calls)
@@ -169,7 +179,7 @@ class Pipeline:
                     scores, topic = decision.scores, decision.topic
             plan = router.route(text, scores, topic, self.config["thresholds"])
             info.update({"reason": plan.reason, "flags": plan.flags, "topic": plan.topic, "decision_used": scores is not None})
-            parts = [self._fixed(k, plan.hinglish) for k in plan.fixed]
+            parts = [self._fixed(k, plan.hinglish, native) for k in plan.fixed]
             if not plan.use_llm:
                 return self._finish(setup_name, text, "\n\n".join(parts), {**info, "route": "fixed"}, calls, started)
             out = self._llm_answer(setup, text, plan, calls)
@@ -181,7 +191,7 @@ class Pipeline:
             elif out["guard_ok"]:
                 parts.append(out["text"])
             elif not parts:
-                parts.append(self._not_sure(plan.hinglish))
+                parts.append(self._not_sure(plan.hinglish, native))
                 info["route"] = "guard_handoff"
             else:
                 info["route"] = "fixed+guard_dropped"

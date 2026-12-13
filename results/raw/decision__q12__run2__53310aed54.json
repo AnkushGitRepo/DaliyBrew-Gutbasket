@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "How long does an unopened bottle last, and how long once I open it?",
+  "answer": "Unopened Daily Brew cold brew bottles stay good for 60 days from the bottling date when refrigerated at 2–6°C. Once opened, please finish the bottle within 7 days.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "storage",
+  "retrieved": [
+    "kb-001",
+    "kb-018",
+    "kb-005"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 523,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.362,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.2300000000000004e-05,
+      "cost_usd_2027": 5.2300000000000004e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 308,
+      "output_tokens": 40,
+      "thought_tokens": 0,
+      "latency_s": 0.813,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.000137,
+      "cost_usd_2027": 0.000137
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 831,
+  "output_tokens": 40,
+  "cost_usd": 0.0001893,
+  "cost_usd_2027": 0.0001893,
+  "latency_s": 1.177,
+  "idx": 12,
+  "run": 2,
+  "hash": "53310aed54"
+}

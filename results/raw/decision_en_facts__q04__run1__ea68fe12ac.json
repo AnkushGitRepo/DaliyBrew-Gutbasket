@@ -1,0 +1,69 @@
+{
+  "setup": "decision_en_facts",
+  "question": "BREW15 code kaise use karte hain aur kitne ka order chahiye?",
+  "answer": "Aap BREW15 code ka use kar sakte hain ₹500 se zyada ke order par flat 15% off paane ke liye. Yeh offer 1 December 2026 se 31 December 2026 tak valid hai aur ise dusre codes ke saath combine nahi kiya ja sakta.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "offers",
+  "retrieved": [
+    "kb-012",
+    "kb-004",
+    "kb-001"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 523,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.49,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.2300000000000004e-05,
+      "cost_usd_2027": 5.2300000000000004e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 341,
+      "output_tokens": 69,
+      "thought_tokens": 0,
+      "latency_s": 0.963,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00018875,
+      "cost_usd_2027": 0.00018875
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 864,
+  "output_tokens": 69,
+  "cost_usd": 0.00024105,
+  "cost_usd_2027": 0.00024105,
+  "latency_s": 1.454,
+  "idx": 4,
+  "run": 1,
+  "hash": "ea68fe12ac"
+}

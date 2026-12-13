@@ -3,9 +3,11 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-README = (ROOT / "README.md").read_text(encoding="utf-8")
+import json
+
+DOCS = ["README.md", "docs/ARCHITECTURE.md"]
 # Numbers that are inputs or definitions, not measurements.
-ALLOWED = {"0.85", "0.2", "0.5", "0.60", "0.25", "0.10", "0.75", "3.75", "0.00", "1.50", "7.50", "0.80", "0.20", "0.40"}
+ALLOWED = {"3.11", "0.85", "0.2", "0.5", "0.60", "0.25", "0.10", "0.75", "3.75", "0.00", "1.50", "7.50", "0.80", "0.20", "0.40"}
 
 
 def corpus() -> str:
@@ -17,18 +19,29 @@ def corpus() -> str:
     return "\n".join(parts)
 
 
-def table_decimals() -> set:
+def derived() -> set:
+    """Numbers that are arithmetic on stored results: step changes between consecutive setups, and the router's rupees per 1,000 messages."""
+    summary = json.loads((ROOT / "results" / "summary.json").read_text(encoding="utf-8"))["setups"]
+    costs = [v["inr_per_1000"] for v in summary.values()]
+    out = {f"{abs(b - a):.2f}" for a, b in zip(costs, costs[1:])}
+    d = summary["decision"]
+    out.add(f"{d['router_cost_share_pct'] / 100 * d['inr_per_1000']:.2f}") if "router_cost_share_pct" in d else None
+    return out
+
+
+def table_decimals(doc: str = "README.md") -> set:
     found = set()
-    for line in README.splitlines():
+    for line in (ROOT / doc).read_text(encoding="utf-8").splitlines():
         if line.startswith("|"):
             found |= set(re.findall(r"(?<![\w.])\d+\.\d+(?![\w.])", line))
     return found
 
 
-def test_every_decimal_in_a_readme_table_is_traceable_to_results():
+def test_every_decimal_in_a_doc_table_is_traceable_to_results():
     text = corpus()
-    missing = sorted(n for n in table_decimals() - ALLOWED if n not in text)
-    assert missing == [], f"README table numbers with no source in results/ or config/: {missing}"
+    for doc in DOCS:
+        missing = sorted(n for n in table_decimals(doc) - ALLOWED - derived() if n not in text)
+        assert missing == [], f"{doc}: table numbers with no source in results/ or config/: {missing}"
 
 
 def test_readme_tables_were_not_emptied():

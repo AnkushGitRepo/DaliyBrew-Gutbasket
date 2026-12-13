@@ -1,0 +1,21 @@
+{
+  "config_hash": "ea68fe12ac",
+  "judge_model": "gemini-3.8-flash",
+  "setups": {
+    "baseline": {
+      "good": 14,
+      "graded": 15,
+      "unparsed": 0
+    },
+    "decision_en_facts": {
+      "good": 12,
+      "graded": 15,
+      "unparsed": 0
+    },
+    "decision": {
+      "good": 12,
+      "graded": 15,
+      "unparsed": 0
+    }
+  }
+}

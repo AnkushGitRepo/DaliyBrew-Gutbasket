@@ -1,0 +1,11 @@
+{
+  "config_hash": "66075cc941",
+  "judge_model": "gemini-3.8-flash",
+  "setups": {
+    "decision": {
+      "good": 14,
+      "graded": 15,
+      "unparsed": 0
+    }
+  }
+}

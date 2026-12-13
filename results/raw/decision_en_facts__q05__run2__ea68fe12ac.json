@@ -1,0 +1,69 @@
+{
+  "setup": "decision_en_facts",
+  "question": "Ek cup instant coffee mein kitni caffeine hoti hai aur cold brew mein?",
+  "answer": "Ek cup instant coffee mein lagbhag 60 mg caffeine hoti hai. 200 ml cold brew ki bottle mein lagbhag 150 mg caffeine hoti hai.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "caffeine",
+  "retrieved": [
+    "kb-005",
+    "kb-011",
+    "kb-006"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 522,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.276,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.22e-05,
+      "cost_usd_2027": 5.22e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 311,
+      "output_tokens": 38,
+      "thought_tokens": 0,
+      "latency_s": 1.0,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00013475,
+      "cost_usd_2027": 0.00013475
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 833,
+  "output_tokens": 38,
+  "cost_usd": 0.00018695,
+  "cost_usd_2027": 0.00018695,
+  "latency_s": 1.277,
+  "idx": 5,
+  "run": 2,
+  "hash": "ea68fe12ac"
+}

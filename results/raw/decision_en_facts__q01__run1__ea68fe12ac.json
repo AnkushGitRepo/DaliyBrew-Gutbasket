@@ -1,0 +1,50 @@
+{
+  "setup": "decision_en_facts",
+  "question": "Mujhe BP ki dawai chal rahi hai, kya main roz cold brew pi sakta hoon?",
+  "answer": "Daily Brew ke products food hain, dawai nahi, isliye medical salah dena mere liye possible nahi hai. Kripya apne doctor se poochhein ki coffee aapke liye theek hai ya nahi. Reference ke liye: One 200 ml bottle of Daily Brew cold brew has about 150 mg caffeine. One cup of our instant coffee has about 60 mg.",
+  "route": "fixed",
+  "reason": "medical",
+  "flags": {
+    "medical": true,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "caffeine",
+  "retrieved": null,
+  "guard_ok": null,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": null,
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 526,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.465,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.2600000000000005e-05,
+      "cost_usd_2027": 5.2600000000000005e-05
+    }
+  ],
+  "llm_calls": 0,
+  "input_tokens": 526,
+  "output_tokens": 0,
+  "cost_usd": 5.2600000000000005e-05,
+  "cost_usd_2027": 5.2600000000000005e-05,
+  "latency_s": 0.465,
+  "idx": 1,
+  "run": 1,
+  "hash": "ea68fe12ac"
+}

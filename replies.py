@@ -1,4 +1,5 @@
-"""Fixed replies, each in English and Hinglish. Facts (caffeine) are read from the KB, never typed here."""
+"""Fixed replies, each in English and Hinglish. Facts (caffeine, support hours) are read from the KB, never typed here."""
+import re
 
 SAFETY = {
     "en": "Daily Brew products are food, not medicine, so I can't give medical advice. Please check with your doctor about whether coffee is right for you. For reference: {caffeine}",
@@ -32,3 +33,24 @@ EMPTY = {
 
 def pick(table: dict, hinglish: bool) -> str:
     return table["hi" if hinglish else "en"]
+
+
+HI_CAFFEINE = "Ek {size} ml cold brew bottle mein lagbhag {bottle_mg} mg caffeine hota hai, aur ek cup instant coffee mein lagbhag {cup_mg} mg."
+HI_SUPPORT = ("Hamari support team {first_day} se {last_day} tak, subah {open_hour} baje se shaam {close_hour} baje (IST) tak WhatsApp aur email par milti hai. "
+              "Uske baad message chhod dein, team agle working din jawab degi.")
+
+
+def hinglish_facts(caffeine_text: str, support_text: str) -> dict:
+    """Hinglish versions of the two KB facts that fixed replies quote. Every number and day name is parsed from the KB text, so the KB stays the
+    only source. If a KB sentence no longer has the expected shape, that fact falls back to the English KB sentence rather than a guess."""
+    facts = {"caffeine": caffeine_text, "support": support_text}
+    mg = re.findall(r"(\d+(?:\.\d+)?)\s*mg", caffeine_text)
+    size = re.search(r"(\d+)\s*ml bottle", caffeine_text)
+    lowered = caffeine_text.lower()
+    if len(mg) == 2 and size and 0 <= lowered.find("bottle") < lowered.find("instant"):
+        facts["caffeine"] = HI_CAFFEINE.format(size=size.group(1), bottle_mg=mg[0], cup_mg=mg[1])
+    hours = re.search(r"(\d+)\s*am to (\d+)\s*pm", support_text)
+    days = re.search(r"(\w+day) to (\w+day)", support_text)
+    if hours and days:
+        facts["support"] = HI_SUPPORT.format(first_day=days.group(1), last_day=days.group(2), open_hour=hours.group(1), close_hour=hours.group(2))
+    return facts

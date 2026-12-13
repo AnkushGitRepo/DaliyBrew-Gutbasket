@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "Can I make cold brew at home with finely ground coffee?",
+  "answer": "I am not sure about using finely ground coffee for that method. You can contact our support team for more information.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "brewing",
+  "retrieved": [
+    "kb-002",
+    "kb-006",
+    "kb-007"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 519,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.341,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.190000000000001e-05,
+      "cost_usd_2027": 5.190000000000001e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 316,
+      "output_tokens": 23,
+      "thought_tokens": 0,
+      "latency_s": 0.584,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.0001135,
+      "cost_usd_2027": 0.0001135
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 835,
+  "output_tokens": 23,
+  "cost_usd": 0.0001654,
+  "cost_usd_2027": 0.0001654,
+  "latency_s": 0.927,
+  "idx": 1,
+  "run": 2,
+  "hash": "53310aed54"
+}

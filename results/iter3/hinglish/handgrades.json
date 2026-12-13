@@ -1,0 +1,14 @@
+{
+  "decision_en_facts": {
+    "good": 9,
+    "graded": 15
+  },
+  "decision": {
+    "good": 13,
+    "graded": 15
+  },
+  "baseline": {
+    "good": 13,
+    "graded": 15
+  }
+}

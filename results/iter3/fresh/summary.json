@@ -1,0 +1,30 @@
+{
+  "config_hash": "53310aed54",
+  "usd_to_inr": 95.0,
+  "setups": {
+    "decision": {
+      "n": 45,
+      "expected_n": 45,
+      "complete": true,
+      "runs": 3,
+      "avg_input_tokens": 827.0,
+      "avg_output_tokens": 28.6,
+      "inr_per_1000": 16.31,
+      "inr_per_1000_at_2027_prices": 16.31,
+      "mean_latency_s": 1.06,
+      "median_latency_s": 1.18,
+      "mean_latency_llm_path_s": 1.23,
+      "auto_pass_per_run": {
+        "1": "14/15",
+        "2": "13/15",
+        "3": "13/15"
+      },
+      "answered_without_llm_pct": 20.0,
+      "guard_dropped": 0,
+      "incomplete_or_empty_answers": 0,
+      "retries": 0,
+      "router_cost_share_pct": 30.3,
+      "router_failures": 0
+    }
+  }
+}

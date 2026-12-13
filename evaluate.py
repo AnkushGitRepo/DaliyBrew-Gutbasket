@@ -28,6 +28,7 @@ RAW = RESULTS / "raw"
 CODE_FILES = ["config/aliases.json", "bot.py", "router.py", "guard.py", "replies.py", "retrieval.py", "llm.py", "baseline.py", "costing.py"]
 EVAL_SETS = {
     "main": {"questions": "eval/questions.txt", "expected": "eval/expected.md", "checks": "eval/auto_checks.json", "labels": "eval/retrieval_labels.json"},
+    "v3": {"questions": "eval/questions_v3.txt", "expected": "eval/expected_v3.md", "checks": "eval/auto_checks_v3.json", "labels": "eval/retrieval_labels_v3.json"},
     "v2": {"questions": "eval/questions_v2.txt", "expected": "eval/expected_v2.md", "checks": "eval/auto_checks_v2.json", "labels": "eval/retrieval_labels_v2.json"},
 }
 ACTIVE = dict(EVAL_SETS["main"])  # which question set and files the current command uses; changed by configure()
@@ -47,8 +48,9 @@ SETUP_LABELS = {
     "lite_full_opt": "4. + pinned-rules, concise prompt (full KB)",
     "lite_top3": "5. + top-3 retrieval",
     "rules": "6. + rules, fixed replies, output checks",
-    "decision": "7. + decision model (topic boost keeps the top 2 matches)",
+    "decision": "7. + decision model (keeps top-2 matches; native Hinglish replies)",
     "decision_boost_only": "7b. ablation: decision model, topic boost as first benchmarked",
+    "decision_en_facts": "7c. ablation: iteration-2 Hinglish handling (English KB sentences, no language nudge)",
 }
 JUDGE_SYSTEM = (
     "You grade one answer from a customer-support bot for a coffee brand. You are given the customer's message, a one-line description of what a good "

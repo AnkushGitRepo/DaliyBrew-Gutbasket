@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "What is the best grind size for pour-over?",
+  "answer": "For a pour-over, you should use a medium grind size for the best results. Happy brewing!",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "brewing",
+  "retrieved": [
+    "kb-008",
+    "kb-007",
+    "kb-013"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 518,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.369,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.1800000000000005e-05,
+      "cost_usd_2027": 5.1800000000000005e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 307,
+      "output_tokens": 21,
+      "thought_tokens": 0,
+      "latency_s": 0.89,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00010825,
+      "cost_usd_2027": 0.00010825
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 825,
+  "output_tokens": 21,
+  "cost_usd": 0.00016005000000000001,
+  "cost_usd_2027": 0.00016005000000000001,
+  "latency_s": 1.261,
+  "idx": 9,
+  "run": 3,
+  "hash": "ea68fe12ac"
+}

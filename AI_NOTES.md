@@ -80,6 +80,17 @@ Real incidents only. Each one says what the AI produced, how it was caught, the 
 - **How it was caught:** a separate read-only fact-checking agent with one job: compare every number and causal claim in the README with the files in `results/`. I reproduced the points before changing anything.
 - **Fix:** each sentence now says only what the stored data supports, the weaker causes are labelled hypotheses, and a test (`tests/test_readme_numbers.py`) fails if a README table number has no source file. The live token-accounting check that the README cited was not stored anywhere; it is now `results/token-accounting.json`.
 
+### 12. Four of my own automatic checks were false alarms
+
+- **What the AI produced:** regexes for the Hinglish question set that forbade `theek hai` (matching the correct fixed reply "aapke liye theek hai ya nahi", which asks the customer to check with a doctor), forbade "we offer ... gift" (matching "I am not sure if we offer gift wrapping"), and required a "15%" the customer never asked for.
+- **How it was caught:** reading every failing answer before drawing a conclusion. The automatic score said the fix was far worse than the baseline (9/15 against 12 to 13); the blind grade said level (13/15 each).
+- **Fix:** none to the committed checks (they are not edited to fit a run). The README says which failures are false alarms, and the quality verdict comes from the blind grade.
+
+### 13. A grader rewrote its whole file without diffing it
+
+- **What happened:** the grading agent could not edit its sheet line by line (the grade lines are not unique), rewrote the whole file in one write, and reported that it had not diffed the result.
+- **How it was caught:** the agent said so in its report. I regenerated the original sheet, which is deterministic because the shuffle seed is fixed, and diffed everything except the grade and rationale lines: identical, and the key unchanged.
+
 ## A decision made against the AI's suggestion
 
 DRAFT written by the AI from the session record. The maintainer must pick one, add the real reason in their own words, or replace it with a different decision before submitting.

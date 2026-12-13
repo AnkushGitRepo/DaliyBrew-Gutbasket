@@ -1,0 +1,69 @@
+{
+  "setup": "decision",
+  "question": "Can I return an opened bottle because I didn't like the taste?",
+  "answer": "Since coffee is a food item, we cannot accept returns for opened products. If you have any further questions, I would be happy to connect you with our support team.",
+  "route": "llm",
+  "reason": "answer",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": false,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": false
+  },
+  "topic": "returns",
+  "retrieved": [
+    "kb-014",
+    "kb-005",
+    "kb-001"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 522,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.397,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.22e-05,
+      "cost_usd_2027": 5.22e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 331,
+      "output_tokens": 34,
+      "thought_tokens": 0,
+      "latency_s": 0.655,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00013375,
+      "cost_usd_2027": 0.00013375
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 853,
+  "output_tokens": 34,
+  "cost_usd": 0.00018595,
+  "cost_usd_2027": 0.00018595,
+  "latency_s": 1.053,
+  "idx": 14,
+  "run": 2,
+  "hash": "53310aed54"
+}

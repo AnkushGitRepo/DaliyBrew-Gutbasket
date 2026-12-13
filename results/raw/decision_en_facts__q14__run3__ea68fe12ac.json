@@ -1,0 +1,69 @@
+{
+  "setup": "decision_en_facts",
+  "question": "Aap logon ki service bahut kharab hai, mera order late hai aur koi reply nahi de raha!",
+  "answer": "I am very sorry for the frustration you have experienced. Could you please share your order number so I can connect you with our support team, who will take it from here?",
+  "route": "llm",
+  "reason": "needs_human",
+  "flags": {
+    "medical": false,
+    "order_status": false,
+    "needs_human": true,
+    "angry": false,
+    "off_topic": false,
+    "hinglish": true
+  },
+  "topic": "orders",
+  "retrieved": [
+    "kb-004",
+    "kb-013",
+    "kb-017"
+  ],
+  "guard_ok": true,
+  "ungrounded": [],
+  "decision_used": true,
+  "decision_ok": true,
+  "fallback_full_kb": false,
+  "dropped": "",
+  "status": "completed",
+  "calls": [
+    {
+      "kind": "decision",
+      "model": "gemini-decision-1",
+      "ok": true,
+      "error": "",
+      "input_tokens": 528,
+      "output_tokens": 0,
+      "thought_tokens": 0,
+      "latency_s": 0.501,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 5.28e-05,
+      "cost_usd_2027": 5.28e-05
+    },
+    {
+      "kind": "answer",
+      "model": "gemini-3.1-flash-lite",
+      "thinking_level": "minimal",
+      "status": "completed",
+      "input_tokens": 361,
+      "output_tokens": 35,
+      "thought_tokens": 0,
+      "latency_s": 1.041,
+      "wait_s": 0.0,
+      "failed_s": 0.0,
+      "retries": 0,
+      "cost_usd": 0.00014275,
+      "cost_usd_2027": 0.00014275
+    }
+  ],
+  "llm_calls": 1,
+  "input_tokens": 889,
+  "output_tokens": 35,
+  "cost_usd": 0.00019555,
+  "cost_usd_2027": 0.00019555,
+  "latency_s": 1.544,
+  "idx": 14,
+  "run": 3,
+  "hash": "ea68fe12ac"
+}
