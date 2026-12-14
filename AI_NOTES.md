@@ -99,10 +99,29 @@ Real incidents only. Each one says what the AI produced, how it was caught, the 
 
 ## A decision made against the AI's suggestion
 
-DRAFT written by the AI from the session record. The maintainer must pick one, add the real reason in their own words, or replace it with a different decision before submitting.
+### No agent reads the environment file
 
-- **Candidate A (verifiable in the session):** asked which agents should get entry points, the AI recommended "Claude Code only". The maintainer chose all four (Claude Code, Cursor, Codex, Antigravity). *Why: TODO, in the maintainer's words.*
-- **Candidate B:** the AI twice proposed shell commands that touched `.env` to confirm the Gemini key was set. Both were refused and the maintainer confirmed the key in chat instead. The project's settings now also deny reading `.env*`, `cat .env*`, `printenv` and `env`, and the check script scans `ai-logs/` and `results/` for key-like strings. *Why: TODO, in the maintainer's words.*
+- **What the AI suggested:** twice, a shell command that touched `.env` to confirm the Gemini key was set before the paid runs.
+- **What the maintainer decided:** both were refused. The rule is strict: no agent, chat or tool is allowed to see or read environment files. If an agent needs a variable set, it asks the maintainer, who sets it in `.env` themselves. The maintainer confirmed in chat that the key was set, and work continued.
+- **Why the maintainer chose this (their words, expanded):** "I don't want AI agents, chat or anything reading my env file for credentials." Anything an agent reads goes into its context, and from there it can end up in the session transcript (`ai-logs/`), a commit, a log line, a pasted error message or a request to an outside service. Nobody can take that back afterwards; a leaked key has to be rotated. A rule of "never read it" is also easier to keep and to check than "read it but be careful".
+
+**Why this is the safer approach**
+
+1. *The secret never enters the agent's context.* What is never read cannot be leaked by a mistake, a prompt injection in a file or web page, or an over-eager "helpful" debug step.
+2. *It does not need the AI to behave.* The rule is enforced by the project's settings, which deny reading `.env*` and the commands `cat .env*`, `printenv` and `env`, so it still holds if the agent misjudges.
+3. *Nothing is lost by it.* The agent never needs the value, only the name. The code reads `GEMINI_API_KEY` from the environment, and `.env.example` lists the names with no values. Whether the key works is shown by the API call succeeding or failing, not by looking at the file.
+4. *Human in the loop for credentials.* Adding or rotating a secret is a manual step by the maintainer, so the person who owns the account always knows what is set.
+5. *Defence in depth.* `.env` is git-ignored, `llm.py` redacts key-like strings from anything it logs, and `scripts/check-agent-setup.sh` scans `ai-logs/`, `results/`, `config/`, `kb/` and `eval/` for key-like strings before a commit. The session export was scanned the same way before it was committed.
+
+**The workflow this produces**
+
+- The agent needs a new variable: it adds the *name* to `.env.example` and asks the maintainer to set it.
+- The maintainer sets the value in `.env` and replies "set".
+- The agent runs the code. A missing or wrong key shows up as a clear error from the Gemini call, never as a printed value.
+
+**Cost of the rule, said plainly.** The agent cannot check for typos in the key or compare it with another environment, so a bad key costs one round trip with the maintainer. That is a small price compared with a leaked key.
+
+**Other decision the maintainer made against the AI (Claude Code only vs four agents):** the AI recommended entry points for Claude Code only; the maintainer chose all four (Claude Code, Cursor, Codex, Antigravity), which is why `AGENTS.md` is the single rulebook and the other files only point to it.
 
 ## Grading by a separate agent
 
